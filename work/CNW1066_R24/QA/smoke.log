@@ -1,0 +1,4 @@
+PASS 5 comparisons
+Railway Viewer · v0.9.6 CNW1066 C&NW RS-1 #1066ALCO · 1953 / B-B · R24
+R24 weathering {'protected': 12, 'fittings': 20, 'paint': 22, 'roof': 9, 'chassis': 147, 'coupler': 48, 'running': 170}
+PASS R24 Studio return, no external requests

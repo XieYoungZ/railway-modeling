@@ -1,0 +1,18 @@
+BOUND A pairs 5518 minimum lower bound in mm (137.54558563232422, 'SillPad', 'CylinderFeed_A') unresolved 0
+BOUND B pairs 5518 minimum lower bound in mm (11.13593578338623, 'PipeSleeves', 'CylinderFeed_B') unresolved 0
+PASS CNW1066_R24.blend 240 stations 724 rays
+PASS CNW1066_R24.glb 240 stations 724 rays
+PAIR CNW1066_R24.blend A A 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.blend A B 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.blend B A 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.blend B B 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.glb A A 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.glb A B 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.glb B A 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+PAIR CNW1066_R24.glb B B 1681 overlaps 0 air vertex to opposite surfaces mm 221.638
+ISLANDS 3814 unconnected Counter({'Pivot_seat_B': 1, 'Motor_mass_B-1': 1, 'Motor_mass_B1': 1, 'Pivot_seat_A': 1, 'Motor_mass_A-1': 1, 'Motor_mass_A1': 1})
+CHECK CNW1066.json parameter error 2.86102294921875e-06 pixel error 0.0009612485784046597
+CHECK PRR4935.json parameter error 8.29696655291201e-06 pixel error 0.0015801461923925803
+CHECK RS1-cab.json parameter error 2.86102294921875e-06 pixel error 0.00034039155724008524
+CHECK RX-00.json parameter error 6.580352783114307e-06 pixel error 0.0017357551796400206
+PASS Studio calibration

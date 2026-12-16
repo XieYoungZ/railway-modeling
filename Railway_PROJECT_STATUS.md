@@ -2,6 +2,8 @@
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.6 / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
+**Phase 2 候选 · 2026-12-15**　[RS-1 R24](work/CNW1066_R24/README.md) 已完成 01–07，待目视确认。恢复入口见第 4 节。
+
 ## 1. Project Overview ｜ 项目概览
 
 在「3D建模」项目里建立可复用的铁路车辆模型和可离线运行的浏览器展示台。近期目标为微缩铁路沙盘。远期考虑 Transport Fever、Cities: Skylines II 和独立轨道模拟。当前资产尚未适配这些游戏。独立 Railway Studio 负责 Blender 产品摄影。
@@ -15,10 +17,17 @@
 | PRR GG1 #4935 | Phase 2.5.3 Master | 164,342 三角面、681 节点、31 材质，两端风笛及声源。正式母版 |
 | Railway Studio | v0.4.0 已验收 | 三车 WebGL、摄影预设双向 JSON、Blender Cycles 试拍、可编辑工程。v0.1 与 RS02 保留 GG1 P252 |
 | ALCO RS-1 C&NW 1066 | R12 · Phase 1 技术验收通过 | 48,904 三角面、321 节点、22 材质，已接入 Viewer v0.9.4，用户实机反馈待收集 |
+| ALCO RS-1 C&NW 1066 · Phase 2 候选 | R24 · 涂装、标识与材质 | 167,124 三角面、423 节点、22 材质，候选联动包独立于正式版 |
 | RX-00 | Phase 0 | 4,768 三角面，2-C+C-2 测试车 |
 | 机械系统 | Level 2 ＋单车线路采样 | 双车架按弦角转向，T05 专项仍待验收 |
 
 ## 3. Completed Tasks ｜ 已完成
+
+- [x] 2026-12-15 · 07 R24 早期运营涂装、车号及材质。保留 R23 及两版同机位样片。
+
+- [x] 2026-12-15 本地 R22 外凸侧窗及 R23 底架与油水箱，第 4 节记录工程验证。
+
+- [x] 2026-12-15 本地 R20 走行部和 R21 侧窗修正通过工程检查，目视验收另列。见第 4 节。
 
 - [x] 旧阶段已验证 Blender → GLB → Three.js 离线链路，GLB 文件选择与拖放、无匹配骨架的静态预览、灰模和线框。
 - [x] v0.2.2 的车辆、运动、环境、外观、检查页签及本地设置。摄影棚底色、网格、地面阴影、冷暖亮度、车钩近景可操作。两台内置车分别记忆姿态。具体测试见 QA.txt。
@@ -86,6 +95,57 @@
 - [x] 2026-12-14 · v0.9.3。UI04–06 已完成。新增 SVG 图标、线路示意、专业设置悬停及键盘焦点提示、15 张 WebP 实景缩略图。缩略图由 v0.9.1 的 GG1、RX-00 实际渲染，固定示例不随外部模型变化。 UI07–09 已完成本轮交互回归。按 I 或右上角沉浸按钮隐藏界面，Esc、I 或移到右侧后点恢复。触屏轻点再点恢复。分组复位只影响对应设置，历史参数、模型和音色保持原协议。
 
 ## 4. Current Work in Progress ｜ 当前状态
+
+### C&NW 1066 · R24 Checkpoint · 2026-12-15
+
+基线 92a4fc8，工作分支 model/cnw1066-phase2-r24。R12 P1、GG1 P253 Master、Viewer v0.9.6 和 Studio v0.4.0 正式工程保持冻结，Skill v1.4。实际合并记录以 GitHub PR 和 main 为准。
+
+- [工程和复现](work/CNW1066_R24/README.md) · [完整交接](work/CNW1066_R24/QA/Handoff.md) · [原生](work/CNW1066_R24/Model/CNW1066_R24.blend) · [GLB](work/CNW1066_R24/Model/CNW1066_R24.glb) · [R23 回退](work/CNW1066_R24/Model/CNW1066_R23.blend)。
+- [x] 07 · 参照 1959 年 #1081，以 CNW / 1066 替换窗下徽标和机罩大号数字。增加 F 方向标、端面号牌及宽 V 纹，分离漆面、金属和橡胶的 PBR 响应。保留 cab_dx=0 及 01–06 结构，Studio 副本已修正旧材质映射。
+- R24 与 R23 的 423 节点、父级、变换、167,124 个三角面坐标和原五组 UV 一致，22 材质。原生与 GLB 各 930,848 对偏航采样，62 件底架的连续 ±9° 转向保守间隙下界约 11.1 mm。Viewer 69,156 个跟轨采样，Studio 四个预设校准通过。
+- 合并对象为可编辑候选。未冻结 P2。旧 Checkpoint 下的早期 work 路径及未提交状态仅描述当时本地环境。Git 归档集中在 work/CNW1066_R24，含 R23 与 R24、R15–R24 构建脚本和精选 QA。HTML 另交付，可从仓库复建。
+
+### C&NW 1066 · R22、R23 Checkpoint · 2026-12-15
+
+本地 model/cnw1066-phase2-01-03，远端 main 92a4fc8。[R23 工程、历史依据及 QA 说明](work/CNW1066_R23/README.md) · [交接](work/CNW1066_R23/QA/Handoff.md) · [R21 / R23 对照](work/CNW1066_R23/CNW1066_R21_R23.html) · [Viewer](work/CNW1066_R23/RailwayViewer_v0.9.6_CNW1066_R23.html) · [Studio](work/CNW1066_R23/RailwayStudio_v0.4.0_CNW1066_R23.html)。未提交，重新克隆不含本地候选。回退底架用同目录 R22，整批回退用 work/CNW1066_R21。
+
+- [x] 05b · R22。用户指出 R21 遗漏外凸结构。复看 #210、#1080、#229 的两端斜视后保留双扇宽高，向外移 173 mm。每侧前后各一扇 116 × 634 mm 圆角窄窗，增加上盖、底托和密封。车顶宽 3048 mm，附件外缘总宽 3408 mm。仅凸窗局部超出通用外廓。未取得 #1066 专属窗图，尺寸及两侧对称性待确认。
+- [x] 06 · R23。ALCO TP-600 Fig. 3-2 的 20、24、25 及 Fig. 6-2 的 5–12 纠正旧箱组布局。圆端燃油箱靠短罩，方形蓄电池箱靠长罩，供暖水箱布置在驾驶室下部。重建 38 个固定网格，新增 24 个底架网格，补横梁、吊带、托脚、锁扣、表盘、加注、线束与排放。上箱两根管均置于 +Y 左侧。R21 原 397 节点变换、名称、层级、Atlas 保留，cab_dx=0。
+- QA/compare.log 显示接触图未连通组从 48 降至 6，原油水箱与底架分离项已解决。QA/R23_verify.json 原生与 GLB 各 930,848 对偏航采样。QA/clearance.log 对 62 个底架部件验证 ±9° 连续刚性转向包络，最小保守下界约 11.1 mm。网格严格审计、侧梯、连挂、四轮组滚动通过。
+- QA/sweep.txt 记录 Viewer 69,156 个跟轨采样，QA/bridge.log 记录四个预设。交付页使用最终 GLB，检查结果见 QA/viewer_final.log、smoke.log、offline.log。R23 候选只修改联动包副本。目视验收和用户设备性能待反馈。
+
+### C&NW 1066 · R20、R21 Checkpoint · 2026-12-15
+
+本地 model/cnw1066-phase2-01-03，main 92a4fc8。由 R19 完整 Model 副本生成 [R21 工程](work/CNW1066_R21/README.md) · [交接](work/CNW1066_R21/QA/Handoff.md) · [五机位对照](work/CNW1066_R21/CNW1066_R19_R21.html) · [Viewer](work/CNW1066_R21/RailwayViewer_v0.9.6_CNW1066_R21.html) · [Studio](work/CNW1066_R21/RailwayStudio_v0.4.0_CNW1066_R21.html)。未暂存、未提交、未推送，单独克隆 main 不含候选。R19、P1、P253 清单通过。
+
+- [x] 05 · R20，两架新增 22 个网格，共 22,368 三角面。斜面轴箱盖、制动缸、杆叉和短管、弹簧座与吊耳随 FrameA/B 偏航。保留 R19 原网格和接口。初版弹簧座相切，座圈外半径调整到 89 mm 后严格审计通过。
+- [x] 05a · R21，参考 1068、1080、1081，229 辅证。双扇侧窗外框 1538 × 970 → 1210 × 775 mm，窗顶 3611 mm 不动，窗台升高 195 mm。配套玻璃、胶条、压条、导轨、锁和拉手重排，窗框截面保留。端窗与上窗、车身与车身图集不变。回退侧窗用本目录 Model/CNW1066_R20.blend，全批回退用 work/CNW1066_R19。
+- [x] R21 共 152,404 三角面、397 节点、22 材质，cab_dx=0。R19 原 375 个节点的父级与变换一致。见 QA/compare.log、R21_audit.log、R21_verify.json。原生及 GLB 各 770,336 对偏航采样，四轴滚动、R18 侧梯、R19 四种静态连挂均通过。Viewer 69,156 跟轨样点、三车切换、做旧分区、Studio 四个预设与往返通过。云端端口 3000 的三条路由返回与离线 HTML 相同的字节。
+- 待用户目视验收，保留 #1066 原车外观不确定性。制动机构与悬挂是静态细节。未做压力、行程、载荷变形仿真。建议本批结束后带 Handoff 切换 Thread。
+
+### C&NW 1066 · R19 车端 Checkpoint · 2026-12-15
+
+本地 model/cnw1066-phase2-01-03，远端 main 92a4fc8。[R19 完整工程说明](work/CNW1066_R19/README.md) · [交接](work/CNW1066_R19/QA/Handoff.md) · [五机位对照](work/CNW1066_R19/CNW1066_R18_R19.html) · [Viewer](work/CNW1066_R19/RailwayViewer_v0.9.6_CNW1066_R19.html) · [Studio](work/CNW1066_R19/RailwayStudio_v0.4.0_CNW1066_R19.html)。未提交或推送，单独克隆 main 不含 R19。回退 work/CNW1066_R18。P1、R18 清单通过。
+
+- 04 车端精修。双端 Pilot 加强板、支架、销轴、解钩杆、制动风管、折角塞门和 Gladhand。参照 1080、1081 和 229，具体尺寸与两端配置按照片推定。每端 11 个新增节点，增量合计 19,032 三角面。保留 R18 全部 353 个节点、层级、变换、网格坐标、图集与侧梯。cab_dx=0。
+- 首轮 Gladhand 内弯法线异常已重建。原生与 GLB 通过严格几何检查及回读，四种静态对接每种 1,681 对 Pilot 与车钩网格无表面相交。各 724 条侧梯射线、±9° 偏航、69,156 个线路采样、Viewer 浏览器回归、Studio 往返和 Blender 校准通过。机构与风管均为静态外观，未做动态锁闭、连接和软管形变。用户实机待验。
+
+### C&NW 1066 · R18 四角侧梯 Checkpoint · 2026-12-15
+
+继续本地 model/cnw1066-phase2-01-03，main 92a4fc8。由 R17 完整 Model 副本生成 [R18 工程](work/CNW1066_R18/README.md)，未暂存、未提交、未推送。GitHub main 不含 R17 或 R18。回退到 work/CNW1066_Phase2 的 R17，冻结母版仍为 P1 R12。两份原校验清单均通过。
+
+- 用户指出此前车端踏步朝向。R11 为保持走道整板将楼梯纵向外置，R17 延续旧布局。依据 TP-107A p.8 与 1081 侧前方照片，改为两端左右侧入。每角 4 级，中心沿 |Y| 每级外移 0.130 m，级差 0.273 m，明确为推定尺寸。梯箱避开 Pilot 横梁，重建局部走道开口、底架角部、踏板及两侧扶手。机罩抓梯、Pilot、车钩、轴位、cab_dx=0、R17 的 348 个节点名称、父级和变换均保留。
+- Blender 4.3.2 与 GLB 分别完成 724 条入口射线、213 个轮廓样点、四轮滚转与 ±9° 偏航、每端 946 对钩周边检查。严格法线、闭合、69,156 个跟轨样点、四个 Studio 预设往返通过。接触图未新增脱离组。未验证人体通行、实车精确级距和连续动态接触。
+- [五机位对照](work/CNW1066_R18/CNW1066_R17_R18.html) · [Viewer v0.9.6 候选](work/CNW1066_R18/RailwayViewer_v0.9.6_CNW1066_R18.html) · [Studio v0.4.0 候选](work/CNW1066_R18/RailwayStudio_v0.4.0_CNW1066_R18.html)。候选打包脚本将 TreadSeats 按底架处理，避开 tread 前缀保护。serve.py 提供根路径、/compare/、/studio/。R18 预设按模型 revision 独立校验，缩略图沿用正式版。
+
+### C&NW 1066 · Phase 2 01–03 Checkpoint · 2026-12-15
+
+本地分支 model/cnw1066-phase2-01-03，基线 main 92a4fc8。候选文件在 [work/CNW1066_Phase2](work/CNW1066_Phase2/README.md)，未暂存、未提交、未推送。正式版仍为 P1 R12、GG1 P253、Viewer v0.9.6 与 Studio v0.4.0。恢复时务必确认本地工作目录或工程 ZIP，单独从 main 克隆不会取得 R17。
+
+- R15 长罩检修门、百叶、散热器与顶网，84,108 三角面。R16 窗框、玻璃、上窗、雨刷及车顶檐沟，87,172 三角面。R17 扶手、抓梯、固定座及格栅踏板，108,124 三角面。回退可用同目录 Model 的 R15、R16 或冻结 P1。母版清单复核通过。
+- 参照 1974 年 1068 及 1959 年 1081 的实车照片。百叶排布、雨刷、上窗、踏面与固定件仍属推定。短罩百叶保留 R12，玻璃不透明，无内饰。没有 #79589 同期交付照。
+- 三批原生重开和 GLB 回读通过。原有 321 节点名称、变换、父级及图集一致。cab_dx=0，213 个外形采样、四轴滚转、±9° 离散偏航、车钩接触、严格法线与闭合通过。已修复拉手超宽、上窗轨安装间隙。接触图与 R12 相比无新增脱离组，底架与双箱旧组的连接性未进一步考证。
+- [Viewer 候选](work/CNW1066_Phase2/RailwayViewer_v0.9.6_CNW1066_R17.html) 与 [Studio 候选](work/CNW1066_Phase2/RailwayStudio_v0.4.0_CNW1066_R17.html) 内置 R17。[同机位对照](work/CNW1066_Phase2/CNW1066_R12_R17.html) 和 [QA 范围](work/CNW1066_Phase2/QA/NOTES.md)。最终跟轨 69,156 个样点、Chromium 车型切换/行驶/换向/刷新、Studio 往返和 Blender 四个预设投影通过。服务入口为候选目录 serve.py。Studio JSON 校验版本，R12 预设仍需使用正式版。
 
 ### RS03 与 RS04 · Studio v0.4.0 / Viewer v0.9.6 Checkpoint · 2026-12-15
 
@@ -257,6 +317,8 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
 
 ## 8. Known Issues & Failed Approaches ｜ 已知问题
 
+尚无 #1066 同期原车照片证实字标、短罩 V 纹或准确色值。附件外宽 3408 mm 为照片估算。保留电机与枢轴座六组未连通几何。未模拟动态悬挂、软管和内饰。离线 HTML 采用 Chromium 断网拦截入口验证，用户设备 file:// 直开和性能待反馈。
+
 RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14。不要用 cab_dx=0.36 备选工程覆盖主版，改根属性不会重建机罩。
 
 
@@ -283,6 +345,18 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 - 每个重要阶段同步更新版本、已完成项、当前工作、已知问题和下一步。跨 Thread 读取最新版，避免旧附件覆盖新进度。
 
 
+### RS-1 Phase 2 · R24 候选
+
+☑ 01 机罩和百叶，☑ 02 驾驶室，☑ 03 扶手、侧梯，☑ 04 车端，☑ 05 走行部，☑ 05a/b 缩窗、外凸及纵向窄窗，☑ 06 底架和箱组，☑ 07 涂装、标识、材质。 2026-12-15 记录见第 4 节。
+
+| Priority | Task | Effort | 推荐理由 |
+|---|---|---|---|
+| P0 | 目视复核 R24 的两行车号、端纹、凸窗和底架 | 🟢 Low | 对照页保留同机位 R23 |
+| 按反馈 | 字标、颜色、粗糙度与局部五金微调 | 🔵 Medium | 可复用现有贴图与参数 |
+| 待新证据 | #1066 窗盒尺寸、限界与历史配置核定 | 🟠 High | 需要可量测的原车照片或图纸 |
+
+下一项建议 🟢 Low 目视复核。配色、字标及局部五金反馈可合并为 🔵 Medium。原车尺寸和限界核定建议独立 🟠 High。
+
 ### RS-1 Phase 1 · 技术验收完成
 
 | Priority | Task | Effort | 推荐理由 |
@@ -299,7 +373,7 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 | 完成 | Phase 1 Checkpoint 及正式母版 | 🟢 Low | 已归档 CNW1066_Master_P1.zip |
 | 暂缓 | 多涂装系统 | 🟠 High | 待首车验证后独立设计 |
 
-下一项建议收集用户实机反馈后确定 Phase 2 范围，🟢 Low。局部材质与贴标微调可合并 🔵 Medium。复杂机械重构、多涂装系统分别单独 🟠 High，未启动。
+Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。局部材质与贴标微调可合并 🔵 Medium。复杂机械重构、多涂装系统分别单独 🟠 High，未启动。
 
 ### Viewer UI · 2026-12-14
 
@@ -447,4 +521,4 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 ALCO RS-1 C&NW 1066。读 Library 最新 Railway_PROJECT_STATUS.md 第 4、9 节。R13＋R14 及 Phase 1 技术验收完成。正式母版 CNW1066_Master_P1.zip（Model/ 为 R12），Viewer RailwayViewer_v0.9.4_Source.zip，截图 RailwayViewer_v0.9.4_RS1.png。保留 cab_dx=0、机械接口及已有细节。先核对恢复和用户反馈，再决定 Phase 2 范围，暂不改动。
+> /resume 继续 Railway Modeling · ALCO RS-1 C&NW #1066。核对 GitHub main 最新 SHA 及 R24 合并记录，保护未提交修改。使用 Railway Modeling Skill，读根状态第 4、9 节和 work/CNW1066_R24/QA/Handoff.md，核对 SHA256SUMS，恢复 R24 Viewer 和 R23 / R24 对照。保留 cab_dx=0、节点、机械接口、左右侧梯、凸窗、底架和冻结母版。先报告现状，等我指定修改。未经新确认不做 Commit、Push、PR、Merge。

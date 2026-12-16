@@ -4,6 +4,8 @@
 
 **Viewer v0.9.6 + Studio v0.4.0**　[联动版单文件](viewer/out/RailwayViewer_v0.9.6.html) · [独立摄影棚](studio/rs04/RailwayStudio_v0.4.0.html) · [摄影与 Blender 往返](studio/rs04/README.md) · [构建及验证](viewer/linked04/README.md)。从 Viewer 顶栏带当前车辆进入 Studio，再点「返回 Viewer」继续行驶。内置 RS-1 R12、GG1 P253 和 RX-00 支持预设 JSON 往返、Cycles 试拍及 .blend 工程下载。仅 Cloud Preview 或本地配套服务运行 Cycles。外部 GLB 仅在本机 WebGL 拍摄。
 
+**RS-1 Phase 2 · R24 候选**　[工程、参考与复现](work/CNW1066_R24/README.md) · [Blender](work/CNW1066_R24/Model/CNW1066_R24.blend) · [GLB](work/CNW1066_R24/Model/CNW1066_R24.glb) · [R23/R24 对照和交接](work/CNW1066_R24/QA/Handoff.md)。01–07 累计精修，正式联动版继续内置 R12。
+
 **上一版**　[Viewer v0.9.5](viewer/out/RailwayViewer_v0.9.5.html) 与 [Studio v0.2.2](studio/rs02/RailwayStudio_v0.2.2.html) 保留固定 GG1 P252 摄影棚。
 
 **Viewer v0.9.4 复验**　Node.js 24 环境首次在 `viewer/` 执行 `npm ci`。回到仓库根目录执行 `python tools/verify_viewer.py`，加 `--browser` 可运行 Playwright 回归。脚本在临时副本中重建，保留发布文件和历史截图。
