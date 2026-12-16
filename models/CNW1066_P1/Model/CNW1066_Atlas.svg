@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="2048">
+<rect x="0" y="0" width="4096" height="2048" fill="#F4B622"/>
+<rect x="0" y="0" width="3276" height="273.506" fill="#104735"/>
+<rect x="616.365" y="180.64999999999998" width="407.34000000000003" height="175" fill="#F4B622"/>
+<rect x="616.365" y="0" width="407.34000000000003" height="183.716" fill="#104735"/>
+<g transform="translate(820.0350000000001 525.7940000000001) scale(.96)">
+<circle r="96" fill="#11191A"/>
+<circle r="93" fill="#FFF7DB"/>
+<circle r="89" fill="#B62A20"/>
+<rect x="-129" y="-25" width="258" height="50" fill="#11191A"/>
+<rect x="-126" y="-22" width="252" height="44" fill="#FFF7DB"/>
+<rect x="-123" y="-19" width="246" height="38" fill="#11191A"/>
+<text transform="translate(0 -35) scale(0.95 1)" font-family="Liberation Sans" font-weight="bold" font-size="24" text-anchor="middle" fill="#FFF7DB">CHICAGO</text>
+<text transform="translate(0 -63) scale(1 1)" font-family="DejaVu Sans" font-weight="bold" font-size="17" text-anchor="middle" fill="#FFF7DB">★</text>
+<text transform="translate(0 11) scale(0.88 1)" font-family="Nimbus Sans Narrow" font-weight="bold" font-size="30" text-anchor="middle" fill="#FFF7DB">NORTH WESTERN</text>
+<text transform="translate(0 51) scale(0.98 1)" font-family="Liberation Sans" font-weight="bold" font-size="24" text-anchor="middle" fill="#FFF7DB">SYSTEM</text>
+<text transform="translate(0 74) scale(1 1)" font-family="DejaVu Sans" font-weight="bold" font-size="17" text-anchor="middle" fill="#FFF7DB">★</text>
+</g>
+<text transform="translate(1705.7335714285714 415.418) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">1</text>
+<text transform="translate(1825.557857142857 415.418) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">0</text>
+<text transform="translate(1945.3821428571428 415.418) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">6</text>
+<text transform="translate(2065.2064285714287 415.418) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">6</text>
+<rect x="3300" y="0" width="796" height="153.6400000000001" fill="#104735"/>
+<path d="M3310 157.5999999999999 L3698 319.5999999999999 L4086 157.5999999999999" stroke="#104735" fill="none" stroke-width="55"/>
+<path d="M3310 249.4000000000001 L3698 411.4000000000001 L4086 249.4000000000001" stroke="#104735" fill="none" stroke-width="24"/>
+<rect x="3300" y="787" width="796" height="237" fill="#11191A"/>
+<text transform="translate(3698 980) scale(1.12 1)" font-family="Liberation Sans" font-weight="bold" font-size="218" text-anchor="middle" fill="#FFF7DB">1066</text>
+<rect x="0" y="1024" width="3276" height="273.506" fill="#104735"/>
+<rect x="2252.295" y="1204.65" width="407.34000000000003" height="175" fill="#F4B622"/>
+<rect x="2252.295" y="1024" width="407.34000000000003" height="183.716" fill="#104735"/>
+<g transform="translate(2455.965 1549.794) scale(.96)">
+<circle r="96" fill="#11191A"/>
+<circle r="93" fill="#FFF7DB"/>
+<circle r="89" fill="#B62A20"/>
+<rect x="-129" y="-25" width="258" height="50" fill="#11191A"/>
+<rect x="-126" y="-22" width="252" height="44" fill="#FFF7DB"/>
+<rect x="-123" y="-19" width="246" height="38" fill="#11191A"/>
+<text transform="translate(0 -35) scale(0.95 1)" font-family="Liberation Sans" font-weight="bold" font-size="24" text-anchor="middle" fill="#FFF7DB">CHICAGO</text>
+<text transform="translate(0 -63) scale(1 1)" font-family="DejaVu Sans" font-weight="bold" font-size="17" text-anchor="middle" fill="#FFF7DB">★</text>
+<text transform="translate(0 11) scale(0.88 1)" font-family="Nimbus Sans Narrow" font-weight="bold" font-size="30" text-anchor="middle" fill="#FFF7DB">NORTH WESTERN</text>
+<text transform="translate(0 51) scale(0.98 1)" font-family="Liberation Sans" font-weight="bold" font-size="24" text-anchor="middle" fill="#FFF7DB">SYSTEM</text>
+<text transform="translate(0 74) scale(1 1)" font-family="DejaVu Sans" font-weight="bold" font-size="17" text-anchor="middle" fill="#FFF7DB">★</text>
+</g>
+<text transform="translate(1210.7935714285713 1439.4180000000001) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">1</text>
+<text transform="translate(1330.6178571428572 1439.4180000000001) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">0</text>
+<text transform="translate(1450.442142857143 1439.4180000000001) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">6</text>
+<text transform="translate(1570.2664285714286 1439.4180000000001) scale(1.19 1)" font-family="Liberation Sans" font-weight="bold" font-size="98" text-anchor="middle" fill="#104735">6</text>
+<rect x="3300" y="1024" width="796" height="153.6400000000001" fill="#104735"/>
+<path d="M3310 1181.6 L3698 1343.6 L4086 1181.6" stroke="#104735" fill="none" stroke-width="55"/>
+<path d="M3310 1273.4 L3698 1435.4 L4086 1273.4" stroke="#104735" fill="none" stroke-width="24"/>
+<rect x="3300" y="1811" width="796" height="237" fill="#11191A"/>
+<text transform="translate(3698 2004) scale(1.12 1)" font-family="Liberation Sans" font-weight="bold" font-size="218" text-anchor="middle" fill="#FFF7DB">1066</text>
+</svg>

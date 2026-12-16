@@ -1,0 +1,4 @@
+
+** (inkscape:10): WARNING **: 09:27:06.143: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.
+
+** (inkscape:10): WARNING **: 09:27:06.245: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.
