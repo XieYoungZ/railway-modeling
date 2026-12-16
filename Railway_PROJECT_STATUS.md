@@ -87,6 +87,15 @@
 
 ## 4. Current Work in Progress ｜ 当前状态
 
+### Cloud · P0 构建与 GitHub 工作流 Checkpoint · 2026-12-15
+
+基线为私有仓库 `XieYoungZ/railway-modeling` 的 `main`，Commit `dadd90726c4525f45e1b6a5e89465229f10316b7`。本轮在本地分支 `chore/cloud-workflow` 验证，记录时尚未 Commit 或 Push。模型、Studio、Viewer 发布文件和版本不变，RS-1 Phase 2 未启动。
+
+- Node.js 24.22.3、npm 11.19.1 在 `viewer/` 用 `npm ci` 恢复 esbuild 0.25.0 和 three 0.173.0。锁文件未变。临时副本重建 v0.9.4 与发布版逐字节一致，HTML SHA-256 为 `9d0353b66ed7b78e0e37dadf00364dbe14a35a7ec9492a54399acd296a5cfcd8`。
+- `python tools/verify_viewer.py --browser` 通过。核对 67 项清单、三车内嵌 GLB、69,156 次轴心采样。Chromium 156 软件渲染在回环 HTTP 下通过 test094、route094。未验证用户设备或直接以 file 协议打开。
+- [开发、备份与发布规范](CONTRIBUTING.md) 和 PR 模板已写入工作区。从远端镜像创建 Git bundle，核对哈希、分支和 Tag 清单（仅 main，无 Tag）。在空目录恢复至 dadd907，git fsck 和 339 项初始快照校验通过。此演练只覆盖已提交的远端历史，未配置异地存储或自动备份。
+- 回退点为 dadd907。保留原 MIGRATION.sha256，后续在该 Commit 的独立副本做初始迁移校验。当前工作树的 README、根状态文档和 .gitignore 已按本轮任务调整。
+
 ### C&NW 1066 ｜ R13＋R14 · Phase 1 技术验收 Checkpoint · 2026-12-15
 
 **Phase 1 正式母版已冻结**　2026-12-15 · CNW1066_Master_P1.zip。P1 是归档标签，模型仍为 R12。Model/ 保留全部原始工程文件，Viewer/ 含 v0.9.4 离线 HTML，QA/ 含 R13、R14 记录。校验清单为 MANIFEST.sha256。单独交付的 BLEND、GLB 与 R12 源包逐字节一致，Viewer 内嵌 GLB 与其相同。后续在副本上开发，保留 cab_dx=0 及全部接口。Viewer 源码独立归档。用户实机反馈待收集，Phase 2 未启动。

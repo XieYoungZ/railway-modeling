@@ -1,4 +1,10 @@
-# Railway Modeling ｜ Windows 本地工作区
+# Railway Modeling ｜ Cloud 与本地工作区
+
+从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。私有仓库 `XieYoungZ/railway-modeling` 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
+
+**Viewer v0.9.4 复验**　Node.js 24 环境首次在 `viewer/` 执行 `npm ci`。回到仓库根目录执行 `python tools/verify_viewer.py`，加 `--browser` 可运行 Playwright 回归。脚本在临时副本中重建，保留发布文件和历史截图。
+
+## Windows 首次解压
 
 **2026-12-15 · 迁移快照**　请先完整解压，双击 [START_HERE.html](START_HERE.html)。选中含有 AGENTS.md 的这一层目录，在桌面端用 Codex 的本地模式打开。把 [CODEX_START.txt](CODEX_START.txt) 的内容作为第一条消息。整个过程无需手动执行命令。若解压工具套了两层同名目录，请打开内层。
 
@@ -23,7 +29,7 @@
 - 编辑或重建模型的参考环境为 Blender 4.3.2。普通编辑不需要 Node.js。更换 RS-1 图集时才需 Inkscape 和字体，见 Model/README.md。部分脚本沿用 Linux 路径和 Bash，Windows 上由 Codex 先检查路径、编码及依赖，再在副本中适配。
 - 修改 Viewer 时按 viewer/README.md 使用 Node.js 24、npm 和锁文件恢复依赖。未捆绑 node_modules。模型变更要明确同步到 viewer/out/ 后重新打包。现有 HTML 已内嵌三台车，直接替换外部 GLB 不会更新 HTML。浏览器自动测试需 Playwright 和可用的 CHROME_BIN，测试会写入截图。
 - 初次解压可让 Codex 运行 tools/verify_migration.py（Python 3.8 以上标准库，只读）。MIGRATION.sha256 仅对首次快照有效，开始开发后出现已修改文件属于预期。原母版内部有各自的校验清单。保留原 ZIP 方便找回初始版本。
-- 本地副本不会自动同步 Library。根目录主文档、模型、源码、约定和参考资料可独立读取。没有导入完整对话、全部历史草稿、登录状态、Git 历史或本机配置。尚未创建或连接远程仓库，无需运行旧版安装脚本。
+- 原始迁移包未包含完整对话、全部历史草稿、登录状态、Git 历史或本机配置。GitHub 初始迁移基线为 `dadd907`。本地副本不会自动同步 Library。
 
 ## 本次打包验证
 
