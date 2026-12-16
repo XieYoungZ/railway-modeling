@@ -1,0 +1,4 @@
+2026-12-14 · v0.8.5 / P253 Master
+Blender 4.3.2 重开母版并重导 GLB，与交付 GLB 逐字节相同。双弓各 101 档，风笛及声源检查通过。681 节点，31 材质，164342 实例三角面。两份 GLB 与 HTML 内嵌内容一致。
+D 的八段 PCM 与用户选定的 GG1_Rail_Joint_Lab_v1.html 第四组完全相同。另三类 PCM 与 v0.8.4 一致。12 m、36 m、无缝三段渲染，峰值 0.09851，无削波。完整记录见 qa085/。
+Chromium 131 离线软件渲染通过 test_crossings.mjs、render_joints.py、verify_rail.py、verify_audio.py、verify_drive.py、render_actions.py、verify_variant.py。整合版听感和真机性能未复核。历史测试不代表本次覆盖范围。

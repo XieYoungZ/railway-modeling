@@ -1,0 +1,91 @@
+2026-12-14 Railway Viewer v0.8.1 Phase B | Blender 4.3.2, Chromium 138 SwiftShader offline with Playwright. Desktop and touch emulation. Windows Edge, hardware audio, real-world sound and exact historical placement unverified.
+--- baudio
+A [0.038594409418344446, 0.049245653706654215] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 40.54947643809328, 'pan': 0.15363945701611323, 'gain': 0.3472526178095336}]
+B [0.04755760106043275, 0.03727146214845281] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 40.549476383283526, 'pan': -0.15363945722378397, 'gain': 0.3472526180835823}]
+roof [0.08226973582245695, 0.11077312826095911] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 10.567637795332947, 'pan': 0.18671368268634092, 'gain': 0.7886472440933411}]
+center [0.12655295912454156, 0.12655295912454156] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 10.567637795332947, 'pan': 0, 'gain': 1}]
+zero [0, 0] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 15.623472250958052, 'pan': 0.8901758200453939, 'gain': 0.6875305549808389}]
+restored [0.010880884882199949, 0.1258338341333833] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 15.623472250958052, 'pan': 0.8901758200453939, 'gain': 0.6875305549808389}]
+RX [0.027449483739753117, 0.031141342487001036] [{'node': None, 'end': 'A', 'distance': 37.15503192927554, 'pan': 0.08012199836396014, 'gain': 0.38556210088405574}]
+PASS
+--- bdrive2
+idle [0.038271153348989645, 0.01562761645192086] []
+power [0.09076168106265353, 0.09076168106265353] []
+{'mode': 'power', 'live': True, 'speed': 72, 'load': 1, 'motorHz': 14.107531678035572, 'meshHz': 338.58076027285375}
+coast [0.03547770045310223, 0.03547770045310223] []
+off [0, 0] []
+active [0.007148267333909301, 0.006940281535150778] []
+rebound [0.010163717221537668, 0.009869332258757557] []
+new gesture [0.02567365057214094, 0.025039777371721715] []
+DRIVE PASS
+--- bvariant
+P253 import, weathering, inspection, static fallback PASS
+--- bgeometry
+GG
+studio {'N': 41, 'errMM': 6.085071127927999, 'flangeMM': 17.490746387341744, 'railMM': 0.0004743000152782361, 'wireMM': 0, 'tie': 5.403273425907962e-09, 'back': 0}
+leftLine {'N': 32, 'errMM': 4.288601788548174, 'flangeMM': 19.21471941286593, 'railMM': 0.0008801880129285469, 'wireMM': 0.0009328366270347797, 'tie': 5.252316581660921e-09, 'back': 0}
+rightLine {'N': 32, 'errMM': 4.288601788548174, 'flangeMM': 19.21471941286593, 'railMM': 0.0008801880129285469, 'wireMM': 0.0009328366270347797, 'tie': 5.252316581660921e-09, 'back': 0}
+straight {'N': 32, 'errMM': 0, 'flangeMM': 23.499999999999993, 'railMM': 1.7763568394002505e-12, 'wireMM': 1.7763568394002505e-12, 'tie': 0, 'back': 0}
+500 {'N': 32, 'errMM': 2.744597429580442, 'flangeMM': 20.756762823001345, 'railMM': 0.0008967930274262758, 'wireMM': 0.0008889031343371289, 'tie': 3.107092274440282e-09, 'back': 0}
+800 {'N': 32, 'errMM': 1.7153491737222915, 'flangeMM': 21.785182184454825, 'railMM': 0.0008784344943430618, 'wireMM': 0.0007256584539086847, 'tie': 2.757686530518999e-09, 'back': 0}
+pause and signed movement PASS
+RX
+studio {'N': 41, 'errMM': 7.553367117109744, 'flangeMM': None, 'railMM': 0.0004743000152782361, 'wireMM': 0, 'tie': 5.403273425907962e-09, 'back': 0}
+leftLine {'N': 32, 'errMM': 5.4181113510919365, 'flangeMM': None, 'railMM': 0.0008801880129285469, 'wireMM': 0.0009328366270347797, 'tie': 5.252316581660921e-09, 'back': 0}
+rightLine {'N': 32, 'errMM': 5.4181113510919365, 'flangeMM': None, 'railMM': 0.0008801880129285469, 'wireMM': 0.0009328366270347797, 'tie': 5.252316581660921e-09, 'back': 0}
+straight {'N': 32, 'errMM': 0, 'flangeMM': None, 'railMM': 1.7763568394002505e-12, 'wireMM': 1.7763568394002505e-12, 'tie': 0, 'back': 0}
+500 {'N': 32, 'errMM': 3.467458628523157, 'flangeMM': None, 'railMM': 0.0008967930274262758, 'wireMM': 0.0008889031343371289, 'tie': 3.107092274440282e-09, 'back': 0}
+800 {'N': 32, 'errMM': 2.1671469301585145, 'flangeMM': None, 'railMM': 0.0008784344943430618, 'wireMM': 0.0007256584539086847, 'tie': 2.757686530518999e-09, 'back': 0}
+pause and signed movement PASS
+--- brepeat
+plains repeat max component error 1.7408297026122455e-13
+mountain repeat max component error 1.7763568394002505e-13
+forest repeat max component error 1.7053025658242404e-13
+desert repeat max component error 1.7053025658242404e-13
+curve prefs, 390px width, studio toggle, cam controls PASS
+--- broute
+Left ['plains', 0, 1, '左弯 · R 320 m']
+Studio ['studio', 0, 1, '左弯 · R 320 m']
+Tangent ['plains', 120, 1, '直线']
+Right ['plains', 240, 1, '右弯 · R 320 m']
+forest ['forest', 240, 1, '右弯 · R 320 m']
+desert ['desert', 240, 1, '右弯 · R 320 m']
+mountain ['mountain', 240, 1, '右弯 · R 320 m']
+--- bfit
+pose studio -1 cumulative hits 0
+pose studio -0.5 cumulative hits 0
+pose studio 0 cumulative hits 0
+pose studio 0.5 cumulative hits 0
+pose studio 1 cumulative hits 0
+pose leftLine 0 cumulative hits 0
+pose leftLine 80 cumulative hits 0
+pose leftLine 160 cumulative hits 0
+pose leftLine 240 cumulative hits 0
+pose rightLine 0 cumulative hits 0
+pose rightLine 80 cumulative hits 0
+intersections []
+PASS sampled surface checks (excludes seating, hinge and same-rigid-group contacts)
+Blender 4.3.2
+Read blend: "/workspace/scratch/798ff64d6880/phaseB/G14/PRR_GG1_4935_P253.blend"
+
+Blender quit
+{"roots": ["PRR4935"], "nodes": 681, "triangles": 164342, "radius_nodes": 10, "images": 1}
+PRR4935 local node checks passed
+Non-seat hits Counter() joint categories 12
+poses per end 101 max closure error m 1.066240299940009e-06
+G06 PASS
+G14 A (6.229999542236328, 0.0, 4.315000057220459)
+G14 B (-6.229999542236328, -5.5513464047862726e-08, 4.315000057220459)
+G14 clearance PASS
+Blender 4.3.2
+Read blend: "/workspace/scratch/798ff64d6880/phaseB/G14/PRR_GG1_4935_P253.blend"
+
+Blender quit
+Existing nodes with mesh or transform delta: [] 0 textures identical: True
+New: ['AirHornBell_A', 'AirHornBell_B', 'AirHornHead_A', 'AirHornHead_B', 'AirHornMount_A', 'AirHornMount_B', 'AirHorn_A', 'AirHorn_B', 'HornEmitter_A', 'HornEmitter_B']
+PASS
+c1db6e8bc276e57cfe338dc341b16b2b96792dca39cd2a448f0d044d5952602b  out/PRR_GG1_4935_P253.glb
+7127f7b0d87d218d5053e54b51377bab0fc6b1ef45dbba215ff5c5384d1f748d  out/RailwayViewer_v0.8.1.html
+f7460440fb05b9f5f5cdf0e0e50dadce259451e1cb6c9273c7173c2fc63de97f  out/TestLocomotive.glb
+33005883e14aa332522152e516c723d2d45cfab29f5ece9535cf6944d0455bff  G14/PRR_GG1_4935_P253.blend
+f65c8ee158fcae4373169aafeac75476d39e6eff2f9f4a770554d0efd613c070  GG1_P253_Drive.wav

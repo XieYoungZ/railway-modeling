@@ -1,0 +1,210 @@
+{
+  "CNW1066_R12.blend": {
+    "sha256": "8aeff2ebe1903bd98fe33441fe9e783dc01a34f91554ece97a64d4eb2f6703d1",
+    "max_origin_error_mm": 0.0002975463875287687,
+    "origins_mm_errors": {
+      "Wheelset_B1": 4.33921814035898e-05,
+      "Wheelset_B2": 4.577636714131472e-05,
+      "Wheelset_A2": 4.577636714131472e-05,
+      "Wheelset_A1": 4.33921814035898e-05,
+      "FrameB": 4.3487548673226684e-05,
+      "Coupling_Point_B": 0.00028076171787461135,
+      "PilotB": 8.926391625863062e-05,
+      "FrameA": 4.3487548673226684e-05,
+      "Coupling_Point_A": 0.0002975463875287687,
+      "PilotA": 0.00010604858413643115
+    },
+    "bbox": [
+      [
+        -8.591024398803711,
+        8.438624382019043
+      ],
+      [
+        -1.5240000486373901,
+        1.5240000486373901
+      ],
+      [
+        -0.027000069618225098,
+        4.394199848175049
+      ]
+    ],
+    "hood_lengths": [
+      2.5199999809265137,
+      9.670000076293945
+    ],
+    "R03b": {
+      "Hood_A": {
+        "max_error_mm": 0.00022820275180635008,
+        "samples": 82
+      },
+      "Hood_B": {
+        "max_error_mm": 0.00023196557918936378,
+        "samples": 82
+      },
+      "Roof_Cab": {
+        "max_error_mm": 0.00021839848241000936,
+        "samples": 49
+      }
+    },
+    "Seat_AL_contact_mm": 0.0,
+    "Seat_AR_contact_mm": 0.0,
+    "Pilot_plate_A_A": [
+      17.499983310699463,
+      "Draft_yoke_A"
+    ],
+    "Underframe_A": [
+      84.40005779266357,
+      "Draft_yoke_A"
+    ],
+    "A": {
+      "pairs": 825,
+      "intersections": [],
+      "vertical_envelope_gap_mm": 15.400052070617676
+    },
+    "Seat_BL_contact_mm": 0.0,
+    "Seat_BR_contact_mm": 0.0,
+    "Pilot_plate_B_B": [
+      17.499983310699463,
+      "Draft_yoke_B"
+    ],
+    "Underframe_B": [
+      84.40005779266357,
+      "Draft_yoke_B"
+    ],
+    "B": {
+      "pairs": 825,
+      "intersections": [],
+      "vertical_envelope_gap_mm": 15.400052070617676
+    },
+    "roll_checked": 4,
+    "yaw_pairs": 544616,
+    "UV_absent": [
+      "Draft_yoke_A",
+      "Keeper_A",
+      "Forging_A",
+      "Guard_A",
+      "Hinge_cheeks_A",
+      "Horn_rib_A",
+      "Tongue_A",
+      "Knuckle_Pin_A",
+      "Pin_retainer_A",
+      "Shank_A",
+      "Striker_A",
+      "Draft_yoke_B",
+      "Keeper_B",
+      "Forging_B",
+      "Guard_B",
+      "Hinge_cheeks_B",
+      "Horn_rib_B",
+      "Tongue_B",
+      "Knuckle_Pin_B",
+      "Pin_retainer_B",
+      "Shank_B",
+      "Striker_B"
+    ]
+  },
+  "CNW1066_R12.glb": {
+    "sha256": "58994becceef724baf6484229adec20a794af0c97c5ba210899a4ed7a7e035e6",
+    "max_origin_error_mm": 0.0002975463875287687,
+    "origins_mm_errors": {
+      "Wheelset_B1": 4.33921814035898e-05,
+      "Wheelset_B2": 4.577636714131472e-05,
+      "Wheelset_A2": 4.577636714131472e-05,
+      "Wheelset_A1": 4.33921814035898e-05,
+      "FrameB": 4.3487548673226684e-05,
+      "Coupling_Point_B": 0.00028076171787461135,
+      "PilotB": 8.926391625863062e-05,
+      "FrameA": 4.3487548673226684e-05,
+      "Coupling_Point_A": 0.0002975463875287687,
+      "PilotA": 0.00010604858413643115
+    },
+    "bbox": [
+      [
+        -8.591024398803711,
+        8.438624382019043
+      ],
+      [
+        -1.5240000486373901,
+        1.5240000486373901
+      ],
+      [
+        -0.027000069618225098,
+        4.394199848175049
+      ]
+    ],
+    "hood_lengths": [
+      2.5199999809265137,
+      9.670000076293945
+    ],
+    "R03b": {
+      "Hood_A": {
+        "max_error_mm": 0.00022820275180635008,
+        "samples": 82
+      },
+      "Hood_B": {
+        "max_error_mm": 0.00023196557918936378,
+        "samples": 82
+      },
+      "Roof_Cab": {
+        "max_error_mm": 0.00021839848241000936,
+        "samples": 49
+      }
+    },
+    "Seat_AL_contact_mm": 0.0,
+    "Seat_AR_contact_mm": 0.0,
+    "Pilot_plate_A_A": [
+      17.499983310699463,
+      "Draft_yoke_A"
+    ],
+    "Underframe_A": [
+      84.40005779266357,
+      "Draft_yoke_A"
+    ],
+    "A": {
+      "pairs": 825,
+      "intersections": [],
+      "vertical_envelope_gap_mm": 15.400052070617676
+    },
+    "Seat_BL_contact_mm": 0.0,
+    "Seat_BR_contact_mm": 0.0,
+    "Pilot_plate_B_B": [
+      17.499983310699463,
+      "Draft_yoke_B"
+    ],
+    "Underframe_B": [
+      84.40005779266357,
+      "Draft_yoke_B"
+    ],
+    "B": {
+      "pairs": 825,
+      "intersections": [],
+      "vertical_envelope_gap_mm": 15.400052070617676
+    },
+    "roll_checked": 4,
+    "yaw_pairs": 544616,
+    "UV_absent": [
+      "Draft_yoke_A",
+      "Keeper_A",
+      "Forging_A",
+      "Guard_A",
+      "Hinge_cheeks_A",
+      "Horn_rib_A",
+      "Tongue_A",
+      "Knuckle_Pin_A",
+      "Pin_retainer_A",
+      "Shank_A",
+      "Striker_A",
+      "Draft_yoke_B",
+      "Keeper_B",
+      "Forging_B",
+      "Guard_B",
+      "Hinge_cheeks_B",
+      "Horn_rib_B",
+      "Tongue_B",
+      "Knuckle_Pin_B",
+      "Pin_retainer_B",
+      "Shank_B",
+      "Striker_B"
+    ]
+  }
+}
