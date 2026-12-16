@@ -1,0 +1,50 @@
+RS03 + RS04 · Studio v0.4.0 / Viewer v0.9.6 · 2026-12-15 · baseline 8d2c088
+Blender 4.3.2 CPU, Node 24.22.3, npm 11.19.1, Three.js 0.173.0, esbuild 0.25.0
+Two builds in separate folders and the local Cloud Preview responses match byte for byte.
+342823820b1b58ae424f7febfe8545ceb1abcca52237cbbee29f347069da4e38  RailwayStudio_v0.4.0.html
+7ff5e1b74e3302454ed0b1fe2f768ac181668b6c71c40a3db5ad9a70ed79e57c  ../../viewer/out/RailwayViewer_v0.9.6.html
+6981fe25bbd6ed730f02c53398e1ff2b0208b312ae2e50fc54d0d63d6cdc1117  stage.glb
+1f19df886874b8692ec76cc29255dbc75a3ea343e1a55e527ff0a9c61740db99  ../../viewer/package-lock.json
+58994becceef724baf6484229adec20a794af0c97c5ba210899a4ed7a7e035e6  ../../viewer/out/CNW1066_R12.glb
+c1db6e8bc276e57cfe338dc341b16b2b96792dca39cd2a448f0d044d5952602b  ../../viewer/out/PRR_GG1_4935_P253.glb
+f7460440fb05b9f5f5cdf0e0e50dadce259451e1cb6c9273c7173c2fc63de97f  ../../viewer/out/TestLocomotive.glb
+All three GLBs embedded in both HTML builds. Embedded Studio page matches standalone.
+Frozen Viewer checksums, existing release manifests and 314 baseline asset hashes passed.
+Frozen Viewer geometry sweep passed 69,156 samples. No changes to movement geometry.
+Blender presets. Reopen packed .blend, compare parameter values and 30 projected points per preset.
+CHECK CNW1066.json parameter error 2.86102294921875e-06 pixel error 0.0009612485784046597
+CHECK PRR4935.json parameter error 8.29696655291201e-06 pixel error 0.0015801461923925803
+CHECK RS1-cab.json parameter error 2.86102294921875e-06 pixel error 0.00034039155724008524
+CHECK RX-00.json parameter error 6.580352783114307e-06 pixel error 0.0017357551796400206
+PASS Studio calibration
+Read browser-downloaded .blend in Blender. Edited 82 mm lens, exposure, lights and track returned via embedded text script.
+edited.json 82 -0.4000000059604645 3210 False False
+custom-back.json 58 0.4 3580 True True
+PASS Blender edits to Studio
+WebGL and Cycles comparison. Three whole-vehicle proofs at 960 x 540, 24 samples.
+RS-1 cab JPEG at 1280 x 720 and same-preset Cycles PNG at 1280 x 720, 128 samples.
+Image framing matched in visual checks. Reflections, shadows and noise differ.
+Server rejected malformed input and missing action header (400). No project directory listing (404).
+Playwright + Chromium software rendering, preview.py server
+Loaded Railway Viewer · v0.9.6
+Studio CNW1066 Railway Studio · RS-1 #1066
+Invalid JSON rejected without state change
+Blender file 4684275
+Proof CNW1066 · 58 mm · Cycles 试拍完成
+Restored custom preset
+Studio PRR4935 Railway Studio · GG1 #4935
+Studio RX-00 Railway Studio · RX-00
+Studio CNW1066 Railway Studio · RS-1 #1066
+Studio local Railway Studio · 本地 GLB
+Studio PRR4935 Railway Studio · GG1 #4935
+PASS 156.0.8078.79
+Offline route, Viewer state and mobile widths (test waits for async model loading)
+Viewer suspended 69.55366666666663 12 side
+Embedded PDF 215267
+Motion resumed, camera and weather preserved
+Same Studio, lens, shot and output retained. Paused Viewer remained paused.
+Round trip ggBtn PRR4935
+Round trip rxBtn RX-00
+Round trip file CNW1066
+PASS Chromium 156.0.8078.79 mobile widths, no network requests or console errors
+The user device, hosted client download policy, physical audio, 4K and 8K Cycles output were not tested.
