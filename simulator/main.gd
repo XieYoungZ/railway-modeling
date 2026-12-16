@@ -19,6 +19,7 @@ var pitch := 0.0
 var distance := 0.0
 var fingers := {}
 var stage := Track.new()
+var motion := preload("res://motion.gd").new()
 
 func _ready() -> void:
 	stage.name = "Track"
@@ -92,6 +93,8 @@ func select_train(index: int) -> void:
 				node.set_surface_override_material(i, glass)
 			if m is BaseMaterial3D and m.albedo_texture:
 				m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	motion.bind(train,index)
+	stage.set_curve(0,0)
 	view(maxi(0, preset))
 	print("Loaded ",train.name,"  span=",span," m")
 
@@ -128,6 +131,12 @@ func view(id: int) -> void:
 			yaw = 0
 			pitch = PI * 0.5 - 0.001
 			height = 3.5
+		5:
+			focus = motion.axles[0].global_position
+			yaw = 0.19
+			pitch = 0.085
+			width = 4.6
+			height = 2.2
 		4:
 			focus = train.find_child("Coupling_Point_A",true,false).global_position
 			yaw = 0.94
@@ -172,6 +181,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		match e.keycode:
 			KEY_1, KEY_2: select_train(e.keycode - KEY_1)
 			KEY_R: view(0)
+			KEY_SPACE: hud.toggle_running()
+			KEY_F: hud.reverse_direction()
+			KEY_0: reset_motion()
 			KEY_L: set_light(not warm)
 			KEY_H: hud.visible = not hud.visible
 			KEY_ESCAPE: hud.visible = true
@@ -194,3 +206,22 @@ func _unhandled_input(e: InputEvent) -> void:
 			var ids := fingers.keys()
 			var other: Vector2 = fingers[ids[1] if ids[0]==e.index else ids[0]]
 			adjust(e.relative*0.5, maxf(1,old.distance_to(other))/maxf(1,e.position.distance_to(other)),true)
+
+func _physics_process(delta: float) -> void:
+	if not train:
+		return
+	motion.tick(delta)
+	if motion.running:
+		stage.scroll(motion.meters)
+
+func set_curve(side: int) -> void:
+	motion.steer(side)
+	stage.set_curve(side / motion.RADIUS, motion.meters)
+	if preset == 4 or preset == 5:
+		view(preset)
+	hud.sync()
+
+func reset_motion() -> void:
+	motion.reset()
+	stage.set_curve(0,0)
+	view(0)

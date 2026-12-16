@@ -70,11 +70,73 @@ func batch(id: String, size: Vector3, positions: Array[Vector3], mat: Material, 
 	mm.use_colors = tint
 	mm.mesh = mesh
 	mm.instance_count = positions.size()
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 1066
+
 	for i in positions.size():
 		mm.set_instance_transform(i, Transform3D(Basis(), positions[i]))
 		if tint:
-			mm.set_instance_color(i, Color("5e493b").lerp(Color("302a28"), rng.randf()))
+			mm.set_instance_color(i, Color("49392f"))
 	node.multimesh = mm
 	add_child(node)
+
+# The camera travels with the vehicle. Rebuild the continuous rail profiles
+# when curvature changes, then move the three sleeper batches by an arc offset.
+var originals := {}
+var batches := {}
+var k := 0.0
+
+func arc(s: float) -> Transform3D:
+	if k == 0:
+		return Transform3D(Basis(), Vector3(s,0,0))
+	var a := k*s
+	return Transform3D(Basis(Vector3.UP,a),Vector3(sin(a)/k,0,-2.0*pow(sin(a/2),2)/k))
+
+func set_curve(curvature: float, meters: float) -> void:
+	if curvature == k:
+		scroll(meters)
+		return
+	k = curvature
+	for node in get_children():
+		if node is MultiMeshInstance3D:
+			var mm: MultiMesh = node.multimesh
+			if not batches.has(node):
+				var transforms: Array[Transform3D] = []
+				for i in mm.instance_count:
+					transforms.append(mm.get_instance_transform(i))
+				batches[node] = transforms
+			for i in mm.instance_count:
+				var p: Vector3 = batches[node][i].origin
+				mm.set_instance_transform(i, arc(p.x).translated_local(Vector3(0,p.y,p.z)))
+		elif node.name == "Floor":
+			node.mesh.material.set_shader_parameter("curve", k)
+		else:
+			bend(node)
+	scroll(meters)
+
+func bend(node: MeshInstance3D) -> void:
+	if not originals.has(node):
+		originals[node] = node.mesh
+	var box_mesh: BoxMesh = originals[node]
+	if k == 0:
+		node.mesh = box_mesh
+		return
+	box_mesh.subdivide_width = 215
+	var arrays := box_mesh.get_mesh_arrays()
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var inv := node.transform.affine_inverse()
+	for i in points.size():
+		var p := node.transform * points[i]
+		var t := arc(p.x)
+		points[i] = inv * (t * Vector3(0,p.y,p.z))
+		normals[i] = inv.basis * t.basis * node.basis * normals[i]
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var result := ArrayMesh.new()
+	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	result.surface_set_material(0,box_mesh.material)
+	node.mesh = result
+
+func scroll(meters: float) -> void:
+	var shift := arc(-fposmod(meters + 0.302, 0.604) + 0.302)
+	for batch_node in [get_node("Ties"),get_node("Plates"),get_node("Spikes")]:
+		batch_node.transform = shift
