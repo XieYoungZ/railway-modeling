@@ -1,0 +1,3 @@
+23 423 167124 22 embedded 4096x2048 4994d4aefb46ca12bdf86d32b5f8ff909bc1c845068ba33dd5a299ada8c2eb86 ['BoardGlass', 'Cab', 'Doors', 'Hood_A', 'Hood_B']
+24 423 167124 22 embedded 4096x2048 40e63db6d47818be86189d7030894deb7a4ebec472ffe64ba7616b48e62a4ec3 ['BoardGlass', 'Cab', 'Doors', 'Hood_A', 'Hood_B', 'SillPad']
+PASS original 423 transforms, parents, 167124 triangles, five UV sets and both side projections

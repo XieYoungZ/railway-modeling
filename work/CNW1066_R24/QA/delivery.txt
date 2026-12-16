@@ -1,0 +1,9 @@
+v24.22.3
+11.19.1
+1f19df886874b8692ec76cc29255dbc75a3ea343e1a55e527ff0a9c61740db99  ../../viewer/package-lock.json
+f7460440fb05b9f5f5cdf0e0e50dadce259451e1cb6c9273c7173c2fc63de97f  preview/viewer/out/TestLocomotive.glb
+c1db6e8bc276e57cfe338dc341b16b2b96792dca39cd2a448f0d044d5952602b  preview/viewer/out/PRR_GG1_4935_P253.glb
+11cf59afb8284b0481ec77e8128401d02df2dc91e04f6be6bbe2232915f95c0f  preview/viewer/out/CNW1066_R24.glb
+990027e041fb94ce607b50d96ed4dbd9946c84fb6b2295812604212d94cdc0b3  CNW1066_R23_R24.html
+8176548b46d06970bc2d75a72b0ec6cb4e6d08921655e2451c8d3b22f7be2ad7  RailwayStudio_v0.4.0_CNW1066_R24.html
+4d5c3d2680fb32270d635c08b7de7a0f3689fd1f58969d1f3dde4d1c1a2781fa  RailwayViewer_v0.9.6_CNW1066_R24.html
