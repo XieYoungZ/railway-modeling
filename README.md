@@ -2,6 +2,8 @@
 
 从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。私有仓库 `XieYoungZ/railway-modeling` 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
 
+**Railway Simulator · 主游戏**　[游戏设计](simulator/GDD.md) · [Roadmap](simulator/ROADMAP.md) · [Godot 原型](simulator/README.md)。下一版 v0.2 计划做一盒桌面 N Gauge 入门套装，先让一台 RS-1 在固定的正圆轨道上运行。Viewer 继续用于建模检查，Studio 暂缓新增功能。
+
 **Viewer v0.9.7 + Studio v0.4.0**　[联动版单文件](viewer/out/RailwayViewer_v0.9.7.html) · [速度配置、复现和验证](viewer/v097/README.md)。内置 R24、P253 与 RX-00。速度滑杆、车辆信息、暂停恢复和历史速度按车型限速。
 
 **保留版 v0.9.6 + Studio v0.4.0**　[联动版单文件](viewer/out/RailwayViewer_v0.9.6.html) · [独立摄影棚](studio/rs04/RailwayStudio_v0.4.0.html) · [摄影与 Blender 往返](studio/rs04/README.md) · [构建及验证](viewer/linked04/README.md)。从 Viewer 顶栏带当前车辆进入 Studio，再点「返回 Viewer」继续行驶。内置 RS-1 R12、GG1 P253 和 RX-00 支持预设 JSON 往返、Cycles 试拍及 .blend 工程下载。仅 Cloud Preview 或本地配套服务运行 Cycles。外部 GLB 仅在本机 WebGL 拍摄。
