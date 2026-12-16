@@ -1,8 +1,8 @@
 # Railway · 建模、Viewer 与 Studio 项目交接
 
-2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.6 / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
+2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
-**Phase 2 候选 · 2026-12-15**　[RS-1 R24](work/CNW1066_R24/README.md) 已完成 01–07，待目视确认。恢复入口见第 4 节。
+**Phase 2 候选 · 2026-12-15**　[RS-1 R24](work/CNW1066_R24/README.md) 已完成 01–07，用户反馈没有问题，已接入 v0.9.7，未另行冻结 P2。恢复入口见第 4 节。
 
 ## 1. Project Overview ｜ 项目概览
 
@@ -12,16 +12,18 @@
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Viewer | v0.9.6 已验收 | 当前车型进入 Studio v0.4.0、三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
+| Railway Viewer | v0.9.7 | R24、分车型限速、当前车型进入 Studio v0.4.0、三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
 | GG1 历史回退 | Phase 2.5.2 | 160,334 三角面、671 节点、31 材质、4096 × 2048 UV 五金线、双端 Janney 与 Pilot |
 | PRR GG1 #4935 | Phase 2.5.3 Master | 164,342 三角面、681 节点、31 材质，两端风笛及声源。正式母版 |
 | Railway Studio | v0.4.0 已验收 | 三车 WebGL、摄影预设双向 JSON、Blender Cycles 试拍、可编辑工程。v0.1 与 RS02 保留 GG1 P252 |
 | ALCO RS-1 C&NW 1066 | R12 · Phase 1 技术验收通过 | 48,904 三角面、321 节点、22 材质，已接入 Viewer v0.9.4，用户实机反馈待收集 |
-| ALCO RS-1 C&NW 1066 · Phase 2 候选 | R24 · 涂装、标识与材质 | 167,124 三角面、423 节点、22 材质，候选联动包独立于正式版 |
+| ALCO RS-1 C&NW 1066 · Phase 2 候选 | R24 · 涂装、标识与材质 | 167,124 三角面、423 节点、22 材质，v0.9.7 内置，R12 保留在 v0.9.6 |
 | RX-00 | Phase 0 | 4,768 三角面，2-C+C-2 测试车 |
 | 机械系统 | Level 2 ＋单车线路采样 | 双车架按弦角转向，T05 专项仍待验收 |
 
 ## 3. Completed Tasks ｜ 已完成
+
+- [x] 2026-12-15 · Viewer v0.9.7 分车型速度上限。保留 R24、P253 与 RX-00，见第 4 节。
 
 - [x] 2026-12-15 · 07 R24 早期运营涂装、车号及材质。保留 R23 及两版同机位样片。
 
@@ -95,6 +97,14 @@
 - [x] 2026-12-14 · v0.9.3。UI04–06 已完成。新增 SVG 图标、线路示意、专业设置悬停及键盘焦点提示、15 张 WebP 实景缩略图。缩略图由 v0.9.1 的 GG1、RX-00 实际渲染，固定示例不随外部模型变化。 UI07–09 已完成本轮交互回归。按 I 或右上角沉浸按钮隐藏界面，Esc、I 或移到右侧后点恢复。触屏轻点再点恢复。分组复位只影响对应设置，历史参数、模型和音色保持原协议。
 
 ## 4. Current Work in Progress ｜ 当前状态
+
+### Railway Viewer v0.9.7 · Checkpoint · 2026-12-15
+
+基线 main a238e82（PR #4，R24 已合入），分支 viewer/per-vehicle-speed-097。用户对 R24 反馈没有问题，要求按车型限制速度并合并更新。保留原 R12 P1 与 GG1 P253 Master。当前 Viewer 直接内置 R24 及其 Studio v0.4.0。
+
+- [x] [联动 HTML](viewer/out/RailwayViewer_v0.9.7.html) · [实现与依据](viewer/v097/README.md) · [验证](viewer/v097/QA.txt) · [回退 v0.9.6](viewer/out/RailwayViewer_v0.9.6.html)。
+- [x] 前后方向、启停、切车、旧设置、同车型 GLB 均使用配置上限。RS-1 采用 TP-600 p.201 的 75∶16、60 mph，GG1 采用 24∶77 客运 100 mph。转为 km/h 后向下保留一位小数，分别为 96.5 和 160.9。RX-00 是测试车，保留 160。
+- 更新 START_HERE 入口和恢复指引。未改变实际加减速方式、车模、音频或摄影逻辑。v0.9.7 通过独立构建目录复用既有源文件。早期检查点的默认版本和待确认状态仅适用于当时。
 
 ### C&NW 1066 · R24 Checkpoint · 2026-12-15
 
@@ -298,6 +308,8 @@ R10＋R11 合并交付 CNW1066_R11.blend、同名 GLB、PNG、_Detail.png 与 _S
 
 ## 7. Important Files & Dependencies ｜ 重要文件
 
+- 当前 Viewer 入口为 viewer/out/RailwayViewer_v0.9.7.html。新构建与测试见 viewer/v097/，使用 R24 及其相应的 Studio 联动包。
+
 C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066_R12_Source.zip 内容一致。Blender 4.3.2。atlas.py 生成图集，build.py 调用 details.py 与 paint.py。GLB SHA-256 为 58994becceef724baf6484229adec20a794af0c97c5ba210899a4ed7a7e035e6。R11 灰模、R08 比例基线可回退。
 
  
@@ -316,6 +328,8 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
 - 新 Thread 按文件名寻找最新版本。不要依赖旧 Thread 的临时目录，也不要假设其他对话全部可见。
 
 ## 8. Known Issues & Failed Approaches ｜ 已知问题
+
+RS-1 #1066 的具体齿比未证实。当前按原厂通用配置限速。v0.9.7 不模拟线路限速与 V46 实际牵引、制动。
 
 尚无 #1066 同期原车照片证实字标、短罩 V 纹或准确色值。附件外宽 3408 mm 为照片估算。保留电机与枢轴座六组未连通几何。未模拟动态悬挂、软管和内饰。离线 HTML 采用 Chromium 断网拦截入口验证，用户设备 file:// 直开和性能待反馈。
 
@@ -351,11 +365,12 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 | Priority | Task | Effort | 推荐理由 |
 |---|---|---|---|
-| P0 | 目视复核 R24 的两行车号、端纹、凸窗和底架 | 🟢 Low | 对照页保留同机位 R23 |
+| 完成 | ☑ 目视复核 R24 | 🟢 Low | 用户反馈没有问题，保留 R23 |
+| P0 | 体验 v0.9.7 三车速度操作 | 🟢 Low | 检查最高速度与续跑手感 |
 | 按反馈 | 字标、颜色、粗糙度与局部五金微调 | 🔵 Medium | 可复用现有贴图与参数 |
 | 待新证据 | #1066 窗盒尺寸、限界与历史配置核定 | 🟠 High | 需要可量测的原车照片或图纸 |
 
-下一项建议 🟢 Low 目视复核。配色、字标及局部五金反馈可合并为 🔵 Medium。原车尺寸和限界核定建议独立 🟠 High。
+下一项建议 🟢 Low 体验分车型限速。配色、字标及局部五金反馈可合并为 🔵 Medium。原车尺寸和限界核定建议独立 🟠 High。
 
 ### RS-1 Phase 1 · 技术验收完成
 
@@ -521,4 +536,4 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Modeling · ALCO RS-1 C&NW #1066。核对 GitHub main 最新 SHA 及 R24 合并记录，保护未提交修改。使用 Railway Modeling Skill，读根状态第 4、9 节和 work/CNW1066_R24/QA/Handoff.md，核对 SHA256SUMS，恢复 R24 Viewer 和 R23 / R24 对照。保留 cab_dx=0、节点、机械接口、左右侧梯、凸窗、底架和冻结母版。先报告现状，等我指定修改。未经新确认不做 Commit、Push、PR、Merge。
+> /resume 继续 Railway Modeling · ALCO RS-1 C&NW #1066。核对 GitHub main 最新 SHA 及 R24 合并记录，保护未提交修改。使用 Railway Modeling Skill，读根状态第 4、9 节和 work/CNW1066_R24/QA/Handoff.md，核对 SHA256SUMS，读 viewer/v097/README.md，恢复 Viewer v0.9.7（R24）和 Studio v0.4.0。核对三车限速及合并记录。保留 cab_dx=0、节点、机械接口、左右侧梯、凸窗、底架和冻结母版。先报告现状，等我指定修改。未经新确认不做 Commit、Push、PR、Merge。

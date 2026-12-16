@@ -1,0 +1,31 @@
+Viewer v0.9.7 · 2026-12-15 · base a238e82
+Node v24.22.3, npm 11.19.1, Python 3.12.14, Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Final HTML · 50,155,248 bytes. Clean staged build, delivery and port 3000 SHA-256 identical.
+Viewer and embedded Studio GLBs match all three source assets. Embedded Studio matches R24 standalone.
+Studio R24 SHA-256 8176548b46d06970bc2d75a72b0ec6cb4e6d08921655e2451c8d3b22f7be2ad7
+R24, R12 P1 and GG1 P253 manifests passed. START_HERE links verified.
+
+test_speed.py · final HTML, offline intercepted entry. User file:// not tested.
+Fixed 23px compact sidebar overflow at GG1 maximum. Checked 1024, 375 and 320px widths.
+PASS CNW1066 cap 96.5 memory 96.5 reverse + resume
+PASS PRR4935 cap 160.9 memory 160.9 reverse + resume
+PASS RX-00 cap 160 memory 72 reverse + resume
+PASS offline, keyboard, narrow layouts, switch, reset, imported R24 GLB
+
+regression.py · before final speed-row CSS fit. Only two CSS rules changed, all JS and embedded assets byte-identical.
+{
+  total: 69156,
+  mm: 0.0000014706319564282919,
+  heightMM: 0.0000433921814035898,
+  deg: 1.5040429122526815,
+  spanDeltaMM: 3.552713678800501e-12,
+  start: 16.757649421691895
+}
+Viewer suspended 39.49833333333333 12 side
+Embedded PDF 218797
+Motion resumed, camera and weather preserved
+Same Studio, lens, shot and output retained. Paused Viewer remained paused.
+Round trip ggBtn PRR4935
+Round trip rxBtn RX-00
+Round trip file CNW1066
+PASS Chromium 156.0.8078.79 mobile widths, no network requests or console errors
