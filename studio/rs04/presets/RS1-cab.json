@@ -1,0 +1,186 @@
+{
+  "schema": "railway.studio/1",
+  "vehicle": "CNW1066",
+  "revision": "R12",
+  "shot": 4,
+  "camera": {
+    "position": [
+      -7.6,
+      -9.4,
+      4.7
+    ],
+    "target": [
+      -3.7200000000000006,
+      0,
+      2.95
+    ],
+    "sensor_mm": 36,
+    "lens_mm": 58,
+    "fstop": 4.5,
+    "focus_m": 8.8,
+    "dof": true
+  },
+  "lights": [
+    {
+      "name": "01 Key",
+      "position": [
+        11,
+        -12,
+        13
+      ],
+      "target": [
+        4,
+        0,
+        2
+      ],
+      "power": 3580,
+      "width": 10,
+      "height": 6,
+      "color": [
+        1,
+        0.8387990117372213,
+        0.6795424696265424
+      ],
+      "on": true
+    },
+    {
+      "name": "02 Fill",
+      "position": [
+        -10,
+        -10,
+        6
+      ],
+      "target": [
+        -5,
+        0,
+        2
+      ],
+      "power": 1250,
+      "width": 11,
+      "height": 6,
+      "color": [
+        0.6795424696265424,
+        0.8227857543924378,
+        1
+      ],
+      "on": true
+    },
+    {
+      "name": "03 Rim",
+      "position": [
+        -4,
+        6,
+        10
+      ],
+      "target": [
+        0,
+        0,
+        3
+      ],
+      "power": 2600,
+      "width": 20,
+      "height": 2,
+      "color": [
+        0.7083757798856457,
+        0.8631572134510892,
+        1
+      ],
+      "on": true
+    },
+    {
+      "name": "04 Strip",
+      "position": [
+        0,
+        -4,
+        11
+      ],
+      "target": [
+        0,
+        0,
+        3
+      ],
+      "power": 1350,
+      "width": 25,
+      "height": 1.1,
+      "color": [
+        1,
+        0.9559733532482866,
+        0.8713671191959567
+      ],
+      "on": true
+    },
+    {
+      "name": "05 Wall wash",
+      "position": [
+        -18,
+        7,
+        5
+      ],
+      "target": [
+        -23,
+        15,
+        6
+      ],
+      "power": 2800,
+      "width": 9,
+      "height": 4,
+      "color": [
+        0.5028864580233624,
+        0.7011018919268015,
+        1
+      ],
+      "on": true
+    },
+    {
+      "name": "06 Nose",
+      "position": [
+        18,
+        -2,
+        6
+      ],
+      "target": [
+        10,
+        0,
+        2.5
+      ],
+      "power": 1250,
+      "width": 5,
+      "height": 4,
+      "color": [
+        1,
+        0.8387990117372213,
+        0.6866853124288864
+      ],
+      "on": true
+    }
+  ],
+  "backdrop": {
+    "color": [
+      0.09530746662221588,
+      0.02121901037134225,
+      0.030713443727452196
+    ],
+    "roughness": 0.64,
+    "track": true
+  },
+  "paint": {
+    "roughness": 0.68,
+    "metallic": 0.06,
+    "coat": 0.06,
+    "coat_roughness": 0.5,
+    "accent": 0.49000000953674316
+  },
+  "render": {
+    "width": 1280,
+    "format": "jpeg",
+    "quality": 92,
+    "height": 720,
+    "ambient": 0.24,
+    "exposure": 0.4,
+    "world": [
+      0.28,
+      0.34,
+      0.46
+    ]
+  }
+}

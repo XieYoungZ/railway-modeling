@@ -1,0 +1,7 @@
+{
+ "camera":{"lens_mm":[18,180],"fstop":[1,22],"focus_m":[0.5,120]},
+ "render":{"exposure":[-3,3],"ambient":[0,1.5]},
+ "paint":{"roughness":[0.05,1],"metallic":[0,1],"coat":[0,1],"coat_roughness":[0.05,1],"accent":[0,1]},
+ "backdrop":{"roughness":[0.05,1]},
+ "light":{"power":[0,9000],"width":[0.5,30],"height":[0.5,20]}
+}
