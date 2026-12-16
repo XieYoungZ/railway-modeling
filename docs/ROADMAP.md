@@ -1,6 +1,6 @@
 # Railway Simulator · Roadmap
 
-2026-12-16 · [游戏设计](GDD.md) · [原型说明](README.md) · [项目交接](../Railway_PROJECT_STATUS.md)
+2026-12-16 · [游戏设计](GDD.md) · [原型说明](../simulator/README.md) · [项目交接](../Railway_PROJECT_STATUS.md)
 
 **当前目标是 v0.2 First Layout。** GD01–04 与 GD05a 是技术原型记录。GD04 已能在展示台演示轮对、车架和双弓，用户指出机车留在原处、枕木后移而地面静止。第一版沙盘必须让机车真实绕桌面行驶。
 

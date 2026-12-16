@@ -1,6 +1,6 @@
 # Railway Simulator · Digital N Gauge 游戏设计
 
-2026-12-16 · 设计稿 v0.1 · [开发路线图](ROADMAP.md) · [现有 Godot 原型](README.md) · [项目状态](../Railway_PROJECT_STATUS.md)
+2026-12-16 · 设计稿 v0.1 · [开发路线图](ROADMAP.md) · [现有 Godot 原型](../simulator/README.md) · [项目状态](../Railway_PROJECT_STATUS.md)
 
 ## 想留在桌面上的一圈铁路
 

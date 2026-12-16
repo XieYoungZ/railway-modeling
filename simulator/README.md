@@ -2,9 +2,9 @@
 
 这是独立的 Godot 4.7.2 标准版工程。当前演示两台机车的轮对、转向架和 GG1 双弓。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
-[游戏设计](GDD.md) · [Roadmap](ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
+[游戏设计](../docs/GDD.md) · [Roadmap](../docs/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
 
-**下一版 v0.2 First Layout** 计划让一台 RS-1 沿预拼的正圆弯轨在桌面上实际移动。当前 GD04 仍是机械展示台，机车留在原处，枕木后移，地面保持静止。详见[首圈目标与验收](ROADMAP.md#first-layout)。
+**下一版 v0.2 First Layout** 计划让一台 RS-1 沿预拼的正圆弯轨在桌面上实际移动。当前 GD04 仍是机械展示台，机车留在原处，枕木后移，地面保持静止。详见[首圈目标与验收](../docs/ROADMAP.md#first-layout)。
 
 ## GD04 原型操作
 

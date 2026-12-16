@@ -1,6 +1,6 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-16 · 主线确定**　Railway Simulator v0.2 First Layout 以一台 RS-1 和一圈预拼的正圆弯轨起步。[游戏设计](simulator/GDD.md) · [Roadmap](simulator/ROADMAP.md)。已完成规划，尚未实现。
+**2026-12-16 · 主线确定**　Railway Simulator v0.2 First Layout 以一台 RS-1 和一圈预拼的正圆弯轨起步。[游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md)。已完成规划，尚未实现。
 
 **当前原型 GD04**　[机械展示台](simulator/README.md) 已实现。用户反馈车速变化时只有枕木后移，地面不动。v0.2 将用固定机位验收车辆在沙盘上的实际位移。Windows 分发告警见第 8 节。
 
@@ -31,7 +31,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ## 3. Completed Tasks ｜ 已完成
 
-- [x] 2026-12-16 · 整理 [Digital N Gauge 游戏设计](simulator/GDD.md)和[开发路线图](simulator/ROADMAP.md)，记录正圆入门套装范围与验收方法。仅文档。
+- [x] 2026-12-16 · 整理 [Digital N Gauge 游戏设计](docs/GDD.md)和[开发路线图](docs/ROADMAP.md)，记录正圆入门套装范围与验收方法。仅文档。
 - [x] 2026-12-16 · GD01–03 完成独立 Godot 工程、模型静态材质与基础环境。见[工程说明](simulator/README.md)和[原生测试](simulator/tests/native.log)。
 
 - [x] 2026-12-15 · Viewer v0.9.7 分车型速度上限。保留 R24、P253 与 RX-00，见第 4 节。
@@ -109,11 +109,13 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ## 4. Current Work in Progress ｜ 当前状态
 
+> RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
 ### Railway Simulator v0.2 · First Layout 规划
 
 首个可玩布局由一张底板、同规格固定弯轨和一台 RS-1 组成。整圈为正圆，不含直线段、道岔或支线。先预拼，后续再开放轨件编辑。桌面、轨道和轨旁标记保持固定，机车按里程移动。建议用固定机位记录四个位置，并正反向各试跑三圈。
 
-下一步为 [FL01 比例和速度](simulator/ROADMAP.md#first-layout)。[候选尺寸](simulator/GDD.md)需验证转向架、车钩和车体外摆，尚未定稿。GD06 编组和 GD07 牵引排在 v0.3。
+下一步为 [FL01 比例和速度](docs/ROADMAP.md#first-layout)。[候选尺寸](docs/GDD.md)需验证转向架、车钩和车体外摆，尚未定稿。GD06 编组和 GD07 牵引排在 v0.3。
 
 ### Railway Simulator GD04 · Checkpoint · 2026-12-16
 
@@ -151,7 +153,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ### C&NW 1066 · R22、R23 Checkpoint · 2026-12-15
 
-本地 model/cnw1066-phase2-01-03，远端 main 92a4fc8。[R23 工程、历史依据及 QA 说明](work/CNW1066_R23/README.md) · [交接](work/CNW1066_R23/QA/Handoff.md) · [R21 / R23 对照](work/CNW1066_R23/CNW1066_R21_R23.html) · [Viewer](work/CNW1066_R23/RailwayViewer_v0.9.6_CNW1066_R23.html) · [Studio](work/CNW1066_R23/RailwayStudio_v0.4.0_CNW1066_R23.html)。未提交，重新克隆不含本地候选。回退底架用同目录 R22，整批回退用 work/CNW1066_R21。
+本地 model/cnw1066-phase2-01-03，远端 main 92a4fc8。R23 工程、历史依据及 QA 说明（`work/CNW1066_R23/README.md`） · 交接（`work/CNW1066_R23/QA/Handoff.md`） · R21 / R23 对照（`work/CNW1066_R23/CNW1066_R21_R23.html`） · Viewer（`work/CNW1066_R23/RailwayViewer_v0.9.6_CNW1066_R23.html`） · Studio（`work/CNW1066_R23/RailwayStudio_v0.4.0_CNW1066_R23.html`）。未提交，重新克隆不含本地候选。回退底架用同目录 R22，整批回退用 work/CNW1066_R21。
 
 - [x] 05b · R22。用户指出 R21 遗漏外凸结构。复看 #210、#1080、#229 的两端斜视后保留双扇宽高，向外移 173 mm。每侧前后各一扇 116 × 634 mm 圆角窄窗，增加上盖、底托和密封。车顶宽 3048 mm，附件外缘总宽 3408 mm。仅凸窗局部超出通用外廓。未取得 #1066 专属窗图，尺寸及两侧对称性待确认。
 - [x] 06 · R23。ALCO TP-600 Fig. 3-2 的 20、24、25 及 Fig. 6-2 的 5–12 纠正旧箱组布局。圆端燃油箱靠短罩，方形蓄电池箱靠长罩，供暖水箱布置在驾驶室下部。重建 38 个固定网格，新增 24 个底架网格，补横梁、吊带、托脚、锁扣、表盘、加注、线束与排放。上箱两根管均置于 +Y 左侧。R21 原 397 节点变换、名称、层级、Atlas 保留，cab_dx=0。
@@ -160,7 +162,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ### C&NW 1066 · R20、R21 Checkpoint · 2026-12-15
 
-本地 model/cnw1066-phase2-01-03，main 92a4fc8。由 R19 完整 Model 副本生成 [R21 工程](work/CNW1066_R21/README.md) · [交接](work/CNW1066_R21/QA/Handoff.md) · [五机位对照](work/CNW1066_R21/CNW1066_R19_R21.html) · [Viewer](work/CNW1066_R21/RailwayViewer_v0.9.6_CNW1066_R21.html) · [Studio](work/CNW1066_R21/RailwayStudio_v0.4.0_CNW1066_R21.html)。未暂存、未提交、未推送，单独克隆 main 不含候选。R19、P1、P253 清单通过。
+本地 model/cnw1066-phase2-01-03，main 92a4fc8。由 R19 完整 Model 副本生成 R21 工程（`work/CNW1066_R21/README.md`） · 交接（`work/CNW1066_R21/QA/Handoff.md`） · 五机位对照（`work/CNW1066_R21/CNW1066_R19_R21.html`） · Viewer（`work/CNW1066_R21/RailwayViewer_v0.9.6_CNW1066_R21.html`） · Studio（`work/CNW1066_R21/RailwayStudio_v0.4.0_CNW1066_R21.html`）。未暂存、未提交、未推送，单独克隆 main 不含候选。R19、P1、P253 清单通过。
 
 - [x] 05 · R20，两架新增 22 个网格，共 22,368 三角面。斜面轴箱盖、制动缸、杆叉和短管、弹簧座与吊耳随 FrameA/B 偏航。保留 R19 原网格和接口。初版弹簧座相切，座圈外半径调整到 89 mm 后严格审计通过。
 - [x] 05a · R21，参考 1068、1080、1081，229 辅证。双扇侧窗外框 1538 × 970 → 1210 × 775 mm，窗顶 3611 mm 不动，窗台升高 195 mm。配套玻璃、胶条、压条、导轨、锁和拉手重排，窗框截面保留。端窗与上窗、车身与车身图集不变。回退侧窗用本目录 Model/CNW1066_R20.blend，全批回退用 work/CNW1066_R19。
@@ -169,27 +171,27 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ### C&NW 1066 · R19 车端 Checkpoint · 2026-12-15
 
-本地 model/cnw1066-phase2-01-03，远端 main 92a4fc8。[R19 完整工程说明](work/CNW1066_R19/README.md) · [交接](work/CNW1066_R19/QA/Handoff.md) · [五机位对照](work/CNW1066_R19/CNW1066_R18_R19.html) · [Viewer](work/CNW1066_R19/RailwayViewer_v0.9.6_CNW1066_R19.html) · [Studio](work/CNW1066_R19/RailwayStudio_v0.4.0_CNW1066_R19.html)。未提交或推送，单独克隆 main 不含 R19。回退 work/CNW1066_R18。P1、R18 清单通过。
+本地 model/cnw1066-phase2-01-03，远端 main 92a4fc8。R19 完整工程说明（`work/CNW1066_R19/README.md`） · 交接（`work/CNW1066_R19/QA/Handoff.md`） · 五机位对照（`work/CNW1066_R19/CNW1066_R18_R19.html`） · Viewer（`work/CNW1066_R19/RailwayViewer_v0.9.6_CNW1066_R19.html`） · Studio（`work/CNW1066_R19/RailwayStudio_v0.4.0_CNW1066_R19.html`）。未提交或推送，单独克隆 main 不含 R19。回退 work/CNW1066_R18。P1、R18 清单通过。
 
 - 04 车端精修。双端 Pilot 加强板、支架、销轴、解钩杆、制动风管、折角塞门和 Gladhand。参照 1080、1081 和 229，具体尺寸与两端配置按照片推定。每端 11 个新增节点，增量合计 19,032 三角面。保留 R18 全部 353 个节点、层级、变换、网格坐标、图集与侧梯。cab_dx=0。
 - 首轮 Gladhand 内弯法线异常已重建。原生与 GLB 通过严格几何检查及回读，四种静态对接每种 1,681 对 Pilot 与车钩网格无表面相交。各 724 条侧梯射线、±9° 偏航、69,156 个线路采样、Viewer 浏览器回归、Studio 往返和 Blender 校准通过。机构与风管均为静态外观，未做动态锁闭、连接和软管形变。用户实机待验。
 
 ### C&NW 1066 · R18 四角侧梯 Checkpoint · 2026-12-15
 
-继续本地 model/cnw1066-phase2-01-03，main 92a4fc8。由 R17 完整 Model 副本生成 [R18 工程](work/CNW1066_R18/README.md)，未暂存、未提交、未推送。GitHub main 不含 R17 或 R18。回退到 work/CNW1066_Phase2 的 R17，冻结母版仍为 P1 R12。两份原校验清单均通过。
+继续本地 model/cnw1066-phase2-01-03，main 92a4fc8。由 R17 完整 Model 副本生成 R18 工程（`work/CNW1066_R18/README.md`），未暂存、未提交、未推送。GitHub main 不含 R17 或 R18。回退到 work/CNW1066_Phase2 的 R17，冻结母版仍为 P1 R12。两份原校验清单均通过。
 
 - 用户指出此前车端踏步朝向。R11 为保持走道整板将楼梯纵向外置，R17 延续旧布局。依据 TP-107A p.8 与 1081 侧前方照片，改为两端左右侧入。每角 4 级，中心沿 |Y| 每级外移 0.130 m，级差 0.273 m，明确为推定尺寸。梯箱避开 Pilot 横梁，重建局部走道开口、底架角部、踏板及两侧扶手。机罩抓梯、Pilot、车钩、轴位、cab_dx=0、R17 的 348 个节点名称、父级和变换均保留。
 - Blender 4.3.2 与 GLB 分别完成 724 条入口射线、213 个轮廓样点、四轮滚转与 ±9° 偏航、每端 946 对钩周边检查。严格法线、闭合、69,156 个跟轨样点、四个 Studio 预设往返通过。接触图未新增脱离组。未验证人体通行、实车精确级距和连续动态接触。
-- [五机位对照](work/CNW1066_R18/CNW1066_R17_R18.html) · [Viewer v0.9.6 候选](work/CNW1066_R18/RailwayViewer_v0.9.6_CNW1066_R18.html) · [Studio v0.4.0 候选](work/CNW1066_R18/RailwayStudio_v0.4.0_CNW1066_R18.html)。候选打包脚本将 TreadSeats 按底架处理，避开 tread 前缀保护。serve.py 提供根路径、/compare/、/studio/。R18 预设按模型 revision 独立校验，缩略图沿用正式版。
+- 五机位对照（`work/CNW1066_R18/CNW1066_R17_R18.html`） · Viewer v0.9.6 候选（`work/CNW1066_R18/RailwayViewer_v0.9.6_CNW1066_R18.html`） · Studio v0.4.0 候选（`work/CNW1066_R18/RailwayStudio_v0.4.0_CNW1066_R18.html`）。候选打包脚本将 TreadSeats 按底架处理，避开 tread 前缀保护。serve.py 提供根路径、/compare/、/studio/。R18 预设按模型 revision 独立校验，缩略图沿用正式版。
 
 ### C&NW 1066 · Phase 2 01–03 Checkpoint · 2026-12-15
 
-本地分支 model/cnw1066-phase2-01-03，基线 main 92a4fc8。候选文件在 [work/CNW1066_Phase2](work/CNW1066_Phase2/README.md)，未暂存、未提交、未推送。正式版仍为 P1 R12、GG1 P253、Viewer v0.9.6 与 Studio v0.4.0。恢复时务必确认本地工作目录或工程 ZIP，单独从 main 克隆不会取得 R17。
+本地分支 model/cnw1066-phase2-01-03，基线 main 92a4fc8。候选文件在 work/CNW1066_Phase2（`work/CNW1066_Phase2/README.md`），未暂存、未提交、未推送。正式版仍为 P1 R12、GG1 P253、Viewer v0.9.6 与 Studio v0.4.0。恢复时务必确认本地工作目录或工程 ZIP，单独从 main 克隆不会取得 R17。
 
 - R15 长罩检修门、百叶、散热器与顶网，84,108 三角面。R16 窗框、玻璃、上窗、雨刷及车顶檐沟，87,172 三角面。R17 扶手、抓梯、固定座及格栅踏板，108,124 三角面。回退可用同目录 Model 的 R15、R16 或冻结 P1。母版清单复核通过。
 - 参照 1974 年 1068 及 1959 年 1081 的实车照片。百叶排布、雨刷、上窗、踏面与固定件仍属推定。短罩百叶保留 R12，玻璃不透明，无内饰。没有 #79589 同期交付照。
 - 三批原生重开和 GLB 回读通过。原有 321 节点名称、变换、父级及图集一致。cab_dx=0，213 个外形采样、四轴滚转、±9° 离散偏航、车钩接触、严格法线与闭合通过。已修复拉手超宽、上窗轨安装间隙。接触图与 R12 相比无新增脱离组，底架与双箱旧组的连接性未进一步考证。
-- [Viewer 候选](work/CNW1066_Phase2/RailwayViewer_v0.9.6_CNW1066_R17.html) 与 [Studio 候选](work/CNW1066_Phase2/RailwayStudio_v0.4.0_CNW1066_R17.html) 内置 R17。[同机位对照](work/CNW1066_Phase2/CNW1066_R12_R17.html) 和 [QA 范围](work/CNW1066_Phase2/QA/NOTES.md)。最终跟轨 69,156 个样点、Chromium 车型切换/行驶/换向/刷新、Studio 往返和 Blender 四个预设投影通过。服务入口为候选目录 serve.py。Studio JSON 校验版本，R12 预设仍需使用正式版。
+- Viewer 候选（`work/CNW1066_Phase2/RailwayViewer_v0.9.6_CNW1066_R17.html`） 与 Studio 候选（`work/CNW1066_Phase2/RailwayStudio_v0.4.0_CNW1066_R17.html`） 内置 R17。同机位对照（`work/CNW1066_Phase2/CNW1066_R12_R17.html`） 和 QA 范围（`work/CNW1066_Phase2/QA/NOTES.md`）。最终跟轨 69,156 个样点、Chromium 车型切换/行驶/换向/刷新、Studio 往返和 Blender 四个预设投影通过。服务入口为候选目录 serve.py。Studio JSON 校验版本，R12 预设仍需使用正式版。
 
 ### RS03 与 RS04 · Studio v0.4.0 / Viewer v0.9.6 Checkpoint · 2026-12-15
 
@@ -213,13 +215,13 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ### Railway Studio · RS02 v0.2.1 高分辨率导出 · 2026-12-15
 
-[v0.2.1 单文件](studio/rs02/RailwayStudio_v0.2.1.html) 默认导出 4K UHD（3840 × 2160），可选 8K UHD（7680 × 4320），保留三档原分辨率。取景预览与成图分离，按完整画幅分块渲染，支持显示进度、取消和恢复机位。回退使用原 v0.2 HTML。
+[v0.2.1 单文件](docs/ARCHIVE.md) 默认导出 4K UHD（3840 × 2160），可选 8K UHD（7680 × 4320），保留三档原分辨率。取景预览与成图分离，按完整画幅分块渲染，支持显示进度、取消和恢复机位。回退使用原 v0.2 HTML。
 
 Chromium 156 软件渲染实测两档 PNG 下载、解码、取消及恢复通过。默认机位共抽查 10 个分块交点，未发现连续接缝。网页输出仍为 WebGL，显存、浏览器画布限制和耗时需用户设备验证。保留现有模型、Viewer 与 Studio v0.1 文件，未开始 RS03、RS04 或 RS-1 Phase 2。
 
 ### Railway Studio · RS02 v0.2 Checkpoint · 2026-12-15
 
-本地分支 studio/rs02-interactive，从 PR #1 合并后的 main（939e1f0）开始。交付 [独立 HTML](studio/rs02/RailwayStudio_v0.2.html) 和 [操作及构建说明](studio/rs02/README.md)。仅从 Studio v0.1 临时副本导出 GG1 P252，保留 671 个车辆节点、后弓 0.83、原轨道、弧形背景与相机预设。Viewer v0.9.4、冻结母版和原 Studio 文件未改。回退时使用原 v0.1。RS-1 Phase 2 未启动。
+本地分支 studio/rs02-interactive，从 PR #1 合并后的 main（939e1f0）开始。交付 [独立 HTML](docs/ARCHIVE.md) 和 [操作及构建说明](studio/rs02/README.md)。仅从 Studio v0.1 临时副本导出 GG1 P252，保留 671 个车辆节点、后弓 0.83、原轨道、弧形背景与相机预设。Viewer v0.9.4、冻结母版和原 Studio 文件未改。回退时使用原 v0.1。RS-1 Phase 2 未启动。
 
 - 已验证两次构建 HTML 字节一致。Chromium 156 软件渲染通过五个机位、绕拍、点选对焦、六灯、材质、背景、摄影轨、复位和三档 PNG 下载测试。详见 [QA](studio/rs02/QA.txt)。
 - 待用户实机检查 WebGL 2 性能、画面和本地文件下载。网页使用固定方向近似阴影，和 Cycles 有差异。当前参数仅在页面会话中有效。RS03 和 RS04 均未开始。
@@ -338,13 +340,13 @@ R10＋R11 合并交付 CNW1066_R11.blend、同名 GLB、PNG、_Detail.png 与 _S
 
 中文沟通，保留英文技术名。用户关注五小时额度及周额度，按版本推进，控制重复调研与大段输出。不要虚构配额或上下文百分比。完成阶段后更新本文件。/context 检查健康程度，/checkpoint 更新状态，/handoff 生成完整交接，/resume 读取最近状态。执行项目中最新 AGENTS.md 的显示规则。
 
-游戏优先做可长时间观赏的精致微缩模型，先用通用火车音效。美式货运与日式城市分阶段制作，经营模式远期可选。详见[游戏设计](simulator/GDD.md)。
+游戏优先做可长时间观赏的精致微缩模型，先用通用火车音效。美式货运与日式城市分阶段制作，经营模式远期可选。详见[游戏设计](docs/GDD.md)。
 
 已选背景为分层 3D，以精致微缩沙盘为基础，尽可能共用写实和风格化资产。做旧采用主滑块加高级参数，灯光用四个时段，接触网简化可开关。目标 LOD0 约 75,000 面，非硬限制。优先真实比例、车钩、底盘和可编辑性。
 
 ## 7. Important Files & Dependencies ｜ 重要文件
 
-主游戏入口为[设计稿](simulator/GDD.md)、[开发路线图](simulator/ROADMAP.md)与[当前工程说明](simulator/README.md)。
+主游戏入口为[设计稿](docs/GDD.md)、[开发路线图](docs/ROADMAP.md)与[当前工程说明](simulator/README.md)。
 
 - 当前 Viewer 入口为 viewer/out/RailwayViewer_v0.9.7.html。新构建与测试见 viewer/v097/，使用 R24 及其相应的 Studio 联动包。
 
@@ -369,7 +371,7 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
 
 GD04 仅演示轮对与轨道相对运动，用户已指出地面与枕木运动不一致。闭环沿线位移和小半径通过性都未验证。
 
-2026-12-16 · 用户截图显示 Defender 检测并移除了 GD03 的 RailwaySimulator_Win64.zip，检测名 Trojan:Script/Sabsik.FL.A!ml。原因待查，GD04 无独立安全结论。此前的功能验收、哈希核对和内嵌包回读均不能证明安全。分发复核见 [Roadmap](simulator/ROADMAP.md)。
+2026-12-16 · 用户截图显示 Defender 检测并移除了 GD03 的 RailwaySimulator_Win64.zip，检测名 Trojan:Script/Sabsik.FL.A!ml。原因待查，GD04 无独立安全结论。此前的功能验收、哈希核对和内嵌包回读均不能证明安全。分发复核见 [Roadmap](docs/ROADMAP.md)。
 
 软件渲染警告无法设置 V-Sync，云端帧率不代表用户硬件。需要支持 WebGL 2 的浏览器或 Godot 4.7.2。
 
@@ -405,7 +407,7 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ### Railway Simulator · 主线
 
-已完成设计与规划。FL01–FL09 尚未开始，任务状态与验收方法统一维护在 [Roadmap](simulator/ROADMAP.md#first-layout)。下一项 FL01 建议 🟠 High。FL02 可与 FL07 固定机位合做，FL03、FL04、FL06、FL05 分别按 🟠 High 独立验证。下方保留原型与各工具的历史清单，工具内优先级仅适用于对应产品。
+已完成设计与规划。FL01–FL09 尚未开始，任务状态与验收方法统一维护在 [Roadmap](docs/ROADMAP.md#first-layout)。下一项 FL01 建议 🟠 High。FL02 可与 FL07 固定机位合做，FL03、FL04、FL06、FL05 分别按 🟠 High 独立验证。下方保留原型与各工具的历史清单，工具内优先级仅适用于对应产品。
 
 ### Railway Simulator · Godot 独立原型
 
@@ -594,7 +596,7 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。核对 chore/godot-gd04 和未提交修改。阅读本文件第 4、8、9 节、[游戏设计](simulator/GDD.md)、[Roadmap](simulator/ROADMAP.md) 和 [GD04 工程说明](simulator/README.md)。当前主线为 v0.2 正圆入门套装，下一项为 FL01。先报告现状，按用户指定范围继续。
+> /resume 继续 Railway Simulator。核对 chore/godot-gd04 和未提交修改。阅读本文件第 4、8、9 节、[游戏设计](docs/GDD.md)、[Roadmap](docs/ROADMAP.md) 和 [GD04 工程说明](simulator/README.md)。当前主线为 v0.2 正圆入门套装，下一项为 FL01。先报告现状，按用户指定范围继续。
 
 以下为 Viewer 与建模恢复入口。
 

@@ -10,8 +10,11 @@ textarea{width:100%;font:14px/1.68 "Segoe UI","Microsoft YaHei",sans-serif;color
 button,.go{background:#f7c246;color:#192e27;padding:10px 17px;border:none;border-radius:5px;font-family:inherit;font-weight:bold;text-decoration:none;cursor:pointer;font-size:15px}button:hover,.go:hover{background:#ffd978}.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:14px}
 footer{margin-top:28px;color:#456256;letter-spacing:.5px} @media(max-width:680px){main{padding:20px 16px}.cards{grid-template-columns:1fr}section{padding:18px}.card div{padding:10px 12px}textarea{height:235px}}
 </style><main>
-<header><span><b>RM</b> RAILWAY MODELING</span><span>LOCAL &nbsp; / &nbsp; 2026.12.15</span></header>
-<div class="row"><h1>铁路建模工作区</h1><a class="go" href="viewer/out/RailwayViewer_v0.9.7.html">打开三车 Viewer ↗</a></div>
+<header><span><b>RM</b> RAILWAY MODELING</span><span>LOCAL &nbsp; / &nbsp; 2026.12.16</span></header>
+<div class="row"><h1>铁路沙盘工作区</h1><a class="go" href="viewer/out/RailwayViewer_v0.9.7.html">打开三车 Viewer ↗</a></div>
+<section><h2>Railway Simulator · GD04</h2>
+<p>主游戏使用 Godot 4.7.2。当前可检查轮对、转向架和受电弓。下一版将让 RS-1 绕桌面正圆行驶。</p>
+<div class="links"><a href="simulator/README.md">运行工程</a><a href="docs/GDD.md">游戏设计</a><a href="docs/ROADMAP.md">开发路线图</a><a href="docs/README.md">文档索引</a></div></section>
 <p>点击下方车型，直接在浏览器中预览。首次打开前请先完整解压项目。</p>
 <div class="cards">
 <a class="card" href="viewer/out/RailwayViewer_v0.9.7.html#rs1"><img src="work/CNW1066_R24/QA/R24_whole.png" alt="黄绿涂装的 C&amp;NW 1066"><div><strong>ALCO RS-1 · C&amp;NW 1066</strong><small>Phase 2 / R24 ↗</small></div></a>
@@ -23,9 +26,11 @@ footer{margin-top:28px;color:#456256;letter-spacing:.5px} @media(max-width:680px
 
 先读根目录 AGENTS.md、README.md 和 Railway_PROJECT_STATUS.md（重点第 2、4、6、8、9 节），再读 .agents/skills/railway-modeling/SKILL.md。子目录同名状态文件是历史快照。
 
+主游戏 Railway Simulator 请先核对 docs/ROADMAP.md、docs/GDD.md 和 simulator/README.md，检查 Godot 版本和模型文件。区分已实现的 GD04 展示台与规划中的正圆沙盘。
+
 核对 RS-1 C&amp;NW 1066 R24 与冻结母版 P1（R12）、GG1 #4935 P253、RX-00、Viewer v0.9.7 和内置 Studio v0.4.0。只读核验 viewer/v097/MANIFEST.sha256 及 work/CNW1066_R24/SHA256SUMS。缺少 Python 时用现有工具检查关键文件，不要安装软件。
 
-检查能否找到 Blender、Node.js、npm、Python 和 Git。请区分直接预览、编辑模型、重建 Viewer 各自需要什么。不要打印凭据。用中文简短列出已验证项、未验证项、缺失项和下一步建议。告诉我先双击哪个文件。我希望通过图形界面操作，请自行完成可用的只读检查。
+检查能否找到 Godot、Blender、Node.js、npm、Python 和 Git。请区分运行 Simulator、直接预览、编辑模型、重建 Viewer 各自需要什么。不要打印凭据。用中文简短列出已验证项、未验证项、缺失项和下一步建议。告诉我先双击哪个文件。我希望通过图形界面操作，请自行完成可用的只读检查。
 
 不要修改文件、安装依赖、初始化 Git、推送或上传任何项目内容。保留 cab_dx=0 和机械接口。等我指定下一项。</textarea>
 <div class="links"><a href="CODEX_START.txt">纯文本提示词</a><a href="README.md">本地文件说明</a><a href="Railway_PROJECT_STATUS.md">项目状态</a><a href="viewer/out/RailwayViewer_v0.9.7.html#rx">RX-00 测试车</a><a href="studio/GG1_Studio.png">Studio 样片</a></div></section>

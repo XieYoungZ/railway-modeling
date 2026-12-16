@@ -1,0 +1,13 @@
+# Railway 文档索引
+
+[返回仓库](../README.md) · [项目状态与交接](../Railway_PROJECT_STATUS.md) · [开发和发布流程](../CONTRIBUTING.md)
+
+| 想了解什么 | 维护位置 |
+|---|---|
+| 数字 N Gauge 怎么玩、首盒套装的候选尺寸 | [游戏设计](GDD.md) |
+| 版本范围、任务顺序和验收方法 | [Roadmap](ROADMAP.md) |
+| 当前可以运行什么、如何导入和测试 | [Simulator 工程说明](../simulator/README.md) |
+| 模型检查与产品摄影 | [Viewer](../viewer/v097/README.md) · [Studio](../studio/rs04/README.md) |
+| 已归档的版本和取回方式 | [历史版本](ARCHIVE.md) |
+
+根目录的项目状态记录当前基线、已知问题和恢复入口。产品规划与任务只在上表对应的文档里维护。早期版本目录内的交接文档仅用于还原当时状态。
