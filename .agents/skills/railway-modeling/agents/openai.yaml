@@ -1,0 +1,13 @@
+interface:
+  display_name: Railway Modeling
+  short_description: 从实车资料、组件复用到 Blender 建模、运动检查、通用音效复用与 Viewer 验收
+  default_prompt: 使用 $railway-modeling，按指定车型和年代规划可动部件、建模步骤与验收方法。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

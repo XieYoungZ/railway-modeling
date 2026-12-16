@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.blend@
+.venv/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+*.tmp
+*.pem
+*.key
