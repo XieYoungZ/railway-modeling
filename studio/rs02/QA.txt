@@ -1,0 +1,62 @@
+Railway Studio v0.2.2 · RS02 · base 939e1f0
+Blender 4.3.2 / Node 24.22.3 / Three.js 0.173.0 / esbuild 0.25.0
+Independent builds match. Local Playwright route, WebGL 2 software rendering.
+aabe96e5b65951d2ad1061dd9e28fea454d317175a1c3a16d9877de46929032c  RailwayStudio_v0.2.2.html
+JPEG 3840 2160 1069117
+PDF 3840 2160 1069821
+PDF 7680 4320 3023707
+UHD capture, cancellation and preview restore OK
+PNG 1920 1080 1625873
+Five shots and camera orbit OK
+Focus and six lights OK
+Materials, backdrop and reset OK
+PNG 1280 720 984907
+PNG 2560 1440 1873023
+PASS Chromium 156.0.8078.79
+
+PNG downloads at 720p, 1080p and 1440p match the corresponding v0.2.1 files byte for byte.
+4K JPEG used 95% quality. 8K JPEG cancellation restored the preview.
+4K and 8K PDF passed pypdf strict parsing and Poppler rendering.
+One landscape page 921.6 x 518.4 pt, single full-page JPEG, 300 and 600 ppi respectively.
+Poppler extracted the exact 4K JPEG bytes. Both PDF previews were visually checked.
+Desktop 1440 x 900 and mobile 390 x 844 CSS pixel layouts reviewed in Chromium.
+Hardware acceleration, device memory limits and physical printing remain untested.
+
+Additional Chromium encoder tests on a striped canvas, byte counts at JPEG quality 92%.
+The 720p test also exercised quality settings of 50% and 100%.
+1280 720 {'png': 18131, 'jpeg': 133882, 'pdf': 151917, 'q50': 76506, 'q100': 372110}
+1920 1080 {'png': 36779, 'jpeg': 300696, 'pdf': 339737}
+2560 1440 {'png': 61265, 'jpeg': 529422, 'pdf': 598408}
+3840 2160 {'png': 129550, 'jpeg': 1188817, 'pdf': 1344189}
+7680 4320 {'png': 486138, 'jpeg': 4752817, 'pdf': 5372168}
+
+Historical v0.2.1 regression and tile checks
+Railway Studio v0.2.1 · RS02 · base 939e1f0
+Blender 4.3.2 / Node 24.22.3 / Three.js 0.173.0 / esbuild 0.25.0
+Independent builds match. Local Playwright route, WebGL 2 software rendering.
+c53ffdc5979f379fab0d856b16005b46a294e95028f5e7a9cbf959d26d6d9497  RailwayStudio_v0.2.1.html
+PNG 3840 2160 4801095
+PNG 7680 4320 13677558
+UHD capture, cancellation and preview restore OK
+PNG 1920 1080 1625873
+Five shots and camera orbit OK
+Focus and six lights OK
+Materials, backdrop and reset OK
+PNG 1280 720 984907
+PNG 2560 1440 1873023
+PASS Chromium 156.0.8078.79
+Default 1080p RGB matches v0.2. Additional QA on the default shot follows.
+At each tile junction a separate single-frustum render of 416 x 416 was compared within its central 256 x 256 pixels. seamAvg, p99 and max use the 4-pixel strips at the junction. RGB absolute errors on a 0-255 scale.
+(3840, 2160) ((0, 236), (0, 227), (0, 224))
+3840 1920 1080 avg 0.0024 seamAvg 0.0011 p99 0.0 max 1
+(7680, 4320) ((0, 236), (0, 227), (0, 224))
+7680 1920 1080 avg 0.0094 seamAvg 0.005 p99 0.0 max 6
+7680 3840 1080 avg 0.0011 seamAvg 0.0008 p99 0.0 max 1
+7680 5760 1080 avg 0.0002 seamAvg 0.0 p99 0.0 max 0
+7680 1920 2160 avg 0.0001 seamAvg 0.0002 p99 0.0 max 1
+7680 3840 2160 avg 0.0012 seamAvg 0.0011 p99 0.0 max 1
+7680 5760 2160 avg 0.0035 seamAvg 0.0011 p99 0.0 max 3
+7680 1920 3240 avg 0.0 seamAvg 0.0 p99 0.0 max 0
+7680 3840 3240 avg 0.0365 seamAvg 0.026 p99 0.0 max 46
+7680 5760 3240 avg 0.0041 seamAvg 0.0002 p99 0.0 max 1
+No continuous seam detected in the sampled regions. One isolated channel difference reached 46/255 at 8K.

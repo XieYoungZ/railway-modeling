@@ -1,6 +1,6 @@
 # Railway · 建模、Viewer 与 Studio 项目交接
 
-2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.4 / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.1
+2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.5 / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.2.2（RS02 联动体验已获用户确认）
 
 ## 1. Project Overview ｜ 项目概览
 
@@ -10,10 +10,10 @@
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Viewer | v0.9.4 | 三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
+| Railway Viewer | v0.9.5 联动已验收 | 顶栏往返 Studio v0.2.2、三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
 | GG1 历史回退 | Phase 2.5.2 | 160,334 三角面、671 节点、31 材质、4096 × 2048 UV 五金线、双端 Janney 与 Pilot |
 | PRR GG1 #4935 | Phase 2.5.3 Master | 164,342 三角面、681 节点、31 材质，两端风笛及声源。正式母版 |
-| Railway Studio | v0.1 已交付 | 独立 Blender Cycles 摄影棚，GG1 P252 副本，1080p 试片及 JSON 预设 |
+| Railway Studio | v0.2.2 联动已验收 | RS02 WebGL 交互摄影棚，保留 v0.1 Blender Cycles、GG1 P252 副本及 JSON 预设 |
 | ALCO RS-1 C&NW 1066 | R12 · Phase 1 技术验收通过 | 48,904 三角面、321 节点、22 材质，已接入 Viewer v0.9.4，用户实机反馈待收集 |
 | RX-00 | Phase 0 | 4,768 三角面，2-C+C-2 测试车 |
 | 机械系统 | Level 2 ＋单车线路采样 | 双车架按弦角转向，T05 专项仍待验收 |
@@ -87,6 +87,31 @@
 
 ## 4. Current Work in Progress ｜ 当前状态
 
+### Viewer v0.9.5 与 Studio v0.2.2 双向切换 Checkpoint · 2026-12-15
+
+本地分支 studio/rs02-interactive，基线 939e1f0。[联动版单文件](viewer/out/RailwayViewer_v0.9.5.html) 顶栏的 Studio 按钮进入 GG1 P252 摄影棚，左上角「返回 Viewer」恢复原场景。Viewer 内的「环境 → 摄影棚」继续用于当前车辆实时展示。首次进入时创建独立 iframe，保留两边的 WebGL 上下文，切换期间暂停 Viewer 里程和音频。鸣笛、铃声停止。仅在同页往返时保留 Studio 参数。Viewer 车型、涂装和运动姿态不传入 Studio。
+
+两次构建逐字节一致。三车 GLB 和独立 Studio HTML 的内嵌内容已核对。Chromium 156 软件渲染通过 test094.py、route094.py、联动往返与内嵌 PDF 下载。原几何采样 69,156 次。见 [构建与操作](viewer/linked/README.md) 和 [QA](viewer/linked/QA.txt)。用户已确认联动体验并同意合入 main。用户设备的显存、听感及联动版高分辨率导出仍未单独验证。可回退独立 Viewer v0.9.4 和 Studio v0.2.2。未改母版，未开始 RS03、RS04 或 RS-1 Phase 2。本次合入范围包含 AGENTS.md 的 Cloud Preview 与离线 HTML 双交付约定。
+
+### Railway Studio · RS02 v0.2.2 导出格式 Checkpoint · 2026-12-15
+
+[单文件摄影棚](studio/rs02/RailwayStudio_v0.2.2.html) 的右上角「4K · PNG」可设格式与分辨率。保留默认无损 PNG。JPEG 画质 50%–100%，默认 92%。PDF 为 16∶9 单页，按所选像素尺寸内嵌 95% 画质 JPEG，铺满 12.8 × 7.2 英寸页面。三种格式共用五档分辨率、WebGL 分块渲染和取消逻辑。无新增运行依赖。
+
+独立构建逐字节一致。Chromium 156 软件渲染已下载 4K JPEG、4K / 8K PDF，取消 8K JPEG 后恢复取景。Poppler 和 pypdf 核验两份 PDF 的单页尺寸与图像，4K PDF 内图片与同机位 95% JPEG 逐字节一致。另用测试画布验证 15 种编码组合。详见 [QA](studio/rs02/QA.txt)。待用户设备验收。回退使用 v0.2.1 HTML。原 Studio v0.1、models、Viewer 与 rollback 共 314 项迁移哈希通过。开发分支为 studio/rs02-interactive。
+
+### Railway Studio · RS02 v0.2.1 高分辨率导出 · 2026-12-15
+
+[v0.2.1 单文件](studio/rs02/RailwayStudio_v0.2.1.html) 默认导出 4K UHD（3840 × 2160），可选 8K UHD（7680 × 4320），保留三档原分辨率。取景预览与成图分离，按完整画幅分块渲染，支持显示进度、取消和恢复机位。回退使用原 v0.2 HTML。
+
+Chromium 156 软件渲染实测两档 PNG 下载、解码、取消及恢复通过。默认机位共抽查 10 个分块交点，未发现连续接缝。网页输出仍为 WebGL，显存、浏览器画布限制和耗时需用户设备验证。保留现有模型、Viewer 与 Studio v0.1 文件，未开始 RS03、RS04 或 RS-1 Phase 2。
+
+### Railway Studio · RS02 v0.2 Checkpoint · 2026-12-15
+
+本地分支 studio/rs02-interactive，从 PR #1 合并后的 main（939e1f0）开始。交付 [独立 HTML](studio/rs02/RailwayStudio_v0.2.html) 和 [操作及构建说明](studio/rs02/README.md)。仅从 Studio v0.1 临时副本导出 GG1 P252，保留 671 个车辆节点、后弓 0.83、原轨道、弧形背景与相机预设。Viewer v0.9.4、冻结母版和原 Studio 文件未改。回退时使用原 v0.1。RS-1 Phase 2 未启动。
+
+- 已验证两次构建 HTML 字节一致。Chromium 156 软件渲染通过五个机位、绕拍、点选对焦、六灯、材质、背景、摄影轨、复位和三档 PNG 下载测试。详见 [QA](studio/rs02/QA.txt)。
+- 待用户实机检查 WebGL 2 性能、画面和本地文件下载。网页使用固定方向近似阴影，和 Cycles 有差异。当前参数仅在页面会话中有效。RS03 和 RS04 均未开始。
+
 ### Cloud · P0 构建与 GitHub 工作流 Checkpoint · 2026-12-15
 
 基线为私有仓库 `XieYoungZ/railway-modeling` 的 `main`，Commit `dadd90726c4525f45e1b6a5e89465229f10316b7`。本轮在本地分支 `chore/cloud-workflow` 验证，记录时尚未 Commit 或 Push。模型、Studio、Viewer 发布文件和版本不变，RS-1 Phase 2 未启动。
@@ -100,7 +125,7 @@
 
 **Phase 1 正式母版已冻结**　2026-12-15 · CNW1066_Master_P1.zip。P1 是归档标签，模型仍为 R12。Model/ 保留全部原始工程文件，Viewer/ 含 v0.9.4 离线 HTML，QA/ 含 R13、R14 记录。校验清单为 MANIFEST.sha256。单独交付的 BLEND、GLB 与 R12 源包逐字节一致，Viewer 内嵌 GLB 与其相同。后续在副本上开发，保留 cab_dx=0 及全部接口。Viewer 源码独立归档。用户实机反馈待收集，Phase 2 未启动。
 
-当前交接以本节为准。R12 模型未修改，R09 比例继续冻结。v0.9.4 离线单文件内置 R12、GG1 P253、RX-00，均核对嵌入字节。首次默认 RS-1，可用 #rs1、#gg1、#rx 指定。模型源包与 Viewer 源包独立维护。回退 Viewer v0.9.3。
+此处为 RS-1 Phase 1 归档记录。R12 模型未修改，R09 比例继续冻结。v0.9.4 离线单文件内置 R12、GG1 P253、RX-00，均核对嵌入字节。首次默认 RS-1，可用 #rs1、#gg1、#rx 指定。模型源包与 Viewer 源包独立维护。回退 Viewer v0.9.3。
 
 **R13 已验证** Blender 4.3.2 重开与 GLB 回读、213 个外形样值、四轴正反转复位、每架 ±9° 半度步进及复位。车钩与固定件每端 825 对仅预期接触。严格法线、退化和闭合检查通过。车钩点距 16.75765 m，轮半径 0.508 m。日志见 Viewer 源包 qa094/R13.json 与 geometry.json。
 
@@ -161,14 +186,14 @@ R10＋R11 合并交付 CNW1066_R11.blend、同名 GLB、PNG、_Detail.png 与 _S
 **GG1 P253 为当前 Master。** 从母版副本继续，P252 和 Studio v0.1 保持原样。新版在运动页选择线路，默认直线。室外最小半径可选 320／500／800 m，摄影棚手动曲率最大为 1/180 m。旧版 P24 专用预览和 v0.6.4 保持冻结。
 
 - V23、V20 分开验收。离线 Chromium 软件渲染通过，Windows Edge 硬件待用户反馈。T05、T07 未独立验收。用户暂不做减面、LOD 与游戏适配。
-- Studio v0.1 可在 Blender 手调，或用外部 Studio.json 重建。手调不会自动回写 JSON。Viewer 现有摄影棚仅供实时展示。网页摄影控制、双向参数传递及 4K 出图均未交付。
+- Studio v0.1 可在 Blender 手调，或用外部 Studio.json 重建。手调不会自动回写 JSON。Viewer 现有摄影棚仅供实时展示。RS02 已单独实现网页摄影控制。WebGL 自 v0.2.1 支持 4K / 8K，v0.2.2 可导出 PNG、JPEG 和 PDF。双向参数传递及 Cycles 4K 试拍仍独立待办。
 
 - Phase B 完成。点右上角扬声器，运动 → 声音设置 → 高级设置可选负载模拟，检查 → 机械细节可选 A/B 端风笛特写。停驶升弓有待机声。双弓降下模拟断电，滚动时保留齿轮声。已加入轮轨、接缝、弯道和风噪。V35、V38b 已加入。滑块仍即时改变车速，V46 暂未开发。
 - 音源规则按用户 2026-12-14 指示，优先同一机车型号，不限具体车号。无可用录音再用通用或按车型调校的合成。风笛未取得明确可分发的同车型实录，采用原创合成。#4935 的实际喇叭子型、数量、位置和气路仍未证实。P253 按 A-200-156 参考对称布置。P252 保持冻结，Studio 未变。
 
 ## 5. Architecture & Technical Decisions ｜ 技术决策
 
-- 模型、Viewer 与 Studio 独立版本。默认车为 #4935，网页同时内置 RX-00。优先保留可双击打开的单文件工作流。浏览器不上传本地 GLB。
+- 模型、Viewer 与 Studio 独立版本。Viewer 首次启动默认 RS-1，另内置 GG1 P253 与 RX-00。Studio 固定为 GG1 P252。按 AGENTS.md 默认同时交付私有 Cloud Preview 和同版离线 HTML。浏览器不上传本地 GLB。
 - Three.js / WebGL 2、OrbitControls、GLTFLoader、esbuild。src/rig.js 处理机械结构，src/bench.js 处理展示台，src/settings.js 处理本地设置。实际构建步骤见 README.md。详细坐标、命名和 API 见 ARCHITECTURE.md。
 - 车辆前向 +X，Blender 高度 +Z，GLB 高度 +Y。用有符号累计距离 state.m 驱动轮对。src/plains.js 反向移动场景，48 m 轨道和接触网、240 m 农田按有符号里程循环。src/path.js 统一采样，src/corridor.js 按 480 m 周期布置场景，Studio 独立保存曲率。底部视角保留原场景，再点返回上一固定视角，自由视角回退透视。允许穿模。
 - 设置保存到当前浏览器 localStorage。记住速度设定，重新打开从暂停开始。临时导入的模型不持久化。外部模型没有同一节点协议时只做静态查看。
@@ -210,7 +235,7 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
  
 - 已安装 [Railway Modeling v1.4](https://chatgpt.com/skills?skill_id=6b1f405d44488191a7f3692df141c00f)。用 $railway-modeling 调用。references/audio.md 记录运行声调用、音源许可和验收，SKILL.md 记录通用建模方法，references/gg1.md 记录 GG1 基线，scripts/check_glb.py 检查结构，audit_mesh.py 扫描局部几何和分组面数，sweep.py 抽样运动，review.py 渲染同机位画面。用法见 references/qa.md，组件与运行时分别见 components.md 和 viewer.md。进度和范围以本文件最新版及用户后续指示为准。
 
-- RailwayViewer_v0.9.4_Source.zip 为当前开发基线。RailwayViewer_v0.9.4.html SHA-256 9d0353b66ed7b78e0e37dadf00364dbe14a35a7ec9492a54399acd296a5cfcd8。
+- 联动版用 viewer/linked/build.py 在临时副本构建，保留 RailwayViewer_v0.9.4_Source.zip 对应的开发基线。RailwayViewer_v0.9.4.html SHA-256 9d0353b66ed7b78e0e37dadf00364dbe14a35a7ec9492a54399acd296a5cfcd8。
 - RailwayViewer_v0.9.3_Source.zip 为Viewer 回退。RailwayViewer_v0.9.3.html SHA-256 4d269eed366c88448ab8940b70f5e8ee77f520f3f37c329ce8ff0e62ef679c06。
 - RailwayViewer_v0.9.1_Source.zip 为重排基线。RailwayViewer_v0.9.1.html SHA-256 e304d8babc5a395cd89cace16df9022ca28cb84493ba95a1f042163346405c87。
 - RailwayViewer_v0.9.0_Source.zip 为重排前回退。RailwayViewer_v0.9.0.html SHA-256 b6e1f1c6501011018b97f680886690de4e1767013a107fe5cb5a3dd26b4bb02f。
@@ -344,11 +369,11 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 | P4 | ☐ V43 多普勒、V44b 环境底噪与未来隧道混响 | 🔵 Medium | 依赖相对运动和场景 |
 | P4 | ☐ V45 通用 Sound Pack Import（可选，低优先级） | 🔵 Medium | 先做单车本地音源映射。暂不开发通用导入器或持久化，非 GG1 音色改进的前置条件 |
 
-### Railway Studio 路线图（v0.1 已交付，后续版本待定）
+### Railway Studio 路线图（v0.2.2 联动已验收）
 
 | Priority | Task | Effort | 推荐理由 |
 |---|---|---|---|
-| P1 | ☐ RS02 · v0.2 HTML 交互摄影棚 | 🟠 High | 联动相机、布光、背景和材质，支持实时预览与截图 |
+| P1 | ☑ RS02 · v0.2.2 与 Viewer v0.9.5 联动体验验收 | 🟢 Low | 用户确认双向切换体验，设备专项测试范围见第 4 节 |
 | P2 | ☐ RS03 · v0.3 JSON 导入导出与 Cycles 对接 | 🟠 High | 网页存取预设，校准坐标、焦距、曝光和灯光映射，用同机位对照验证 |
 | P3 | ☐ RS04 · v0.4 多车型摄影棚 | 🔵 Medium | 参数稳定后抽离车型命名、材质和取景依赖 |
 | 可选 | ☐ RS01a · GG1 4K 试拍 | 🔵 Medium | 复用现有预设，可与底盘补光和噪点检查合并 |
@@ -396,7 +421,7 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 | 暂缓 | G11＋G12 LOD0–2 | 🔵 Medium | 共用轮廓和面数检查 |
 | P4 | T02＋T03 同车系衍生车与 Chibi | 🔵 Medium | 可复用骨架时合并 |
 
-- 若继续 Studio，建议下一项 RS02（🟠 High），相机与布光控件可合并，RS03 单独使用 🟠 High。若转新车型，参考图和轴位研究可合并（🔵 Medium）。T05 单独 🟠 High。G11、G12、T08、T09 暂缓。
+- 若继续 Studio，下一项 RS03 单独使用 🟠 High。设备复验与界面微调可合并（🟢 Low）。若转新车型，参考图和轴位研究可合并（🔵 Medium）。T05 单独 🟠 High。G11、G12、T08、T09 暂缓。
 
 - UI 完成后候选 V46（🟠 High）独立完成运动控制设计，实际速度与里程和声音联动一并验收。用户目前仅要求登记。后续 V39、V40、V41 分别 🟠 High。
 
