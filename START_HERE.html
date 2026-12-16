@@ -11,11 +11,11 @@ button,.go{background:#f7c246;color:#192e27;padding:10px 17px;border:none;border
 footer{margin-top:28px;color:#456256;letter-spacing:.5px} @media(max-width:680px){main{padding:20px 16px}.cards{grid-template-columns:1fr}section{padding:18px}.card div{padding:10px 12px}textarea{height:235px}}
 </style><main>
 <header><span><b>RM</b> RAILWAY MODELING</span><span>LOCAL &nbsp; / &nbsp; 2026.12.15</span></header>
-<div class="row"><h1>铁路建模工作区</h1><a class="go" href="viewer/out/RailwayViewer_v0.9.4.html">打开三车 Viewer ↗</a></div>
+<div class="row"><h1>铁路建模工作区</h1><a class="go" href="viewer/out/RailwayViewer_v0.9.7.html">打开三车 Viewer ↗</a></div>
 <p>点击下方车型，直接在浏览器中预览。首次打开前请先完整解压项目。</p>
 <div class="cards">
-<a class="card" href="viewer/out/RailwayViewer_v0.9.4.html#rs1"><img src="models/CNW1066_P1/Model/hero.png" alt="黄绿涂装的 C&amp;NW 1066"><div><strong>ALCO RS-1 · C&amp;NW 1066</strong><small>P1 / R12 ↗</small></div></a>
-<a class="card" href="viewer/out/RailwayViewer_v0.9.4.html#gg1"><img src="studio/GG1_Studio.jpg" alt="摄影棚内的 PRR GG1"><div><strong>PRR GG1 · #4935</strong><small>P253 ↗</small></div></a>
+<a class="card" href="viewer/out/RailwayViewer_v0.9.7.html#rs1"><img src="work/CNW1066_R24/QA/R24_whole.png" alt="黄绿涂装的 C&amp;NW 1066"><div><strong>ALCO RS-1 · C&amp;NW 1066</strong><small>Phase 2 / R24 ↗</small></div></a>
+<a class="card" href="viewer/out/RailwayViewer_v0.9.7.html#gg1"><img src="studio/GG1_Studio.jpg" alt="摄影棚内的 PRR GG1"><div><strong>PRR GG1 · #4935</strong><small>P253 ↗</small></div></a>
 </div>
 <section><div class="row"><h2>首次使用 Codex Desktop</h2><button id="copy">复制启动提示词</button></div>
 <p>在 Codex 里打开包含 <b>AGENTS.md</b> 的本地文件夹。新建对话，粘贴下面的提示词并发送。</p>
@@ -23,13 +23,13 @@ footer{margin-top:28px;color:#456256;letter-spacing:.5px} @media(max-width:680px
 
 先读根目录 AGENTS.md、README.md 和 Railway_PROJECT_STATUS.md（重点第 2、4、6、8、9 节），再读 .agents/skills/railway-modeling/SKILL.md。子目录同名状态文件是历史快照。
 
-核对 RS-1 C&amp;NW 1066 P1（模型 R12）、GG1 #4935 P253、RX-00、Viewer v0.9.4 和 Studio v0.1（使用 P252 副本）。若本机有 Python 3，可在本地运行 tools/verify_migration.py，核验清单和内嵌模型。缺少 Python 时用现有工具检查关键文件，不要安装软件。
+核对 RS-1 C&amp;NW 1066 R24 与冻结母版 P1（R12）、GG1 #4935 P253、RX-00、Viewer v0.9.7 和内置 Studio v0.4.0。只读核验 viewer/v097/MANIFEST.sha256 及 work/CNW1066_R24/SHA256SUMS。缺少 Python 时用现有工具检查关键文件，不要安装软件。
 
 检查能否找到 Blender、Node.js、npm、Python 和 Git。请区分直接预览、编辑模型、重建 Viewer 各自需要什么。不要打印凭据。用中文简短列出已验证项、未验证项、缺失项和下一步建议。告诉我先双击哪个文件。我希望通过图形界面操作，请自行完成可用的只读检查。
 
-不要修改文件、安装依赖、初始化 Git、推送或上传任何项目内容。保留 cab_dx=0 和机械接口。RS-1 Phase 2 尚未启动，等我确认再开始。</textarea>
-<div class="links"><a href="CODEX_START.txt">纯文本提示词</a><a href="README.md">本地文件说明</a><a href="Railway_PROJECT_STATUS.md">项目状态</a><a href="viewer/out/RailwayViewer_v0.9.4.html#rx">RX-00 测试车</a><a href="studio/GG1_Studio.png">Studio 样片</a></div></section>
-<footer><span>VIEWER 0.9.4 &nbsp; / &nbsp; STUDIO 0.1</span><span>封面采用 RS-1 R12 与 Studio 的 GG1 P252 样片。点击 GG1 打开 P253。</span></footer></main>
+不要修改文件、安装依赖、初始化 Git、推送或上传任何项目内容。保留 cab_dx=0 和机械接口。等我指定下一项。</textarea>
+<div class="links"><a href="CODEX_START.txt">纯文本提示词</a><a href="README.md">本地文件说明</a><a href="Railway_PROJECT_STATUS.md">项目状态</a><a href="viewer/out/RailwayViewer_v0.9.7.html#rx">RX-00 测试车</a><a href="studio/GG1_Studio.png">Studio 样片</a></div></section>
+<footer><span>VIEWER 0.9.7 &nbsp; / &nbsp; STUDIO 0.4.0</span><span>封面采用 RS-1 R24 与 Studio 的 GG1 P252 样片。点击 GG1 打开 P253。</span></footer></main>
 <script>
 const b=document.getElementById('copy'),t=document.getElementById('prompt');
 b.onclick=async()=>{t.focus();t.select();let done=false;try{await navigator.clipboard.writeText(t.value);done=true}catch{try{done=document.execCommand('copy')}catch{}}b.textContent=done?'已复制，去 Codex 粘贴':'已选中，请按 Ctrl+C';setTimeout(()=>b.textContent='复制启动提示词',4000)};

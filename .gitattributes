@@ -7,3 +7,5 @@
 *.webp binary
 *.zip binary
 *.wav binary
+# Bundled HTML contains three GLBs, a complete Studio and generated shader strings.
+viewer/out/RailwayViewer_v0.9.7.html -diff linguist-generated=true
