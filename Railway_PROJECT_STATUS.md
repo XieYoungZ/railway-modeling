@@ -1,5 +1,7 @@
 # Railway · 建模、Viewer 与 Studio 项目交接
 
+**2026-12-16 · 独立原型**　[Railway Simulator GD01–03](simulator/README.md) 两车静态展示已获用户验收，首个技术预览标签 v0.1.0-alpha.1。Viewer、Studio 及冻结母版保持原版本。
+
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
 **Phase 2 候选 · 2026-12-15**　[RS-1 R24](work/CNW1066_R24/README.md) 已完成 01–07，用户反馈没有问题，已接入 v0.9.7，未另行冻结 P2。恢复入口见第 4 节。
@@ -12,6 +14,7 @@
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
+| Railway Simulator | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
 | Railway Viewer | v0.9.7 | R24、分车型限速、当前车型进入 Studio v0.4.0、三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
 | GG1 历史回退 | Phase 2.5.2 | 160,334 三角面、671 节点、31 材质、4096 × 2048 UV 五金线、双端 Janney 与 Pilot |
 | PRR GG1 #4935 | Phase 2.5.3 Master | 164,342 三角面、681 节点、31 材质，两端风笛及声源。正式母版 |
@@ -22,6 +25,8 @@
 | 机械系统 | Level 2 ＋单车线路采样 | 双车架按弦角转向，T05 专项仍待验收 |
 
 ## 3. Completed Tasks ｜ 已完成
+
+- [x] 2026-12-16 · GD01–03 完成独立 Godot 工程、模型静态材质与基础环境。见[工程说明](simulator/README.md)和[原生测试](simulator/tests/native.log)。
 
 - [x] 2026-12-15 · Viewer v0.9.7 分车型速度上限。保留 R24、P253 与 RX-00，见第 4 节。
 
@@ -97,6 +102,17 @@
 - [x] 2026-12-14 · v0.9.3。UI04–06 已完成。新增 SVG 图标、线路示意、专业设置悬停及键盘焦点提示、15 张 WebP 实景缩略图。缩略图由 v0.9.1 的 GG1、RX-00 实际渲染，固定示例不随外部模型变化。 UI07–09 已完成本轮交互回归。按 I 或右上角沉浸按钮隐藏界面，Esc、I 或移到右侧后点恢复。触屏轻点再点恢复。分组复位只影响对应设置，历史参数、模型和音色保持原协议。
 
 ## 4. Current Work in Progress ｜ 当前状态
+
+### Railway Simulator v0.1.0-gd03 · Checkpoint · 2026-12-16
+
+**GD05a · 2026-12-16**　沿用 GD03 静态场景，新增 Windows x64 单文件 Release 导出预设。RailwaySimulator_GD03.exe SHA-256 为 3d2087dab9c82f6b8080a9bd1201728b45277d21753c26c74aa268e016a301dd。Linux Godot 从 EXE 的内嵌 PCK 直接加载两车并[通过检查](simulator/tests/windows-pack.log)。未签名。用户已反馈下载验收通过，云端未在 Windows 实机上复测。
+
+基线 main 0ef9953，工作分支 chore/godot-gd01-03。当前范围为独立 Godot 原型，按用户授权将已验收的 GD03 发布到私有 GitHub Releases，使用独立标签，保留原 main。单独移除 simulator 即可停用原型，原 Viewer、Studio、模型和回退版本未改。完整工程 ZIP 含两车 GLB，仓库检出后用 simulator/prepare.py 从本仓库按哈希复制。
+
+- Godot 4.7.2 Compatibility 通过 Linux Mesa llvmpipe 实际渲染。原生十张截图覆盖两车全景、侧面、端面、俯视及 A 端车钩。工程 ZIP 解压到空目录重新导入，tests/inspect.gd 通过。
+- R24 使用 167,124 三角面、22 材质，P253 使用 164,342 三角面、31 材质。检查两车 4096 × 2048 图集、共 14 根轴心高度、1,435 mm 轨距及车钩位置，未验证动态轮轨关系。RS-1 白色玻璃在运行时近似为烟蓝色，未改 GLB。
+- Web 单线程离线 HTML 使用 offline.py 打包。Chromium 断网测试在内存提供页面，390 × 810 下触控切换 RS-1 → GG1 成功，无额外请求或页面异常。云浏览器禁止 file:// 直开，未实测本地双击。未开放云服务。
+- 用户已验收 GD03，下一步为 GD04 机械联动。GD06 编组和 GD07 牵引未开始，未决定全面迁移。
 
 ### Railway Viewer v0.9.7 · Checkpoint · 2026-12-15
 
@@ -329,6 +345,8 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
 
 ## 8. Known Issues & Failed Approaches ｜ 已知问题
 
+Godot GD03 的静态材质与光照仍待本机目视确认。软件渲染警告无法设置 V-Sync，云端帧率不代表用户硬件。需要支持 WebGL 2 的浏览器或 Godot 4.7.2。
+
 RS-1 #1066 的具体齿比未证实。当前按原厂通用配置限速。v0.9.7 不模拟线路限速与 V46 实际牵引、制动。
 
 尚无 #1066 同期原车照片证实字标、短罩 V 纹或准确色值。附件外宽 3408 mm 为照片估算。保留电机与枢轴座六组未连通几何。未模拟动态悬挂、软管和内饰。离线 HTML 采用 Chromium 断网拦截入口验证，用户设备 file:// 直开和性能待反馈。
@@ -358,6 +376,15 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 - 部分完成时拆成子项，编号追加 a、b 等后缀，只勾选已完成部分。实现完成但待测试时写“已实现，待验证”。独立验收项等实际结果确认后再勾选。
 - 每个重要阶段同步更新版本、已完成项、当前工作、已知问题和下一步。跨 Thread 读取最新版，避免旧附件覆盖新进度。
 
+
+### Railway Simulator · Godot 独立原型
+
+| Priority | Task | Effort | 推荐理由 | 进度与验证 |
+|---|---|---|---|---|
+| 完成 | ☑ GD01 工程与渲染环境 | 🔵 Medium | 验证运行链路 | 2026-12-16 · v0.1.0-gd03 · 原生软件渲染与干净导入通过 |
+| 完成 | ☑ GD02 RS-1、GG1 静态导入与材质 | 🔵 Medium | 确认资产复用 | 2026-12-16 · 原 GLB 哈希、面数、材质数和图集通过 |
+| 完成 | ☑ GD03 相机、轨道与基础环境 | 🔵 Medium | 建立可操作场景 | 2026-12-16 · 五机位、轨距、光照切换与相机复位通过 |
+| 完成 | ☑ GD05a Windows x64 单文件导出 | 🔵 Medium | 提供免安装运行版本 | 2026-12-16 · PE32+ GUI、内嵌包回读通过，用户下载验收通过 |
 
 ### RS-1 Phase 2 · R24 候选
 
@@ -535,5 +562,7 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 - GG1_Sound_Explorer.html 是独立本地试听工具。Digitrax GG1 两版 SPJ 各 31 段 WAV，同名音频一致。GG1 Horns Recording 0/1 与 K5LA 分开。ESU S0559 默认 CV163=15，Leslie A200 #2。研究用，不将第三方录音直接打包分发。资料 https://www.digitrax.com/sound-depot/gg1-pennsylvania-electric-locomotive/ 和 https://projects.esu.eu/projects/print/S0559 。
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
+
+> 若继续 Godot，先检查本地分支 chore/godot-gd01-03 和未提交文件，阅读第 4 节 GD03 与 simulator/README.md。以用户反馈决定下一步。以下为原 Viewer 恢复入口。
 
 > /resume 继续 Railway Modeling · ALCO RS-1 C&NW #1066。核对 GitHub main 最新 SHA 及 R24 合并记录，保护未提交修改。使用 Railway Modeling Skill，读根状态第 4、9 节和 work/CNW1066_R24/QA/Handoff.md，核对 SHA256SUMS，读 viewer/v097/README.md，恢复 Viewer v0.9.7（R24）和 Studio v0.4.0。核对三车限速及合并记录。保留 cab_dx=0、节点、机械接口、左右侧梯、凸窗、底架和冻结母版。先报告现状，等我指定修改。未经新确认不做 Commit、Push、PR、Merge。
