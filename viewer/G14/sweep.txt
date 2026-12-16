@@ -1,0 +1,10 @@
+Non-seat hits Counter() joint categories 12
+poses per end 101 max closure error m 1.066240299940009e-06
+G06 PASS
+G14 A (6.229999542236328, 0.0, 4.315000057220459)
+G14 B (-6.229999542236328, -5.5513464047862726e-08, 4.315000057220459)
+G14 clearance PASS
+Blender 4.3.2
+Read blend: "/workspace/scratch/798ff64d6880/phaseB/G14/PRR_GG1_4935_P253.blend"
+
+Blender quit

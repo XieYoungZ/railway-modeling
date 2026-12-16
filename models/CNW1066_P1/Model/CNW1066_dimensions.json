@@ -1,0 +1,787 @@
+{
+  "project": "ALCO RS-1 · C&NW 1066 (1st) · s/n 79589",
+  "date": "2026-12-15",
+  "scope": "Generic ALCO-GE 1000 HP Road Switcher. Not an as-built survey of 79589.",
+  "sources": {
+    "TP600": "https://www.rr-fallenflags.org/manual/TP600-02.pdf",
+    "TP107A": "https://www.rr-fallenflags.org/manual/s1-p8.gif"
+  },
+  "inch_to_m": 0.0254,
+  "dimensions": {
+    "knuckle_inside_span": {
+      "inches": 659.75,
+      "m": 16.75765,
+      "source": "201"
+    },
+    "max_width": {
+      "inches": 120,
+      "m": 3.048,
+      "source": "201"
+    },
+    "max_height": {
+      "inches": 174,
+      "m": 4.4196,
+      "source": "201"
+    },
+    "truck_centres": {
+      "inches": 372,
+      "m": 9.4488,
+      "source": "220 + TP107A p8"
+    },
+    "truck_wheelbase": {
+      "inches": 112,
+      "m": 2.8448,
+      "source": "201,220"
+    },
+    "outer_axle_span": {
+      "inches": 484,
+      "m": 12.2936,
+      "source": "201"
+    },
+    "wheel_diameter": {
+      "inches": 40,
+      "m": 1.016,
+      "source": "201"
+    },
+    "wheel_radius": {
+      "inches": 20,
+      "m": 0.508,
+      "source": "201 / 2"
+    },
+    "pilot_span": {
+      "inches": 612,
+      "m": 15.5448,
+      "source": "220 sum"
+    },
+    "long_pivot_to_pilot": {
+      "inches": 117,
+      "m": 2.9718,
+      "source": "220"
+    },
+    "short_pivot_to_pilot": {
+      "inches": 123,
+      "m": 3.1242,
+      "source": "220"
+    },
+    "pilot_to_inside_knuckle": {
+      "inches": 23.875,
+      "m": 0.606425,
+      "source": "(201 minus pilot span) / 2"
+    },
+    "minimum_radius_locomotive_alone": {
+      "inches": 1200,
+      "m": 30.48,
+      "source": "202"
+    }
+  },
+  "coordinates": {
+    "unit": "m",
+    "x0": "midpoint of truck pivots",
+    "positive_x": "long hood (A), proposed",
+    "rail_z": 0,
+    "wheel_z": 0.508,
+    "x": {
+      "inside_knuckles": [
+        -8.455025,
+        8.302625
+      ],
+      "pilots": [
+        -7.8486,
+        7.6962
+      ],
+      "truck_pivots": [
+        -4.7244,
+        4.7244
+      ],
+      "axles": [
+        -6.1468,
+        -3.302,
+        3.302,
+        6.1468
+      ]
+    },
+    "shift_x_for_knuckle_midpoint": 0.0762
+  },
+  "project_gauge_m": 1.435,
+  "unresolved": [
+    "as_built_cab_station_and_hood_ends_79589",
+    "exact_cab_wall_inset_and_roof_lip",
+    "short_hood_end_specific_profile",
+    "vent_layout",
+    "steam_generator_external_fittings",
+    "79589_exact_coupler_height_and_face",
+    "pilot_cutout_and_dynamic_clearance",
+    "viewer_four_axle_rig"
+  ],
+  "r03b": {
+    "unit": "m",
+    "revision": "2026-12-15 / P0 R03b",
+    "scope": "Working silhouette, not measured on 79589. Same frame as coordinates. Keep dimensions and coordinates unchanged.",
+    "height_chain": {
+      "source": "TP107A p8 dimension labels, read from scan. TP600 p201 limit retained separately.",
+      "increments_in": [
+        61,
+        84.5,
+        27.5
+      ],
+      "deck_z": 1.5494,
+      "hood_crown_z": 3.6957,
+      "roof_crown_z": 4.3942,
+      "remaining_to_max_height": 0.0254
+    },
+    "nominal": {
+      "hood_tip_x": [
+        -7.18,
+        6.86
+      ],
+      "cab_wall_x": [
+        -4.66,
+        -2.81
+      ],
+      "cab_mid_x": -3.735,
+      "cab_length": 1.85,
+      "roof_x": [
+        -4.96,
+        -2.51
+      ],
+      "roof_length": 2.45,
+      "roof_half_width": 1.524,
+      "cab_wall_half_width": 1.48,
+      "short_hood_x": [
+        -7.18,
+        -4.66
+      ],
+      "long_hood_x": [
+        -2.81,
+        6.86
+      ],
+      "hood_lengths": [
+        2.52,
+        9.67
+      ],
+      "pilot_to_tip": [
+        0.6686,
+        0.8362
+      ],
+      "hood_half_width": 0.86,
+      "deck_half_width": 1.45,
+      "walk_abs_y": [
+        0.86,
+        1.45
+      ],
+      "walk_gross_width": 0.59,
+      "deck_edge_depth": 0.25,
+      "side_handrail_above_deck": 0.96,
+      "side_handrail_z": 2.5094
+    },
+    "cab_alternative": {
+      "parameter": "cab_dx",
+      "default": 0,
+      "alternative": 0.36,
+      "alternative_wall_x": [
+        -4.3,
+        -2.45
+      ],
+      "alternative_roof_x": [
+        -4.6,
+        -2.15
+      ],
+      "rule": "Translate walls and roof together. Rebuild hood lengths at fixed tips. Never shift pilots, trucks, wheelsets, or couplers.",
+      "basis": "p214 and p8 for default because p214 explicitly depicts the steam generator compartment. p220 and p226 show the alternative. No proven variant attribution."
+    },
+    "allowances_m": {
+      "note": "Approximate modelling allowances, not confidence intervals or tolerances. Full widths. Cab station applies only within the selected family.",
+      "cab_mid_x": 0.06,
+      "cab_length": 0.04,
+      "roof_length": 0.06,
+      "short_tip_x": 0.11,
+      "long_tip_x": 0.06,
+      "cab_wall_width": 0.08,
+      "roof_width_below_limit": 0.06,
+      "hood_width": 0.06,
+      "deck_width": 0.08,
+      "walk_gross_width": 0.07,
+      "deck_edge_depth": 0.04,
+      "side_handrail_above_deck": 0.06,
+      "roof_drop": 0.08,
+      "hood_drop": 0.08,
+      "nose_setback": 0.08
+    },
+    "roof": {
+      "formula": "q = abs(Y)/1.524, 0 <= q <= 1. Z = 4.3942 - 0.66*(1.32*q^2 - 0.32*q^4)",
+      "sag": 0.66,
+      "k": 0.32,
+      "eave_z": 3.7342,
+      "abs_y_z": [
+        [
+          0,
+          4.3942
+        ],
+        [
+          0.381,
+          4.340575
+        ],
+        [
+          0.762,
+          4.1896
+        ],
+        [
+          1.143,
+          3.970975
+        ],
+        [
+          1.48,
+          3.760425
+        ],
+        [
+          1.524,
+          3.7342
+        ]
+      ],
+      "fit_rms_m": 0.031353,
+      "circular_same_sag_rms_m": 0.061134,
+      "note": "Outer skin only. Fascia below this edge is separate."
+    },
+    "hood": {
+      "method": "Cubic Bezier, t from 0 at centre to 1 at side. Mirror around Y=0. Z = hood_crown_z - drop. Short X = short tip + setback, long X = long tip - setback. Blend where curves meet. Both ends share provisional section.",
+      "abs_y_drop_controls": [
+        [
+          0,
+          0
+        ],
+        [
+          0.44,
+          0
+        ],
+        [
+          0.86,
+          0.07
+        ],
+        [
+          0.86,
+          0.3
+        ]
+      ],
+      "abs_y_setback_controls": [
+        [
+          0,
+          0
+        ],
+        [
+          0.46,
+          0
+        ],
+        [
+          0.86,
+          0.09
+        ],
+        [
+          0.86,
+          0.22
+        ]
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "abs_y_drop": [
+            0.0,
+            0.0
+          ],
+          "abs_y_setback": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.25,
+          "abs_y_drop": [
+            0.32,
+            0.014531
+          ],
+          "abs_y_setback": [
+            0.328437,
+            0.016094
+          ]
+        },
+        {
+          "t": 0.5,
+          "abs_y_drop": [
+            0.595,
+            0.06375
+          ],
+          "abs_y_setback": [
+            0.6025,
+            0.06125
+          ]
+        },
+        {
+          "t": 0.75,
+          "abs_y_drop": [
+            0.7875,
+            0.156094
+          ],
+          "abs_y_setback": [
+            0.790312,
+            0.130781
+          ]
+        },
+        {
+          "t": 1,
+          "abs_y_drop": [
+            0.86,
+            0.3
+          ],
+          "abs_y_setback": [
+            0.86,
+            0.22
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "side_views": {
+        "p214": {
+          "pivot_u": [
+            405,
+            1137
+          ],
+          "outer_axle_u": [
+            293,
+            1249
+          ],
+          "hood_tips_u": [
+            209,
+            1302
+          ],
+          "cab_walls_u": [
+            407,
+            551
+          ],
+          "roof_u": [
+            383,
+            573
+          ],
+          "scale_m_px": 0.012908197,
+          "outer_span_m": 12.340236,
+          "outer_span_error_pct": 0.379,
+          "tips_m": [
+            -7.254407,
+            6.854252
+          ],
+          "walls_m": [
+            -4.698584,
+            -2.839803
+          ],
+          "wall_mid_m": -3.769193,
+          "roof_mid_m": -3.782102,
+          "roof_m": [
+            -5.00838,
+            -2.555823
+          ]
+        },
+        "p220": {
+          "pivot_u": [
+            432,
+            1171
+          ],
+          "outer_axle_u": [
+            320,
+            1281
+          ],
+          "hood_tips_u": [
+            247,
+            1337.5
+          ],
+          "cab_walls_u": [
+            465.5,
+            609.5
+          ],
+          "roof_u": [
+            440,
+            633
+          ],
+          "scale_m_px": 0.012785927,
+          "outer_span_m": 12.287276,
+          "outer_span_error_pct": -0.051,
+          "tips_m": [
+            -7.089796,
+            6.853257
+          ],
+          "walls_m": [
+            -4.296071,
+            -2.454898
+          ],
+          "wall_mid_m": -3.375485,
+          "roof_mid_m": -3.388271,
+          "roof_m": [
+            -4.622113,
+            -2.154429
+          ]
+        },
+        "p226": {
+          "pivot_u": [
+            500,
+            1206
+          ],
+          "outer_axle_u": [
+            391,
+            1310
+          ],
+          "hood_tips_u": [
+            322,
+            1366
+          ],
+          "cab_walls_u": [],
+          "roof_u": [
+            507,
+            693
+          ],
+          "scale_m_px": 0.013383569,
+          "outer_span_m": 12.2995,
+          "outer_span_error_pct": 0.048,
+          "tips_m": [
+            -7.106675,
+            6.865771
+          ],
+          "walls_m": [],
+          "wall_mid_m": null,
+          "roof_mid_m": -3.386043,
+          "roof_m": [
+            -4.630715,
+            -2.141371
+          ]
+        },
+        "p8": {
+          "pivot_u": [
+            134.5,
+            420
+          ],
+          "outer_axle_u": [
+            91,
+            464
+          ],
+          "hood_tips_u": [
+            60.5,
+            486
+          ],
+          "cab_walls_u": [
+            137.5,
+            193.5
+          ],
+          "roof_u": [
+            129,
+            202.5
+          ],
+          "scale_m_px": 0.033095622,
+          "outer_span_m": 12.344667,
+          "outer_span_error_pct": 0.415,
+          "tips_m": [
+            -7.173476,
+            6.908711
+          ],
+          "walls_m": [
+            -4.625113,
+            -2.771758
+          ],
+          "wall_mid_m": -3.698436,
+          "roof_mid_m": -3.690162,
+          "roof_m": [
+            -4.906426,
+            -2.473898
+          ]
+        }
+      },
+      "origin": "Top left of each crop. u right, v down. TP600 PDF embedded 1704x2196 image rotated 90 degrees CW then cropped [x,y,width,height]. TP107A p8 side native 693x240. Approximate landmarks, not engineering labels.",
+      "crops": {
+        "p214": [
+          335,
+          560,
+          1530,
+          870
+        ],
+        "p220": [
+          330,
+          760,
+          1520,
+          500
+        ],
+        "p226": [
+          330,
+          730,
+          1520,
+          600
+        ]
+      },
+      "plan_p214_v": {
+        "roof": [
+          69,
+          309
+        ],
+        "long_hood": [
+          119,
+          255
+        ],
+        "short_hood": [
+          120,
+          254
+        ],
+        "deck_long": [
+          75,
+          303
+        ],
+        "deck_short": [
+          75,
+          298
+        ],
+        "scale_m_px": 0.0127
+      },
+      "end_p8": {
+        "crop": [
+          542,
+          38,
+          138,
+          179
+        ],
+        "magnification": 5,
+        "roof_uv": [
+          [
+            98,
+            236
+          ],
+          [
+            127,
+            212
+          ],
+          [
+            157,
+            197
+          ],
+          [
+            187,
+            182
+          ],
+          [
+            217,
+            167
+          ],
+          [
+            247,
+            157
+          ],
+          [
+            277,
+            147
+          ],
+          [
+            326,
+            136
+          ],
+          [
+            377,
+            152
+          ],
+          [
+            417,
+            162
+          ],
+          [
+            447,
+            172
+          ],
+          [
+            477,
+            182
+          ],
+          [
+            517,
+            207
+          ],
+          [
+            550,
+            233
+          ]
+        ],
+        "roof_conversion": "abs(Y)=abs(u-324)*1.524/227, drop=(v-136)*0.6985/104. Endpoints include pixel rounding.",
+        "grid_12ft_u": [
+          51,
+          601
+        ],
+        "hood_u": [
+          198,
+          454
+        ],
+        "hood_crown_v": 240,
+        "hood_shoulder_v": 285
+      },
+      "side_p220_v": {
+        "short_deck": [
+          268,
+          287
+        ],
+        "long_deck": [
+          263,
+          280
+        ],
+        "rail": [
+          391,
+          384
+        ],
+        "handrail": [
+          195,
+          189
+        ]
+      },
+      "plan_p214_tip_u_at_center_and_corner": [
+        [
+          201,
+          218
+        ],
+        [
+          1304,
+          1287
+        ]
+      ],
+      "sha256": {
+        "TP600": "92d305d050f1b24fa7d9078aff5f40b992b535dc0294ca1b63b27830b87eab8d",
+        "TP107A": "b41d60cf3d4fd02bdbcbeee4f80804809a3deb5a1633c3969bda6eece94ab29c"
+      }
+    }
+  },
+  "r04": {
+    "source": "RailwayViewer_v0.9.3_Source.zip / out/PRR_GG1_4935_P253.glb",
+    "sha256": "c1db6e8bc276e57cfe338dc341b16b2b96792dca39cd2a448f0d044d5952602b",
+    "asset": "CNW1066_Janney_R04.blend",
+    "unit": "m",
+    "interface": "GG1_BasicPlus_v1",
+    "anchor": "Coupling_Point at R03a inside knuckle station by project convention",
+    "project_z": 0.88,
+    "scan_z_estimate": 0.8509,
+    "scan_note": "TP600 p220 appears to read 33.5 in, uncertain",
+    "mate_local_x": 0.622,
+    "root_inset_from_pilot": 0.015575,
+    "ends": {
+      "B": {
+        "root_xyz": [
+          -7.833025,
+          0,
+          0.88
+        ],
+        "mate_xyz": [
+          -8.455025,
+          0,
+          0.88
+        ],
+        "outward_x": -1,
+        "yaw_deg": 180
+      },
+      "A": {
+        "root_xyz": [
+          7.680625,
+          0,
+          0.88
+        ],
+        "mate_xyz": [
+          8.302625,
+          0,
+          0.88
+        ],
+        "outward_x": 1,
+        "yaw_deg": 0
+      }
+    },
+    "bounds_from_mate_local": [
+      [
+        -0.842,
+        -0.3835,
+        -0.344286
+      ],
+      [
+        0.136,
+        0.3835,
+        0.404
+      ]
+    ],
+    "triangles_each": 4184,
+    "materials_shared": 8,
+    "neutral_tip_span": 17.02965,
+    "deck_edge_nominal_vertical_gap": 0.0154,
+    "verified": "Neutral GLB surface intersection test AA, AB, BA, BB at coincident mating points. No pilot or curve test. Blender file contains both ends at absolute positions, no drivers."
+  },
+  "r05": {
+    "unit": "m",
+    "root": "CNW1066",
+    "body": "Body",
+    "frames": [
+      "FrameA",
+      "FrameB"
+    ],
+    "wheelsets": [
+      {
+        "name": "Wheelset_B1",
+        "x": -6.1468,
+        "z": 0.508,
+        "radius_m": 0.508,
+        "parent": "FrameB"
+      },
+      {
+        "name": "Wheelset_B2",
+        "x": -3.302,
+        "z": 0.508,
+        "radius_m": 0.508,
+        "parent": "FrameB"
+      },
+      {
+        "name": "Wheelset_A2",
+        "x": 3.302,
+        "z": 0.508,
+        "radius_m": 0.508,
+        "parent": "FrameA"
+      },
+      {
+        "name": "Wheelset_A1",
+        "x": 6.1468,
+        "z": 0.508,
+        "radius_m": 0.508,
+        "parent": "FrameA"
+      }
+    ],
+    "index_1": "outboard",
+    "coupler_parent": "CNW1066",
+    "texture": {
+      "uv": "UV0",
+      "atlas_px": [
+        4096,
+        2048
+      ],
+      "padding_px": 16,
+      "color_space": "sRGB",
+      "mirrored_text": false
+    },
+    "budget": {
+      "phase1_triangles": 50000,
+      "phase2_triangles": 110000,
+      "phase2_review": 130000,
+      "materials": 24,
+      "nodes": 350,
+      "triangles_by_group": {
+        "body_roof": 18000,
+        "frame_pilots_tanks": 14000,
+        "trucks_wheels": 32000,
+        "rails_steps": 12000,
+        "vents_hatches": 12000,
+        "lights_fittings_decals": 10000,
+        "couplers": 8368,
+        "reserve": 3632
+      }
+    },
+    "weather_regions": [
+      "paint",
+      "roof",
+      "fittings",
+      "chassis",
+      "running",
+      "coupler"
+    ],
+    "viewer": "0.9.3 static only until B-B rig support"
+  }
+}

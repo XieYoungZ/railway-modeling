@@ -1,0 +1,20 @@
+v0.8.1b Chromium offline | earlier non-horn tests in historical QA files
+A [0.07208206750120938, 0.09197520063458042] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 40.54947643809328, 'pan': 0.15363945701611323, 'gain': 0.5306728730500154}]
+B [0.08389121580177256, 0.06574655165650257] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 40.549476383283526, 'pan': -0.15363945722378397, 'gain': 0.5306728734816423}]
+roof [0.1098321533098123, 0.1478923540660355] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 10.567637795332947, 'pan': 0.18671368268634092, 'gain': 0.9336955275576098}]
+center [0.15148731782310212, 0.15148731782310212] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 10.567637795332947, 'pan': 0, 'gain': 1}]
+zero [0, 0] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 15.623472250958052, 'pan': 0.8901758200453939, 'gain': 0.8062884992758571}]
+restored [0.015245466605852392, 0.17630877912665793] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 15.623472250958052, 'pan': 0.8901758200453939, 'gain': 0.8062884992758571}]
+RX [0.04085211644903068, 0.04634658224822331] [{'node': None, 'end': 'A', 'distance': 37.15503192927554, 'pan': 0.08012199836396014, 'gain': 0.5574041235569551}]
+PASS
+GG1_Audio_081b.wav peak -9.368176630876217
+0.3 -45.65
+2.05 -16.57
+5.1 -24.89
+8.6 -32.52
+10.3 -46.88
+12.3 -32.77
+PASS matched level, 0–1 and 4–16s differ at most 1 PCM unit
+c1db6e8bc276e57cfe338dc341b16b2b96792dca39cd2a448f0d044d5952602b  out/PRR_GG1_4935_P253.glb
+fb155bd22a4155f66814f22fcb5d231a4ee615266a30f97bf2d5282997e0bbd8  out/RailwayViewer_v0.8.1b.html
+f7460440fb05b9f5f5cdf0e0e50dadce259451e1cb6c9273c7173c2fc63de97f  out/TestLocomotive.glb

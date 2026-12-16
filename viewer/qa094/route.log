@@ -1,0 +1,6 @@
+CNW1066 [4, 48904, 'RS-1 · 通用轮轨 / 合成风笛', ['white', 'red'], {'protected': 12, 'fittings': 8, 'paint': 13, 'roof': 7, 'chassis': 90, 'coupler': 48, 'running': 148}, True] []
+paused -1.444666666666662
+PRR4935 [10, 164342, 'GG1 · A-200 #2 合成', ['white', 'red'], {'protected': 76, 'roof': 205, 'fittings': 235, 'paint': 47, 'coupler': 11, 'running': 94, 'chassis': 181}, False] []
+CNW1066 [4, 48904, 'RS-1 · 通用轮轨 / 合成风笛', ['red', 'white'], {'protected': 12, 'fittings': 8, 'paint': 13, 'roof': 7, 'chassis': 90, 'coupler': 48, 'running': 148}, True] []
+CNW1066 [4, 48904, 'RS-1 · 通用轮轨 / 合成风笛', ['red', 'white'], {'protected': 12, 'fittings': 8, 'paint': 13, 'roof': 7, 'chassis': 90, 'coupler': 48, 'running': 148}, True] []
+PASS []

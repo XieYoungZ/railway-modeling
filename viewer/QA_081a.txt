@@ -1,0 +1,25 @@
+Viewer v0.8.1a Chromium offline audio and bell tests. Older non-audio checks and screenshots from v0.8.1.
+Bell toggle, keyboard, touch, horn overlap, mute, volume, switch, blur PASS
+A [0.06005325136963169, 0.07662668402871917] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 40.54947643809328, 'pan': 0.15363945701611323, 'gain': 0.5306728730500154}]
+B [0.07709146852258135, 0.06041750814481504] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 40.549476383283526, 'pan': -0.15363945722378397, 'gain': 0.5306728734816423}]
+roof [0.10158948246822318, 0.13679157333054762] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 10.567637795332947, 'pan': 0.18671368268634092, 'gain': 0.9336955275576098}]
+center [0.1288173823725187, 0.1288173823725187] [{'node': 'HornEmitter_B', 'end': 'B', 'distance': 10.567637795332947, 'pan': 0, 'gain': 1}]
+zero [0, 0] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 15.623472250958052, 'pan': 0.8901758200453939, 'gain': 0.8062884992758571}]
+restored [0.012789249012708285, 0.14790343491319122] [{'node': 'HornEmitter_A', 'end': 'A', 'distance': 15.623472250958052, 'pan': 0.8901758200453939, 'gain': 0.8062884992758571}]
+RX [0.03971932479775714, 0.045061434130678875] [{'node': None, 'end': 'A', 'distance': 37.15503192927554, 'pan': 0.08012199836396014, 'gain': 0.5574041235569551}]
+PASS
+../originalB.wav peak -5.3098750600207465
+0.3 -28.35
+2.05 -17.7
+5.1 -21.05
+8.6 -20.42
+10.3 -28.33
+12.3 -20.66
+GG1_Audio_081a.wav peak -6.869207045151988
+0.3 -45.65
+2.05 -17.63
+5.1 -24.89
+8.6 -32.52
+10.3 -46.88
+12.3 -32.77
+73637786e4989a9dceaf8d16acc8f126806a94d93372946276b187de947b856c  out/RailwayViewer_v0.8.1a.html

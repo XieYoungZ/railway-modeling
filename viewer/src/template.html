@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway Viewer · v0.9.4</title>
+<style>
+:root{color-scheme:dark;--orange:#ff7742;--muted:#98a6b6;--edge:#2e3844;--panel:#161d26;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#10151c;color:#edf2f7;font:14px/1.45 Arial,"Microsoft YaHei",sans-serif;display:grid;height:100vh;height:100dvh;grid-template-rows:62px minmax(0,1fr) 34px;overflow:hidden}
+header,footer,.row,.seg,button,.pair,.view,.controls,.legend{display:flex;align-items:center}
+header,footer{background:#11171e;padding:0 22px;gap:15px}
+header{border-bottom:1px solid var(--edge)}
+.logo{color:var(--orange);width:34px;height:32px}
+strong{font-size:17px;font-weight:650;letter-spacing:-.45px}
+header small,.tag{font:11px var(--mono);color:#b3c0d0;letter-spacing:1px}
+header small{border-left:1px solid #39414b;padding-left:16px}
+.spacer{flex:1}
+.off{font-size:12px;color:#adc1cf;display:flex;align-items:center;gap:9px}
+.off:before{content:"";width:7px;height:7px;border-radius:50%;background:#6bdbb4;box-shadow:0 0 10px #61d2af87}
+button{border:1px solid #34404d;border-radius:7px;color:#ced7e1;font:inherit;font-size:13px;gap:7px;padding:7px 12px;justify-content:center;background:#202933;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+button:hover{color:white;background:#34404d}
+button:focus-visible,input:focus-visible{outline:2px solid #ffa475;outline-offset:3px}
+button.active{color:#ff9365;background:#422e29;border-color:#864a34}
+svg{height:17px;width:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24vw,366px);min-height:0}
+main.closed{grid-template-columns:100%}
+.closed aside{display:none}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 51% 42%,#334352 0%,#202c38 48%,#141e29 91%);touch-action:none}
+canvas{display:block;position:absolute;inset:0;cursor:grab}
+canvas:active{cursor:grabbing}
+#caption{position:absolute;left:30px;top:26px;pointer-events:none}
+.tag{color:#ff9467;font-weight:bold;letter-spacing:1.7px;font-size:11px}
+h1{font-size:clamp(32px,3.1vw,51px);font-weight:600;line-height:1;letter-spacing:-2px;margin:9px 0}
+#caption p{margin:0;font-size:13px;color:#b6c5d2;letter-spacing:.4px}
+.controls{gap:6px;position:absolute;right:20px;top:24px}
+.controls button,.view{background:#141c25e8;box-shadow:0 3px 15px #080c121a}
+.controls button{padding:9px}
+.controls button.active{color:var(--orange);border-color:#aa603d}
+.view{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);border:1px solid #394450;border-radius:10px;padding:4px;gap:2px}
+.view button,.seg button{border:0;background:transparent;color:#b3bfcb;padding:7px 13px}
+.view button:hover,.seg button:hover,.view button.active,.seg button.active{background:#34414e;color:white}
+#help{position:absolute;bottom:19px;width:100%;text-align:center;color:#a3b0c0;font-size:12px;pointer-events:none}
+aside{background:var(--panel);border-left:1px solid var(--edge);padding:0 23px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#435060 var(--panel)}
+section{padding:20px 0;border-bottom:1px solid var(--edge)}
+section:last-child{border-bottom:0}
+.row,.legend{justify-content:space-between;gap:10px}
+h2{font-size:14px;margin:0;font-weight:600;display:flex;align-items:center;gap:9px}
+h2 svg{color:var(--orange);width:18px;height:18px}
+#digits{font:bold 38px var(--mono);letter-spacing:-2px;color:var(--orange)}
+.unit{font:12px var(--mono);color:var(--muted)}
+.speedline{padding-top:12px}
+.seg{background:#0f151c;gap:3px;border:1px solid #2a333f;padding:3px;border-radius:8px}
+.seg button{padding:6px 13px;font-size:12px}
+#run{width:100%;padding:9px 12px;background:var(--orange);color:#1d1714;border:0;font-weight:bold;margin-top:13px}
+#run:hover{background:#ff935f}
+#run.active{background:#34414f;color:#fff}
+input[type=range]{display:block;appearance:none;background:transparent;cursor:pointer;width:100%;height:20px;margin:7px 0 0;--pct:0%;--from:0%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#374452 var(--from),var(--orange) var(--from) var(--pct),#374452 var(--pct));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#f8fcff;box-shadow:0 1px 5px #0006;margin-top:-5px;border:2px solid #fff}
+input[type=range]::-moz-range-track{background:#43505c;height:4px}
+input[type=range]::-moz-range-progress{background:var(--orange)}
+.legend{font:11px var(--mono);color:#93a3b6;margin-top:1px}
+output{font:14px var(--mono);color:#ff9467}
+.panto{font-size:13px;color:#c2cbd5;margin-top:14px}
+#center{padding:0 7px;font:inherit;font-size:11px;background:none;color:#bdc8d3;border:none}
+#center:hover{color:var(--orange)}
+.pair{gap:9px}.pair button{flex:1}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.checks button{font-size:13px;padding:9px 5px}
+footer{border-top:1px solid var(--edge);gap:22px;font:11px var(--mono);color:#9dabbc;letter-spacing:.35px}
+footer b{font-weight:500;color:#d5e0eb}
+footer .sep{color:#617286}
+#notice{position:absolute;left:10%;width:80%;top:44%;color:white;background:#16212a;padding:14px;text-align:center;border-radius:6px}
+[hidden]{display:none!important}
+@media(max-height:820px) and (min-width:761px){section{padding:14px 0}.panto,.checks{margin-top:10px}.speedline{padding-top:6px}body{grid-template-rows:54px minmax(0,1fr) 31px}#run{margin-top:8px}}
+@media(max-width:950px){#help{font-size:11px}.view button{padding:7px 10px}footer{gap:11px}.wide{display:none}}
+@media(max-width:760px){body{grid-template-rows:50px minmax(0,1fr) 28px}header,footer{padding:0 12px;gap:9px}header small,.off,#help,.desktop{display:none}header strong{font-size:15px}header button{padding:6px 9px;font-size:12px}.logo{width:25px}main{grid-template-columns:1fr;grid-template-rows:45% minmax(0,1fr)}main.closed{grid-template-rows:100%}aside{border-left:0;border-top:1px solid var(--edge);padding:0 18px}section{padding:13px 0}.panto,.speedline{margin-top:8px;padding-top:0}#caption{top:14px;left:14px}h1{font-size:23px;letter-spacing:-1px;margin:5px 0}#caption p{font-size:10px}.tag{font-size:9px}.controls{top:12px;right:12px}.controls button{padding:7px}.view{bottom:8px}.view button{font-size:12px;padding:5px 8px}.view svg{display:none}footer{font-size:10px}.checks{grid-template-columns:1fr 1fr}.legend{font-size:10px}#digits{font-size:30px}}
+@media(max-height:540px) and (orientation:landscape){main{grid-template-rows:1fr;grid-template-columns:minmax(0,1fr) 270px}.view{bottom:8px}#help,#caption p,.tag{display:none}#caption{top:5px;left:12px}h1{font-size:23px}}
+#import{color:#18212b;background:#ff8550;border:0;font-weight:600}
+#choices .active{color:#ff996e}
+#stage.drop{box-shadow:inset 0 0 0 4px var(--orange)}
+#toast{max-width:88%;position:absolute;bottom:108px;left:50%;transform:translateX(-50%);background:#0e1721ed;padding:10px 14px;border:1px solid #526273;border-radius:6px;overflow-wrap:anywhere;text-align:center}
+#staticHelp{color:#b5c5d7;font-size:13px;line-height:1.8}
+#caption h1{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:980px){.off,header small{display:none}header{gap:9px;padding:0 12px}}
+@media(max-width:720px){header strong,.logo{display:none}header .spacer{display:none}#choices{margin-right:auto}#choices button{padding:5px 7px}#import{gap:4px}header{gap:6px;padding:0 7px}}
+@media(max-width:450px){#reset svg,#import svg{display:none}#choices button{font-size:11px;padding:5px}header button{padding:6px}#caption p{max-width:52vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+main{grid-template-columns:minmax(0,1fr) clamp(322px,26vw,376px)}
+aside{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0;overflow:hidden}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--edge);background:#141b24}
+nav button{border:0;background:none;border-radius:0;padding:14px 0 11px;gap:6px;flex-direction:column;color:#99a7b8;font-size:13px;border-bottom:2px solid transparent}
+nav button svg{width:19px;height:19px}
+nav button[aria-selected=true]{color:#ff9061;background:linear-gradient(transparent,#ff76420e);border-color:var(--orange)}
+.pages{padding:0 21px;overflow:auto;scrollbar-width:thin;scrollbar-color:#425366 transparent}
+#saved{border-top:1px solid var(--edge);font-size:12px;color:#9db5c2;padding:11px 20px}
+#saved:before{content:"";display:inline-block;background:#72dbba;border-radius:50%;width:6px;height:6px;margin:0 8px 2px 0}
+#saved.temp:before{background:var(--orange)}
+.note{font-size:12px;color:#a6b4c6;line-height:1.74;overflow-wrap:anywhere;margin:11px 0 0}
+#sourceFile{color:#ff986f}
+.stock,.widebtn{margin-top:13px;padding:11px;width:100%}
+.stock{justify-content:flex-start;gap:15px;text-align:left;font-weight:600;font-size:14px}
+.stock small{display:block;font:12px/1.7 Arial,sans-serif;color:#aebaca;margin-top:3px}
+.mini{width:48px;height:19px;display:block;box-shadow:0 3px 0 #080d11,0 5px 0 #526175;transform:skew(-8deg)}
+.green{border-radius:5px;background:linear-gradient(#285147 30%,#edb646 31% 37%,#214039 38% 47%,#edb646 48% 54%,#193a34 55%)}
+.rx{background:linear-gradient(#e8ebef 70%,#ff742d 71%);border-radius:2px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.swatches button{padding:6px 6px 9px;display:block;font-size:12px}
+.swatches i{display:block;height:55px;border-radius:4px;margin-bottom:6px}
+dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:13px}dt{color:#9caec0;font-size:13px}dd{margin:0;text-align:right;font:14px var(--mono)}
+#caption .tag{font-size:10px}#stage.light #caption :is(h1,p,.tag),#stage.light #help{color:#24303c}
+#stage.light #caption,#stage.light #help{text-shadow:0 0 6px #ffffff8c}
+@media(max-height:735px){nav button{padding:8px 0;gap:4px}section{padding:11px 0}#saved{padding:7px 16px}.panto{margin-top:8px}}
+@media(max-width:760px){main{grid-template-columns:1fr}nav button{padding:10px 0;flex-direction:row;gap:5px;font-size:12px}nav button svg{width:15px;height:15px}#saved{padding:7px 16px;font-size:11px}.pages{padding:0 17px}.swatches i{height:35px}}
+@media(max-height:540px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) 285px}nav button svg{display:none}}
+
+#stage.outdoor #caption{color:#172c34;text-shadow:0 1px 8px #fffeedab}
+#stage.outdoor #caption :is(.tag,p){color:#263e47}
+#stage.outdoor #help{color:white;text-shadow:0 1px 4px #111,0 0 9px #111}
+#stage.outdoor:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,#17222257,transparent 19%),radial-gradient(ellipse 55% 38% at 0 0,#fffde6c9,transparent);z-index:0}
+#stage>div{z-index:1}
+#fieldTools button{justify-content:space-between}
+#fieldTools button:after{content:"关闭";font-size:12px}
+#fieldTools button.active:after{content:"开启"}
+
+.looks,.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:13px}
+.hours{grid-template-columns:repeat(4,1fr)}
+.looks button,.hours button{flex-direction:column;padding:10px 2px;gap:5px}
+.looks small{font:11px var(--mono);opacity:.8}
+.hours button:before{content:"";display:block;width:85%;height:22px;border-radius:4px;background:linear-gradient(#86bcdf,#ffd8ad)}
+#lightA:before,#lightB:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bulb);box-shadow:0 0 7px var(--bulb)}
+#stage.dark #caption :is(.tag,h1,p){color:#fff;text-shadow:0 1px 5px #121921}
+#stage.outdoor.dark:after{background:linear-gradient(#0b122869,transparent 27%,transparent 75%,#0b12285c)}
+button[data-land]{display:grid;gap:6px;padding:5px 5px 8px;grid-template-columns:1fr}
+button[data-land]:before{content:"";display:block;height:54px;border-radius:4px;background-size:cover;background-position:center;background-color:#34505a}
+@media(max-width:760px){button[data-land]:before{height:32px}}
+/*SCENES*/
+#maskLegend{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#b5c7d1}
+#maskLegend i{flex:1;height:8px;border-radius:3px;background:linear-gradient(90deg,#122239,#21b6b1 44%,#ffe780)}
+#weatherInspect button:disabled{opacity:.42;cursor:default}
+.wearRow{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:7px 0}
+.wearRow button{padding:7px 0;font-size:13px}
+.wearRow input[type=range]{margin:0;min-width:0;height:30px}
+.wearRow output{text-align:right;font-size:12px;color:var(--orange);font-variant-numeric:tabular-nums}
+#weatherInspect{margin-top:12px}
+#maskInfo{min-height:36px}
+#lineTools .seg{display:flex;width:100%}#lineTools .seg button{flex:1;padding:7px 3px;font-size:12px}#lineStatus{font-variant-numeric:tabular-nums;font-size:12px}#lineTools .note{line-height:1.55}
+#audioDock{top:70px;gap:6px}
+#audioDock button{min-height:37px}
+#horn{touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;gap:6px}
+#bell.active,#horn.active{background:var(--orange);border-color:#ffaf85;color:#171716}
+:is(#horn,#bell) kbd{font:11px var(--mono);padding:0 4px;border:1px solid currentColor;opacity:.75;border-radius:4px}
+#mix label{display:grid;grid-template-columns:52px 1fr 43px;gap:10px;align-items:center;font-size:13px;margin:0 0 10px}
+#mix input{margin:0}
+#mix output{text-align:right;font:13px var(--mono);color:#ff9868}
+#profileLabel{font-size:12px;color:#b5c1cc}
+#mix .note{margin:9px 0 15px}
+#spatial{font-size:12px;padding:6px 9px}
+@media(max-width:760px){#audioDock{top:51px}#audioDock button{min-height:33px}:is(#horn,#bell) kbd{display:none}}
+@media(max-width:420px){#caption .tag{font-size:8px;letter-spacing:.6px}#caption p{max-width:45vw}}
+@media(max-width:480px){#audioDock{gap:4px}#audioDock button{padding:6px;gap:3px}#caption p{max-width:38vw}}@media(max-width:370px){#caption p{display:none}#audioDock{top:57px}}
+#railModes button{flex:1;white-space:nowrap;padding:7px 3px}
+#mix #gapEdit{grid-template-columns:1fr 70px 14px;gap:7px}
+#gapNumber{width:100%;border:1px solid #465461;background:#10161e;color:#ff9868;font:13px var(--mono);border-radius:5px;padding:5px}
+#gapHint{font-size:12px;color:var(--muted);margin:-3px 0 14px;font-variant-numeric:tabular-nums}
+</style>
+</head><body>
+<header><svg viewBox="0 0 40 36" class="logo" style="stroke:none;fill:currentColor"><path d="M1 30 13 6H20L8 30Zm11 0L24 6h7L19 30Zm11 0L35 6h5L28 30Z"/></svg><strong>Railway Viewer</strong><small>v0.9.4</small><span class="spacer"></span><span class="off">本地离线</span><div id="choices" class="seg"><button id="rxBtn">RX-00</button><button id="rsBtn">RS-1</button><button id="ggBtn">GG1 #4935</button></div><input type="file" hidden accept=".glb,model/gltf-binary" id="file"><button id="import" data-icon="import" title="导入本地 GLB，或拖入视窗">导入 GLB</button><button id="reset" title="重置当前车辆及视角" data-icon="reset">重置</button><button id="panel" title="收起或展开控制面板" aria-label="控制面板" data-icon="panel"></button></header>
+<main>
+<div id="stage">
+<button id="returnUI" hidden data-icon="panel" aria-label="恢复界面">恢复界面 · Esc</button><div id="caption"><div class="tag">MOTION TEST &nbsp;/&nbsp; 01</div><h1>RX-00</h1><p>Block on Wheels &nbsp; · &nbsp; 2-C+C-2</p></div>
+<div class="controls"><button id="immerse" data-icon="cinema" data-tip="沉浸模式 · I 键切换，Esc 退出" aria-keyshortcuts="I" aria-label="沉浸模式"></button><button id="orbit" data-icon="orbit" title="自动环绕" aria-label="自动环绕"></button><button id="fit" data-icon="focus" title="回到默认视角" aria-label="回到默认视角"></button><button id="full" data-icon="full" title="全屏" aria-label="全屏"></button></div>
+<div class="controls" id="audioDock" hidden>
+<button id="bell" aria-label="响铃" aria-keyshortcuts="B" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3z M10 20q2 3 4 0 M12 2V1"/></svg>响铃<kbd>B</kbd></button>
+<button id="horn" aria-label="鸣笛" aria-keyshortcuts="H" aria-pressed="false" data-icon="trumpet">鸣笛<kbd>H</kbd></button>
+<button id="sound" aria-label="声音" aria-pressed="false"></button></div>
+<div class="view"><button data-cam="iso" class="active" data-icon="cube">透视</button><button data-cam="side">侧面</button><button data-cam="front">正面</button><button data-cam="top">俯视</button><button data-cam="wheel">轮对</button><button data-cam="roof">弓架</button></div>
+<div id="help">左键旋转　 ·　滚轮缩放　 ·　右键平移　 ·　空格启停</div>
+<div id="toast" role="status" hidden></div><div id="notice">正在加载本地 GLB…</div></div>
+<aside><nav role="tablist" aria-label="控制面板"><button role="tab" aria-controls="page0" id="tab0" data-icon="train" title="Vehicle">车辆</button><button role="tab" aria-controls="page1" id="tab1" data-icon="speed" title="Motion">运动</button><button role="tab" aria-controls="page2" id="tab2" data-icon="hills" title="Environment">环境</button><button role="tab" aria-controls="page3" id="tab3" data-icon="sun" title="Appearance">外观</button><button role="tab" aria-controls="page4" id="tab4" data-icon="inspect" title="Inspector">检查</button></nav>
+<div class="pages">
+<article id="page0">
+<details class="fold" data-fold="fleet" open>
+<summary><h2 data-icon="train">内置车辆</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<button class="stock" id="selectGG"><span class="mini green"></span><span>PRR GG1 #4935<small>Phase 2.5.3 · Janney / 双弓</small></span></button>
+<button class="stock" id="selectRS"><span class="mini green"></span><span>C&amp;NW RS-1 #1066<small>ALCO · 1953 / B-B · R12</small></span></button>
+<button class="stock" id="selectRX"><span class="mini rx"></span><span>RX-00<small>Phase 0 · 运动测试车</small></span></button>
+</div>
+</details>
+<details class="fold" data-fold="import" open>
+<summary><h2 data-icon="import">本地模型</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<button id="chooseLocal" class="widebtn">选择 GLB 文件</button>
+<p class="note">也可把单个 GLB 拖进视窗。刷新后只恢复上次选择的内置车。</p>
+</div>
+</details>
+<details class="fold" data-fold="info">
+<summary><h2 data-icon="cube">车辆信息</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<dl id="carInfo"></dl><p class="note" id="sourceFile"></p>
+</div>
+</details>
+<details class="fold" data-fold="prefs">
+<summary><h2 data-icon="reset">偏好设置</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<p class="note">自动保存到当前浏览器。重开后车辆保持暂停，开始滚动时恢复上次速度。</p><button id="clearAll" class="widebtn">恢复全部默认设置</button>
+</div>
+</details>
+</article>
+<article id="page1">
+<p id="staticHelp" hidden>此文件仅支持静态查看。请在「车辆」里切换到内置车以使用运动控制。</p>
+<div id="motionPanel">
+<details class="fold" data-fold="speed" open>
+<summary><h2 data-icon="speed">行驶控制</h2><span class="unit live" id="travel">0.0 m</span><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="row speedline"><div><span id="digits">0</span> <span class="unit">km/h</span></div>
+<div class="seg"><button id="forward" class="active">前进</button><button id="reverse">倒退</button></div></div>
+<input type="range" aria-label="速度" id="speed" min="0" max="160" value="0"><div class="legend"><span>0</span><span>40</span><span>80</span><span>120</span><span>160</span></div>
+<button id="run" data-icon="play">开始滚动</button>
+</div>
+</details>
+<details class="fold" data-fold="route" id="lineTools">
+<summary><h2 data-icon="track">行驶线路</h2><output class="live" id="lineStatus"></output></summary>
+<div class="foldBody">
+<div class="seg" style="margin-top:12px"><button data-line="0" id="straight">直线</button><button data-line="1" id="leftLine">左弯起步</button><button data-line="-1" id="rightLine">右弯起步</button></div>
+<div id="lineRadii"><div class="row panto">最小半径<span class="unit">m</span></div>
+<div class="seg" style="margin-top:6px"><button data-radius="320">320</button><button data-radius="500">500</button><button data-radius="800">800</button></div>
+<p class="note">每 480 m 循环，左右弯之间有缓和段和直线。方向以 A 端向前为准。</p></div>
+<button class="widebtn" id="lookAhead" data-icon="track">沿线视角</button>
+</div>
+</details>
+<details class="fold" data-fold="curve" id="steering">
+<summary><h2 data-icon="steer">摄影棚曲率</h2><output class="live" id="sv"></output></summary>
+<div class="foldBody">
+<input type="range" aria-label="摄影棚曲率" id="steer" min="-100" max="100" value="0"><div class="legend"><span>左转</span><button id="center">回正</button><span>右转</span></div>
+</div>
+</details>
+<details class="fold" data-fold="audio" id="mix">
+<summary><h2 data-icon="mix">声音设置</h2><span id="mixState">静音</span></summary>
+<div class="foldBody">
+<label>总音量<input id="masterVolume" type="range" min="0" max="100" value="60" aria-label="总音量"><output id="masterPercent" for="masterVolume">60%</output></label>
+<p class="note" id="soundHelp">右上角开启声音　·　H 鸣笛　 B 响铃</p>
+<details class="fold sub" data-fold="engine">
+<summary><span>机车音效</span><span class="hint"></span></summary>
+<div class="foldBody">
+<div id="driveGain" hidden><label>动力声<input id="driveVolume" type="range" min="0" max="100" value="65" aria-label="动力音量"><output id="drivePercent" for="driveVolume">65%</output></label></div>
+<label>鸣笛<input id="hornVolume" type="range" min="0" max="100" value="80" aria-label="鸣笛音量"><output id="hornPercent" for="hornVolume">80%</output></label>
+<label>车铃<input id="bellVolume" type="range" min="0" max="100" value="65" aria-label="车铃音量"><output id="bellPercent" for="bellVolume">65%</output></label>
+<label>制动<input id="brakeVolume" type="range" min="0" max="100" value="58" aria-label="制动音量"><output id="brakePercent" for="brakeVolume">58%</output></label>
+<label>辅助<input id="auxVolume" type="range" min="0" max="100" value="48" aria-label="空压机及受电弓音量"><output id="auxPercent" for="auxVolume">48%</output></label>
+
+</div>
+</details>
+<details class="fold sub" data-fold="rail">
+<summary><span>轮轨音效</span><span class="hint"></span></summary>
+<div class="foldBody">
+<label>轮轨<input id="rollVolume" type="range" min="0" max="100" value="60" aria-label="轮轨音量"><output id="rollPercent" for="rollVolume">60%</output></label>
+<label>接缝<input id="jointVolume" type="range" min="0" max="100" value="58" aria-label="接缝音量"><output id="jointPercent" for="jointVolume">58%</output></label>
+<label>弯道<input id="curveVolume" type="range" min="0" max="100" value="46" aria-label="弯道音量"><output id="curvePercent" for="curveVolume">46%</output></label>
+</div>
+</details>
+<details class="fold sub" data-fold="space">
+<summary><span>空间与风噪</span><span class="hint"></span></summary>
+<div class="foldBody">
+<label>风噪<input id="windVolume" type="range" min="0" max="100" value="38" aria-label="风噪音量"><output id="windPercent" for="windVolume">38%</output></label>
+<div class="row"><span id="profileLabel"></span><button id="spatial" aria-pressed="true">空间音效 · 开</button></div>
+<div id="acousticLabel" style="font-size:12px;opacity:.82"></div>
+
+</div>
+</details>
+<details class="fold sub" data-fold="advanced">
+<summary><span>高级设置</span><span class="hint"></span></summary>
+<div class="foldBody">
+<div id="electricMix" hidden>
+<div class="row" style="margin:12px 0 7px"><span>负载模拟</span><span id="driveState" class="unit">静音</span></div>
+<div class="seg" style="margin-bottom:14px"><button data-drive="auto">自动</button><button data-drive="power">牵引</button><button data-drive="coast">滑行</button></div>
+</div>
+<div class="row"><span>钢轨接缝</span><span class="unit">仅影响声音</span></div>
+<div id="railModes" class="seg" style="margin:8px 0 12px"><button data-rail="long">36 m</button><button data-rail="jointed">12 m</button><button data-rail="custom">自定义</button><button data-rail="welded">无缝</button></div>
+<div id="gapEdit" hidden style="display:grid;align-items:center;margin-bottom:10px"><input id="gapRange" aria-label="轨缝间距" type="range" min="5" max="200" step="0.5"><input id="gapNumber" aria-label="轨缝间距（米）" type="number" min="5" max="200" step="0.5"><span>m</span></div>
+<div id="gapHint"></div>
+</div>
+</details>
+</div>
+</details>
+<details class="fold" data-fold="bow">
+<summary><h2 data-icon="panto">受电弓</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<label class="row panto" for="pantoA">A 端 · 前弓<output id="av"></output></label><input type="range" id="pantoA" min="0" max="100">
+<label class="row panto" for="pantoB">B 端 · 后弓<output id="bv"></output></label><input type="range" id="pantoB" min="0" max="100"><p class="note" id="wireLimit" hidden></p>
+</div>
+</details>
+<details class="fold" data-fold="lights">
+<summary><h2 data-icon="lamp">车灯</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="seg"><button id="autoLights">自动</button><button id="manualLights">手动</button></div>
+<div class="checks"><button id="lightA"></button><button id="lightB"></button></div>
+</div>
+</details>
+<details class="fold" data-fold="ends" id="endReview" hidden>
+<summary><h2 data-icon="hook">车钩控制</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="seg"><button id="endA">A 端近景</button><button id="endB">B 端近景</button></div>
+<label class="row panto" for="jawAngle">钩舌开度<output id="jawValue"></output></label>
+<input type="range" min="0" max="30" value="0" id="jawAngle">
+<label class="row panto" for="swingAngle">车钩摆角<output id="swingValue"></output></label>
+<input type="range" min="-6" max="6" step=".5" value="0" id="swingAngle">
+<div class="legend"><button id="jawClose">车钩复位</button><button id="detailView">钩头特写</button></div>
+</div>
+</details>
+</div></article>
+<article id="page2">
+<details class="fold" data-fold="scene" open id="scenePicker">
+<summary><h2 data-icon="hills">场景</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="checks routes">
+<button data-land id="plains">平原</button><button data-land id="mountain">山景</button>
+<button data-land id="forest">森林</button><button data-land id="desert">沙漠</button></div>
+<button class="widebtn" id="studio" data-icon="grid">摄影棚</button>
+</div>
+</details>
+<details class="fold" data-fold="time" open>
+<summary><h2 data-icon="sun">光照时段</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="hours"><button data-time="dawn">早晨</button><button data-time="noon">正午</button><button data-time="dusk">黄昏</button><button data-time="night">夜晚</button></div>
+</div>
+</details>
+<details class="fold" data-fold="light">
+<summary><h2 data-icon="sun">场景灯光</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<label class="row panto" for="brightness">整体亮度<output id="brightnessOut"></output></label><input id="brightness" type="range" min="40" max="190">
+<label class="row panto" for="tone">色调<output id="toneOut"></output></label><input id="tone" type="range" min="-100" max="100"><div class="legend"><span>冷</span><span>中性</span><span>暖</span></div>
+<button id="normalLight" class="widebtn">还原灯光</button>
+</div>
+</details>
+<details class="fold" data-fold="field" id="fieldTools">
+<summary><h2 data-icon="track">线路设施</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<button class="widebtn" id="catenary" data-icon="panto">接触网</button>
+<p class="note">在「运动」调节车速和行驶方向。切回摄影棚可调整摄影棚曲率。</p>
+</div>
+</details>
+<div id="studioTools">
+<details class="fold" data-fold="bg">
+<summary><h2 data-icon="hills">摄影棚背景</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="swatches"><button data-bg="slate"><i></i>深海蓝</button><button data-bg="graphite"><i></i>石墨黑</button><button data-bg="sand"><i></i>暖灰</button></div>
+</div>
+</details>
+<details class="fold" data-fold="platform">
+<summary><h2 data-icon="track">展示台</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="checks">
+<button data-icon="track" id="track">隐藏轨道</button><button id="grid" data-icon="grid">隐藏网格</button></div>
+<p id="noBed" class="note" hidden>通用模型使用无轨展示台。</p>
+<label class="row" for="shadow">地面阴影<output id="shadowOut"></output></label><input id="shadow" type="range" min="0" max="100">
+</div>
+</details>
+</div>
+</article>
+<article id="page3">
+<details class="fold" data-fold="style" open>
+<summary><h2 data-icon="palette">渲染风格</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="looks"><button data-look="real">写实<small>Realistic</small></button><button data-look="scale">微缩<small>Scale Model</small></button><button data-look="toy">玩具<small>Toy</small></button></div>
+</div>
+</details>
+<details class="fold" data-fold="wear" open id="wearControls" hidden>
+<summary><h2 data-icon="layers">车身做旧</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<label class="row panto" for="wear-master">总强度<output id="value-master"></output></label><input type="range" id="wear-master" min="0" max="100" step="1">
+<button id="wearExit" hidden>退出预览</button>
+<details class="fold sub" data-fold="layers">
+<summary><span>精细调整</span><span class="hint"></span></summary>
+<div class="foldBody">
+<div id="weatherInspect" hidden>
+<div class="checks"><button data-wear="off">当前材质</button><button data-wear="mix">合成预览</button></div>
+<div class="wearRow"><button data-wear="rust" title="单独预览锈蚀">锈蚀</button><input aria-label="锈蚀强度" type="range" id="wear-rust" min="0" max="100" step="1"><output for="wear-rust" id="value-rust"></output></div>
+<div class="wearRow"><button data-wear="dust" title="单独预览积尘">积尘</button><input aria-label="积尘强度" type="range" id="wear-dust" min="0" max="100" step="1"><output for="wear-dust" id="value-dust"></output></div>
+<div class="wearRow"><button data-wear="oil" title="单独预览油污">油污</button><input aria-label="油污强度" type="range" id="wear-oil" min="0" max="100" step="1"><output for="wear-oil" id="value-oil"></output></div>
+<div class="wearRow"><button data-wear="fade" title="单独预览褪色">褪色</button><input aria-label="褪色强度" type="range" id="wear-fade" min="0" max="100" step="1"><output for="wear-fade" id="value-fade"></output></div>
+<div class="checks"><button id="wearSurface">材质效果</button><button id="wearMask">遮罩分布</button></div>
+<div id="maskLegend" hidden>弱<i></i>强</div>
+<p class="note" id="maskInfo" aria-live="polite"></p></div>
+<button class="widebtn" id="wearReset">重置做旧</button>
+</div>
+</details>
+</div>
+</details>
+<details class="fold" data-fold="surface">
+<summary><h2 data-icon="cube">表面材质</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="checks"><button id="original">原始材质</button><button id="clay">灰模</button></div>
+</div>
+</details>
+</article>
+<article id="page4">
+<details class="fold" data-fold="inspect" open>
+<summary><h2 data-icon="inspect">结构检查</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="checks"><button data-icon="eye" id="hide">隐藏车身</button><button data-icon="wire" id="wire">线框模式</button>
+</div>
+</div>
+</details>
+<details class="fold" data-fold="camera" open>
+<summary><h2 data-icon="focus">局部视角</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div class="checks"><button id="zoomA">A 端车钩</button><button id="zoomB">B 端车钩</button><button id="overview">整车视角</button><button id="under">底部视角</button></div>
+</div>
+</details>
+<details class="fold" data-fold="mechanism" id="mechanism" hidden>
+<summary><h2 data-icon="wheel">机械细节</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<div id="knuckleCams" hidden><h3>车钩</h3><div class="checks"><button id="detailA">A 端钩头</button><button id="detailB">B 端钩头</button></div></div>
+<div id="pantographReview" hidden><h3>受电弓</h3><div class="seg"><button id="roofA">A 端弓架</button><button id="roofB">B 端弓架</button></div>
+<div class="legend"><button id="bridgeView">弓头特写</button><button id="springView">底座特写</button></div>
+<p class="note" id="roofNote">选定一端，可在「运动 → 受电弓」调节升降。</p>
+</div>
+<div id="hornCams" hidden><h3>风笛</h3><div class="checks"><button id="hornA">A 端风笛特写</button><button id="hornB">B 端风笛特写</button></div></div>
+</div>
+</details>
+<details class="fold" data-fold="stats">
+<summary><h2 data-icon="cube">模型统计</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<dl id="stats"></dl>
+</div>
+</details>
+<details class="fold" data-fold="performance">
+<summary><h2 data-icon="gauge">性能信息</h2><span class="hint"></span></summary>
+<div class="foldBody">
+<dl><dt>渲染帧率</dt><dd id="perfFps">—</dd><dt>渲染分辨率</dt><dd id="perfSize">—</dd><dt>像素比</dt><dd id="perfRatio">—</dd><dt>渲染接口</dt><dd>WebGL 2</dd></dl><p class="note">静止时按需渲染。播放或旋转视角时可观察帧率。</p>
+</div>
+</details>
+</article>
+
+</div><div id="saved" role="status">正在读取设置…</div>
+</aside></main>
+<footer><span><b id="fps">—</b> FPS</span><span><b id="tris">—</b> TRIS</span><span><b id="axles">10</b> AXLES</span><span class="wide" id="gauge"><b>1,435</b> mm</span><span class="spacer"></span><span class="desktop">GLB &nbsp; / &nbsp; WEBGL 2</span><span>离线版 &nbsp;·&nbsp; 0.9.4</span></footer>
+<script>window.onerror=(m)=>{let a=document.getElementById('notice');a.hidden=false;a.textContent='加载失败，请用开启硬件加速的新版 Edge 或 Chrome 打开。 '+m}</script>
+<script>
+window.bindEndReview=function(model,dirty,focus){
+ const g=id=>document.getElementById(id),find=n=>model.getObjectByName(n);
+ const panel=g('endReview'),jaw=g('jawAngle'),yaw=g('swingAngle');
+ if(window.endEvents)window.endEvents.abort();
+ panel.hidden=!find('PilotDeck_A')||!find('PilotDeck_B')||!find('Knuckle_A')||!find('Pivot_A');
+ if(panel.hidden)return;
+ const events=window.endEvents=new AbortController(),on=(id,f)=>g(id).addEventListener('click',f,{signal:events.signal});
+ let end='A';
+ function draw(){
+   for(const e of ['A','B'])g('end'+e).classList.toggle('active',end===e);
+   for(const [slider,name,out] of [[jaw,'Knuckle_','jawValue'],[yaw,'Pivot_','swingValue']]){
+     const v=find(name+end).rotation.y*180/Math.PI;
+     slider.value=v;g(out).value=Number(v.toFixed(1))+'°';
+     slider.style.setProperty('--pct',100*(v-slider.min)/(slider.max-slider.min)+'%');
+   }
+   dirty();
+ }
+ function look(detail){
+    model.updateMatrixWorld(true);
+    focus(find('Coupler_'+end),detail);
+ }
+ for(const e of ['A','B'])on('end'+e,()=>{end=e;draw();look(false)});
+ on('detailView',()=>look(true));
+ for(const e of ['A','B'])on('detail'+e,()=>{end=e;draw();look(true)});
+ function reset(e){for(const n of ['Knuckle_','Pivot_'])find(n+e).rotation.y=0}
+ on('jawClose',()=>{reset(end);draw()});
+ on('reset',()=>{reset('A');reset('B');end='A';draw()});
+ jaw.oninput=yaw.oninput=()=>{
+   find('Knuckle_'+end).rotation.y=Number(jaw.value)*Math.PI/180;
+   find('Pivot_'+end).rotation.y=Number(yaw.value)*Math.PI/180;draw()
+ };
+ draw()
+};
+</script>
+<script>
+window.bindRoofReview=(model,focus)=>{
+ const find=n=>model.getObjectByName(n),g=id=>document.getElementById(id),panel=g('pantographReview');
+ if(window.roofEvents)window.roofEvents.abort();
+ panel.hidden=!find('Collector_bridge_A')||!find('Collector_bridge_B');
+ if(panel.hidden)return;
+ const signal=(window.roofEvents=new AbortController()).signal;
+ let end='B',mode='';
+ function mark(){
+  for(const t of ['A','B'])g('roof'+t).classList.toggle('active',mode!==''&&t===end);
+  g('bridgeView').classList.toggle('active',mode==='head');
+  g('springView').classList.toggle('active',mode==='base');
+  g('roofNote').textContent=mode?end+' 端 · '+({all:'在「运动 → 受电弓」调节升降。',head:'弓头随滑块移动。',base:'检查转轴与弹簧座。'})[mode]:'选定一端后，可到「运动 → 受电弓」调节升降。';
+ }
+ function look(k){
+  mode=k;model.updateMatrixWorld(true);
+  focus(find((k==='head'?'Shoe':'Pantograph')+end),k,end==='A'?1:-1);mark()
+ }
+ for(const t of ['A','B']){
+  g('roof'+t).addEventListener('click',()=>{end=t;look('all')},{signal});
+  g('panto'+t).addEventListener('input',()=>{if(mode==='head'&&t===end)look('head')},{signal});
+ }
+ for(const [id,k] of [['bridgeView','head'],['springView','base']])g(id).addEventListener('click',()=>look(k),{signal});
+ for(const el of document.querySelectorAll('[data-cam],#reset,#endA,#endB,#detailView,#detailA,#detailB,#hornA,#hornB,#overview,#under,#zoomA,#zoomB,#fit'))el.addEventListener('click',()=>{mode='';mark()},{signal});
+ mark()
+}
+</script>
+<script>/*APP*/</script></body></html>

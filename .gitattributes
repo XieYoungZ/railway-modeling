@@ -1,0 +1,9 @@
+# Preserve byte-for-byte manifests and offline builds across Windows checkouts.
+* -text
+*.blend binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.zip binary
+*.wav binary

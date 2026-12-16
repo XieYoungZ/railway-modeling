@@ -1,0 +1,440 @@
+HITS [('Draft_yoke_A', 'Seat_AL'), ('Draft_yoke_A', 'Seat_AR')]
+HITS [('Draft_yoke_B', 'Seat_BL'), ('Draft_yoke_B', 'Seat_BR')]
+YAW A -9.0 7166 []
+YAW A -8.5 7166 []
+YAW A -8.0 7166 []
+YAW A -7.5 7166 []
+YAW A -7.0 7166 []
+YAW A -6.5 7166 []
+YAW A -6.0 7166 []
+YAW A -5.5 7166 []
+YAW A -5.0 7166 []
+YAW A -4.5 7166 []
+YAW A -4.0 7166 []
+YAW A -3.5 7166 []
+YAW A -3.0 7166 []
+YAW A -2.5 7166 []
+YAW A -2.0 7166 []
+YAW A -1.5 7166 []
+YAW A -1.0 7166 []
+YAW A -0.5 7166 []
+YAW A 0.0 7166 []
+YAW A 0.5 7166 []
+YAW A 1.0 7166 []
+YAW A 1.5 7166 []
+YAW A 2.0 7166 []
+YAW A 2.5 7166 []
+YAW A 3.0 7166 []
+YAW A 3.5 7166 []
+YAW A 4.0 7166 []
+YAW A 4.5 7166 []
+YAW A 5.0 7166 []
+YAW A 5.5 7166 []
+YAW A 6.0 7166 []
+YAW A 6.5 7166 []
+YAW A 7.0 7166 []
+YAW A 7.5 7166 []
+YAW A 8.0 7166 []
+YAW A 8.5 7166 []
+YAW A 9.0 7166 []
+YAW A 0 7166 []
+YAW B -9.0 7166 []
+YAW B -8.5 7166 []
+YAW B -8.0 7166 []
+YAW B -7.5 7166 []
+YAW B -7.0 7166 []
+YAW B -6.5 7166 []
+YAW B -6.0 7166 []
+YAW B -5.5 7166 []
+YAW B -5.0 7166 []
+YAW B -4.5 7166 []
+YAW B -4.0 7166 []
+YAW B -3.5 7166 []
+YAW B -3.0 7166 []
+YAW B -2.5 7166 []
+YAW B -2.0 7166 []
+YAW B -1.5 7166 []
+YAW B -1.0 7166 []
+YAW B -0.5 7166 []
+YAW B 0.0 7166 []
+YAW B 0.5 7166 []
+YAW B 1.0 7166 []
+YAW B 1.5 7166 []
+YAW B 2.0 7166 []
+YAW B 2.5 7166 []
+YAW B 3.0 7166 []
+YAW B 3.5 7166 []
+YAW B 4.0 7166 []
+YAW B 4.5 7166 []
+YAW B 5.0 7166 []
+YAW B 5.5 7166 []
+YAW B 6.0 7166 []
+YAW B 6.5 7166 []
+YAW B 7.0 7166 []
+YAW B 7.5 7166 []
+YAW B 8.0 7166 []
+YAW B 8.5 7166 []
+YAW B 9.0 7166 []
+YAW B 0 7166 []
+DONE CNW1066_R12.blend 0.0002975463875287687 {'pairs': 825, 'intersections': [], 'vertical_envelope_gap_mm': 15.400052070617676} [84.40005779266357, 'Draft_yoke_A'] [17.499983310699463, 'Draft_yoke_A']
+09:27:34 | INFO: Data are loaded, start creating Blender stuff
+09:27:34 | INFO: Blender create Mesh node Bezel
+09:27:34 | INFO: Blender create Mesh node Blades
+09:27:34 | INFO: Blender create Mesh node BoardGlass
+09:27:34 | INFO: Blender create Mesh node Boards
+09:27:34 | INFO: Blender create Mesh node Cab
+09:27:34 | INFO: Blender create Mesh node CabDoors
+09:27:34 | INFO: Blender create Mesh node CabTrim
+09:27:34 | INFO: Blender create Mesh node Doors
+09:27:34 | INFO: Blender create Mesh node Exhaust
+09:27:34 | INFO: Blender create Mesh node Glass
+09:27:34 | INFO: Blender create Mesh node GrabIrons
+09:27:34 | INFO: Blender create Mesh node Handles
+09:27:34 | INFO: Blender create Mesh node Hatches
+09:27:34 | INFO: Blender create Mesh node Headlights
+09:27:34 | INFO: Blender create Mesh node Hinges
+09:27:34 | INFO: Blender create Mesh node Hood_A
+09:27:34 | INFO: Blender create Mesh node Hood_B
+09:27:34 | INFO: Blender create Mesh node Horn
+09:27:34 | INFO: Blender create Mesh node LampA
+09:27:34 | INFO: Blender create Mesh node LampB
+09:27:34 | INFO: Blender create Mesh node Louvers
+09:27:34 | INFO: Blender create Mesh node RadFins
+09:27:34 | INFO: Blender create Mesh node RadFrame
+09:27:34 | INFO: Blender create Mesh node Reveals
+09:27:34 | INFO: Blender create Mesh node Roof_Cab
+09:27:34 | INFO: Blender create Mesh node Rubber
+09:27:34 | INFO: Blender create Mesh node Sash
+09:27:34 | INFO: Blender create Mesh node Screens
+09:27:34 | INFO: Blender create Mesh node StackBase
+09:27:34 | INFO: Blender create Mesh node TopGrille
+09:27:34 | INFO: Blender create Mesh node Edges
+09:27:34 | INFO: Blender create Mesh node EndRails
+09:27:34 | INFO: Blender create Mesh node Feet
+09:27:34 | INFO: Blender create Mesh node Fuel_band_0
+09:27:34 | INFO: Blender create Mesh node Fuel_band_1
+09:27:34 | INFO: Blender create Mesh node Fuel_band_2
+09:27:34 | INFO: Blender create Mesh node Fuel_band_3
+09:27:34 | INFO: Blender create Mesh node Fuel_port_-1_0
+09:27:34 | INFO: Blender create Mesh node Fuel_port_-1_1
+09:27:34 | INFO: Blender create Mesh node Fuel_port_1_0
+09:27:34 | INFO: Blender create Mesh node Fuel_port_1_1
+09:27:34 | INFO: Blender create Mesh node Fuel_tank
+09:27:34 | INFO: Blender create Mesh node Longitudinal_AL
+09:27:34 | INFO: Blender create Mesh node Longitudinal_AR
+09:27:34 | INFO: Blender create Mesh node Longitudinal_BL
+09:27:34 | INFO: Blender create Mesh node Longitudinal_BR
+09:27:34 | INFO: Blender create Mesh node SideRails
+09:27:34 | INFO: Blender create Mesh node Sill_-1
+09:27:34 | INFO: Blender create Mesh node Sill_1
+09:27:34 | INFO: Blender create Mesh node Spine_AL
+09:27:34 | INFO: Blender create Mesh node Spine_AR
+09:27:34 | INFO: Blender create Mesh node Spine_BL
+09:27:34 | INFO: Blender create Mesh node Spine_BR
+09:27:34 | INFO: Blender create Mesh node Stanchions
+09:27:34 | INFO: Blender create Mesh node Steps
+09:27:34 | INFO: Blender create Mesh node Strap_foot_0_-1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_0_1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_1_-1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_1_1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_2_-1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_2_1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_3_-1
+09:27:34 | INFO: Blender create Mesh node Strap_foot_3_1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_0_-1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_0_1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_1_-1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_1_1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_2_-1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_2_1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_3_-1
+09:27:34 | INFO: Blender create Mesh node Tank_hanger_3_1
+09:27:34 | INFO: Blender create Mesh node Tank_saddle_0
+09:27:34 | INFO: Blender create Mesh node Tank_saddle_1
+09:27:34 | INFO: Blender create Mesh node Tank_saddle_2
+09:27:34 | INFO: Blender create Mesh node Tank_saddle_3
+09:27:34 | INFO: Blender create Mesh node Underframe
+09:27:34 | INFO: Blender create Mesh node Walkway
+09:27:34 | INFO: Blender create Mesh node Water_band_0
+09:27:34 | INFO: Blender create Mesh node Water_band_1
+09:27:34 | INFO: Blender create Mesh node Water_band_2
+09:27:34 | INFO: Blender create Mesh node Water_band_3
+09:27:34 | INFO: Blender create Mesh node Water_tank
+09:27:34 | INFO: Blender create Mesh node Draft_yoke_A
+09:27:34 | INFO: Blender create Mesh node Keeper_A
+09:27:34 | INFO: Blender create Mesh node Forging_A
+09:27:34 | INFO: Blender create Mesh node Guard_A
+09:27:34 | INFO: Blender create Mesh node Hinge_cheeks_A
+09:27:34 | INFO: Blender create Mesh node Horn_rib_A
+09:27:34 | INFO: Blender create Mesh node Tongue_A
+09:27:34 | INFO: Blender create Mesh node Knuckle_Pin_A
+09:27:34 | INFO: Blender create Mesh node Pin_retainer_A
+09:27:34 | INFO: Blender create Mesh node Shank_A
+09:27:34 | INFO: Blender create Mesh node Striker_A
+09:27:34 | INFO: Blender create Mesh node Draft_yoke_B
+09:27:34 | INFO: Blender create Mesh node Keeper_B
+09:27:34 | INFO: Blender create Mesh node Forging_B
+09:27:34 | INFO: Blender create Mesh node Guard_B
+09:27:34 | INFO: Blender create Mesh node Hinge_cheeks_B
+09:27:34 | INFO: Blender create Mesh node Horn_rib_B
+09:27:34 | INFO: Blender create Mesh node Tongue_B
+09:27:34 | INFO: Blender create Mesh node Pin_retainer_B
+09:27:34 | INFO: Blender create Mesh node Shank_B
+09:27:34 | INFO: Blender create Mesh node Striker_B
+09:27:34 | INFO: Blender create Mesh node Bearing_B1L
+09:27:34 | INFO: Blender create Mesh node Bearing_B1R
+09:27:34 | INFO: Blender create Mesh node Bolster_A
+09:27:34 | INFO: Blender create Mesh node Brake_-1_AL
+09:27:34 | INFO: Blender create Mesh node Brake_-1_AR
+09:27:34 | INFO: Blender create Mesh node Brake_1_AL
+09:27:34 | INFO: Blender create Mesh node Brake_1_AR
+09:27:34 | INFO: Blender create Mesh node Brake_link_ALF
+09:27:34 | INFO: Blender create Mesh node Brake_link_ALR
+09:27:34 | INFO: Blender create Mesh node Brake_link_ARF
+09:27:34 | INFO: Blender create Mesh node Brake_link_ARR
+09:27:34 | INFO: Blender create Mesh node Cast_AL
+09:27:34 | INFO: Blender create Mesh node Cast_AR
+09:27:34 | INFO: Blender create Mesh node Coil_ALF-1
+09:27:34 | INFO: Blender create Mesh node Coil_ALF1
+09:27:34 | INFO: Blender create Mesh node Coil_ALR-1
+09:27:34 | INFO: Blender create Mesh node Coil_ALR1
+09:27:34 | INFO: Blender create Mesh node Coil_ARF-1
+09:27:34 | INFO: Blender create Mesh node Coil_ARF1
+09:27:34 | INFO: Blender create Mesh node Coil_ARR-1
+09:27:34 | INFO: Blender create Mesh node Coil_ARR1
+09:27:34 | INFO: Blender create Mesh node End_tie_A-1
+09:27:34 | INFO: Blender create Mesh node End_tie_A1
+09:27:34 | INFO: Blender create Mesh node Equalizer_AL
+09:27:34 | INFO: Blender create Mesh node Equalizer_AR
+09:27:34 | INFO: Blender create Mesh node Journal_A1L
+09:27:34 | INFO: Blender create Mesh node Journal_A1R
+09:27:34 | INFO: Blender create Mesh node Journal_A2L
+09:27:34 | INFO: Blender create Mesh node Journal_A2R
+09:27:34 | INFO: Blender create Mesh node Journal_lid_A1L
+09:27:34 | INFO: Blender create Mesh node Journal_lid_A1R
+09:27:34 | INFO: Blender create Mesh node Journal_lid_A2L
+09:27:34 | INFO: Blender create Mesh node Journal_lid_A2R
+09:27:34 | INFO: Blender create Mesh node Leaf0_AL
+09:27:34 | INFO: Blender create Mesh node Leaf0_AR
+09:27:34 | INFO: Blender create Mesh node Leaf1_AL
+09:27:34 | INFO: Blender create Mesh node Leaf1_AR
+09:27:34 | INFO: Blender create Mesh node Leaf2_AL
+09:27:34 | INFO: Blender create Mesh node Leaf2_AR
+09:27:34 | INFO: Blender create Mesh node Leaf3_AL
+09:27:34 | INFO: Blender create Mesh node Leaf3_AR
+09:27:34 | INFO: Blender create Mesh node Lid_latch_A1L
+09:27:34 | INFO: Blender create Mesh node Lid_latch_A1R
+09:27:34 | INFO: Blender create Mesh node Lid_latch_A2L
+09:27:34 | INFO: Blender create Mesh node Lid_latch_A2R
+09:27:34 | INFO: Blender create Mesh node Motor_mass_A-1
+09:27:34 | INFO: Blender create Mesh node Motor_mass_A1
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_ALF
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_ALR
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_ARF
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_ARR
+09:27:34 | INFO: Blender create Mesh node Pivot_seat_A
+09:27:34 | INFO: Blender create Mesh node Plank_AL
+09:27:34 | INFO: Blender create Mesh node Plank_AR
+09:27:34 | INFO: Blender create Mesh node Spring_cap_ALF
+09:27:34 | INFO: Blender create Mesh node Spring_cap_ALR
+09:27:34 | INFO: Blender create Mesh node Spring_cap_ARF
+09:27:34 | INFO: Blender create Mesh node Spring_cap_ARR
+09:27:34 | INFO: Blender create Mesh node Spring_clip_AL
+09:27:34 | INFO: Blender create Mesh node Spring_clip_AR
+09:27:34 | INFO: Blender create Mesh node Spring_pan_AL
+09:27:34 | INFO: Blender create Mesh node Spring_pan_AR
+09:27:34 | INFO: Blender create Mesh node Tie_mount_A-1-1
+09:27:34 | INFO: Blender create Mesh node Tie_mount_A-11
+09:27:34 | INFO: Blender create Mesh node Tie_mount_A1-1
+09:27:34 | INFO: Blender create Mesh node Tie_mount_A11
+09:27:34 | INFO: Blender create Mesh node Axle_B1
+09:27:34 | INFO: Blender create Mesh node Tyre_B1L
+09:27:34 | INFO: Blender create Mesh node Tyre_B1R
+09:27:34 | INFO: Blender create Mesh node Web_B1L
+09:27:34 | INFO: Blender create Mesh node Web_B1R
+09:27:34 | INFO: Blender create Mesh node Bolster_B
+09:27:34 | INFO: Blender create Mesh node Brake_-1_BL
+09:27:34 | INFO: Blender create Mesh node Brake_-1_BR
+09:27:34 | INFO: Blender create Mesh node Brake_1_BL
+09:27:34 | INFO: Blender create Mesh node Brake_1_BR
+09:27:34 | INFO: Blender create Mesh node Brake_link_BLF
+09:27:34 | INFO: Blender create Mesh node Brake_link_BLR
+09:27:34 | INFO: Blender create Mesh node Brake_link_BRF
+09:27:34 | INFO: Blender create Mesh node Brake_link_BRR
+09:27:34 | INFO: Blender create Mesh node Cast_BL
+09:27:34 | INFO: Blender create Mesh node Cast_BR
+09:27:34 | INFO: Blender create Mesh node Coil_BLF-1
+09:27:34 | INFO: Blender create Mesh node Coil_BLF1
+09:27:34 | INFO: Blender create Mesh node Coil_BLR-1
+09:27:34 | INFO: Blender create Mesh node Coil_BLR1
+09:27:34 | INFO: Blender create Mesh node Coil_BRF-1
+09:27:34 | INFO: Blender create Mesh node Coil_BRF1
+09:27:34 | INFO: Blender create Mesh node Coil_BRR-1
+09:27:34 | INFO: Blender create Mesh node Coil_BRR1
+09:27:34 | INFO: Blender create Mesh node End_tie_B-1
+09:27:34 | INFO: Blender create Mesh node End_tie_B1
+09:27:34 | INFO: Blender create Mesh node Equalizer_BL
+09:27:34 | INFO: Blender create Mesh node Equalizer_BR
+09:27:34 | INFO: Blender create Mesh node Journal_B1L
+09:27:34 | INFO: Blender create Mesh node Journal_B1R
+09:27:34 | INFO: Blender create Mesh node Journal_B2L
+09:27:34 | INFO: Blender create Mesh node Journal_B2R
+09:27:34 | INFO: Blender create Mesh node Journal_lid_B1L
+09:27:34 | INFO: Blender create Mesh node Journal_lid_B1R
+09:27:34 | INFO: Blender create Mesh node Journal_lid_B2L
+09:27:34 | INFO: Blender create Mesh node Journal_lid_B2R
+09:27:34 | INFO: Blender create Mesh node Leaf0_BL
+09:27:34 | INFO: Blender create Mesh node Leaf0_BR
+09:27:34 | INFO: Blender create Mesh node Leaf1_BL
+09:27:34 | INFO: Blender create Mesh node Leaf1_BR
+09:27:34 | INFO: Blender create Mesh node Leaf2_BL
+09:27:34 | INFO: Blender create Mesh node Leaf2_BR
+09:27:34 | INFO: Blender create Mesh node Leaf3_BL
+09:27:34 | INFO: Blender create Mesh node Leaf3_BR
+09:27:34 | INFO: Blender create Mesh node Lid_latch_B1L
+09:27:34 | INFO: Blender create Mesh node Lid_latch_B1R
+09:27:34 | INFO: Blender create Mesh node Lid_latch_B2L
+09:27:34 | INFO: Blender create Mesh node Lid_latch_B2R
+09:27:34 | INFO: Blender create Mesh node Motor_mass_B-1
+09:27:34 | INFO: Blender create Mesh node Motor_mass_B1
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_BLF
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_BLR
+09:27:34 | INFO: Blender create Mesh node Pedestal_tie_BRF
+09:27:35 | INFO: Blender create Mesh node Pedestal_tie_BRR
+09:27:35 | INFO: Blender create Mesh node Pivot_seat_B
+09:27:35 | INFO: Blender create Mesh node Plank_BL
+09:27:35 | INFO: Blender create Mesh node Plank_BR
+09:27:35 | INFO: Blender create Mesh node Spring_cap_BLF
+09:27:35 | INFO: Blender create Mesh node Spring_cap_BLR
+09:27:35 | INFO: Blender create Mesh node Spring_cap_BRF
+09:27:35 | INFO: Blender create Mesh node Spring_cap_BRR
+09:27:35 | INFO: Blender create Mesh node Spring_clip_BL
+09:27:35 | INFO: Blender create Mesh node Spring_clip_BR
+09:27:35 | INFO: Blender create Mesh node Spring_pan_BL
+09:27:35 | INFO: Blender create Mesh node Spring_pan_BR
+09:27:35 | INFO: Blender create Mesh node Tie_mount_B-1-1
+09:27:35 | INFO: Blender create Mesh node Tie_mount_B-11
+09:27:35 | INFO: Blender create Mesh node Tie_mount_B1-1
+09:27:35 | INFO: Blender create Mesh node Tie_mount_B11
+09:27:35 | INFO: Blender create Mesh node Buffer_beam_A
+09:27:35 | INFO: Blender create Mesh node End_sill_AL
+09:27:35 | INFO: Blender create Mesh node End_sill_AR
+09:27:35 | INFO: Blender create Mesh node Knee_AL
+09:27:35 | INFO: Blender create Mesh node Knee_AR
+09:27:35 | INFO: Blender create Mesh node Pilot_plate_A
+09:27:35 | INFO: Blender create Mesh node Pilot_toe_A
+09:27:35 | INFO: Blender create Mesh node Plate_rib_AL
+09:27:35 | INFO: Blender create Mesh node Plate_rib_AR
+09:27:35 | INFO: Blender create Mesh node Seat_AL
+09:27:35 | INFO: Blender create Mesh node Seat_AR
+09:27:35 | INFO: Blender create Mesh node Stud_AL0
+09:27:35 | INFO: Blender create Mesh node Stud_AL1
+09:27:35 | INFO: Blender create Mesh node Stud_AL2
+09:27:35 | INFO: Blender create Mesh node Stud_AL3
+09:27:35 | INFO: Blender create Mesh node Stud_AR0
+09:27:35 | INFO: Blender create Mesh node Stud_AR1
+09:27:35 | INFO: Blender create Mesh node Stud_AR2
+09:27:35 | INFO: Blender create Mesh node Stud_AR3
+09:27:35 | INFO: Blender create Mesh node Buffer_beam_B
+09:27:35 | INFO: Blender create Mesh node End_sill_BL
+09:27:35 | INFO: Blender create Mesh node End_sill_BR
+09:27:35 | INFO: Blender create Mesh node Knee_BL
+09:27:35 | INFO: Blender create Mesh node Knee_BR
+09:27:35 | INFO: Blender create Mesh node Pilot_plate_B
+09:27:35 | INFO: Blender create Mesh node Pilot_toe_B
+09:27:35 | INFO: Blender create Mesh node Plate_rib_BL
+09:27:35 | INFO: Blender create Mesh node Plate_rib_BR
+09:27:35 | INFO: Blender create Mesh node Seat_BL
+09:27:35 | INFO: Blender create Mesh node Seat_BR
+09:27:35 | INFO: Blender create Mesh node Stud_BL0
+09:27:35 | INFO: Blender create Mesh node Stud_BL1
+09:27:35 | INFO: Blender create Mesh node Stud_BL2
+09:27:35 | INFO: Blender create Mesh node Stud_BL3
+09:27:35 | INFO: Blender create Mesh node Stud_BR0
+09:27:35 | INFO: Blender create Mesh node Stud_BR1
+09:27:35 | INFO: Blender create Mesh node Stud_BR2
+09:27:35 | INFO: Blender create Mesh node Stud_BR3
+09:27:35 | INFO: glTF import finished in 0.82s
+HITS [('Draft_yoke_A', 'Seat_AL'), ('Draft_yoke_A', 'Seat_AR')]
+HITS [('Draft_yoke_B', 'Seat_BL'), ('Draft_yoke_B', 'Seat_BR')]
+YAW A -9.0 7166 []
+YAW A -8.5 7166 []
+YAW A -8.0 7166 []
+YAW A -7.5 7166 []
+YAW A -7.0 7166 []
+YAW A -6.5 7166 []
+YAW A -6.0 7166 []
+YAW A -5.5 7166 []
+YAW A -5.0 7166 []
+YAW A -4.5 7166 []
+YAW A -4.0 7166 []
+YAW A -3.5 7166 []
+YAW A -3.0 7166 []
+YAW A -2.5 7166 []
+YAW A -2.0 7166 []
+YAW A -1.5 7166 []
+YAW A -1.0 7166 []
+YAW A -0.5 7166 []
+YAW A 0.0 7166 []
+YAW A 0.5 7166 []
+YAW A 1.0 7166 []
+YAW A 1.5 7166 []
+YAW A 2.0 7166 []
+YAW A 2.5 7166 []
+YAW A 3.0 7166 []
+YAW A 3.5 7166 []
+YAW A 4.0 7166 []
+YAW A 4.5 7166 []
+YAW A 5.0 7166 []
+YAW A 5.5 7166 []
+YAW A 6.0 7166 []
+YAW A 6.5 7166 []
+YAW A 7.0 7166 []
+YAW A 7.5 7166 []
+YAW A 8.0 7166 []
+YAW A 8.5 7166 []
+YAW A 9.0 7166 []
+YAW A 0 7166 []
+YAW B -9.0 7166 []
+YAW B -8.5 7166 []
+YAW B -8.0 7166 []
+YAW B -7.5 7166 []
+YAW B -7.0 7166 []
+YAW B -6.5 7166 []
+YAW B -6.0 7166 []
+YAW B -5.5 7166 []
+YAW B -5.0 7166 []
+YAW B -4.5 7166 []
+YAW B -4.0 7166 []
+YAW B -3.5 7166 []
+YAW B -3.0 7166 []
+YAW B -2.5 7166 []
+YAW B -2.0 7166 []
+YAW B -1.5 7166 []
+YAW B -1.0 7166 []
+YAW B -0.5 7166 []
+YAW B 0.0 7166 []
+YAW B 0.5 7166 []
+YAW B 1.0 7166 []
+YAW B 1.5 7166 []
+YAW B 2.0 7166 []
+YAW B 2.5 7166 []
+YAW B 3.0 7166 []
+YAW B 3.5 7166 []
+YAW B 4.0 7166 []
+YAW B 4.5 7166 []
+YAW B 5.0 7166 []
+YAW B 5.5 7166 []
+YAW B 6.0 7166 []
+YAW B 6.5 7166 []
+YAW B 7.0 7166 []
+YAW B 7.5 7166 []
+YAW B 8.0 7166 []
+YAW B 8.5 7166 []
+YAW B 9.0 7166 []
+YAW B 0 7166 []
+DONE CNW1066_R12.glb 0.0002975463875287687 {'pairs': 825, 'intersections': [], 'vertical_envelope_gap_mm': 15.400052070617676} [84.40005779266357, 'Draft_yoke_A'] [17.499983310699463, 'Draft_yoke_A']
+Blender 4.3.2
+Read blend: "/workspace/scratch/b75b08529e2c/R12/CNW1066_R12.blend"
+
+Blender quit

@@ -1,0 +1,7 @@
+{
+  "id":"PRR4935","revision":"0.2","gauge":1.435,"bodyLength":23.374,"width":3.175,
+  "mainPivot":3.6068,"drivers":[1.524,3.6068,5.6896],"driverRadius":0.7239,
+  "pilotPivot":9.2964,"pilots":[-1.2192,1.2192],"pilotRadius":0.4572,
+  "maxFrameAngleDeg":2.5, "pantograph":{"x":8.29,"z":4.25,"length":1.46,"minAngle":0.066,"maxAngle":0.92},
+  "default":{"speed":0,"direction":1,"steer":0,"pantoA":0,"pantoB":0.86,"lightA":true,"lightB":false}
+}

@@ -1,0 +1,7 @@
+Camera Product camera 74.0 mm, samples 128 lights 6
+Train 671 objects, ShoeB 2.042795419692993
+PASS camera, render, train rig, atlas, lights and JSON
+Blender 4.3.2
+Read blend: "/workspace/scratch/ccda3f82ae15/Studio/Railway_Studio_v0_1.blend"
+
+Blender quit

@@ -1,0 +1,12 @@
+(node:6) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/b75b08529e2c/V/src/path.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/b75b08529e2c/V/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  total: 69156,
+  mm: 0.0000014706319564282919,
+  heightMM: 0.0000433921814035898,
+  deg: 1.5040429122526815,
+  spanDeltaMM: 3.552713678800501e-12,
+  start: 16.757649421691895
+}
