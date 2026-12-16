@@ -1,0 +1,2 @@
+{"roots": ["PRR4935"], "nodes": 681, "triangles": 164342, "radius_nodes": 10, "images": 1}
+PRR4935 local node checks passed

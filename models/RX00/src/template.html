@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RX-00 · Railway Viewer</title>
+<style>
+:root{color-scheme:dark;--orange:#ff7742;--muted:#98a6b6;--edge:#2e3844;--panel:#161d26;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#10151c;color:#edf2f7;font:14px/1.45 Arial,"Microsoft YaHei",sans-serif;display:grid;height:100vh;height:100dvh;grid-template-rows:62px minmax(0,1fr) 34px;overflow:hidden}
+header,footer,.row,.seg,button,.pair,.view,.controls,.legend{display:flex;align-items:center}
+header,footer{background:#11171e;padding:0 22px;gap:15px}
+header{border-bottom:1px solid var(--edge)}
+.logo{color:var(--orange);width:34px;height:32px}
+strong{font-size:17px;font-weight:650;letter-spacing:-.45px}
+header small,.tag{font:11px var(--mono);color:#b3c0d0;letter-spacing:1px}
+header small{border-left:1px solid #39414b;padding-left:16px}
+.spacer{flex:1}
+.off{font-size:12px;color:#adc1cf;display:flex;align-items:center;gap:9px}
+.off:before{content:"";width:7px;height:7px;border-radius:50%;background:#6bdbb4;box-shadow:0 0 10px #61d2af87}
+button{border:1px solid #34404d;border-radius:7px;color:#ced7e1;font:inherit;font-size:13px;gap:7px;padding:7px 12px;justify-content:center;background:#202933;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+button:hover{color:white;background:#34404d}
+button:focus-visible,input:focus-visible{outline:2px solid #ffa475;outline-offset:3px}
+button.active{color:#ff9365;background:#422e29;border-color:#864a34}
+svg{height:17px;width:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24vw,366px);min-height:0}
+main.closed{grid-template-columns:100%}
+.closed aside{display:none}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 51% 42%,#334352 0%,#202c38 48%,#141e29 91%);touch-action:none}
+canvas{display:block;position:absolute;inset:0;cursor:grab}
+canvas:active{cursor:grabbing}
+#caption{position:absolute;left:30px;top:26px;pointer-events:none}
+.tag{color:#ff9467;font-weight:bold;letter-spacing:1.7px;font-size:11px}
+h1{font-size:clamp(32px,3.1vw,51px);font-weight:600;line-height:1;letter-spacing:-2px;margin:9px 0}
+#caption p{margin:0;font-size:13px;color:#b6c5d2;letter-spacing:.4px}
+.controls{gap:6px;position:absolute;right:20px;top:24px}
+.controls button,.view{background:#141c25e8;box-shadow:0 3px 15px #080c121a}
+.controls button{padding:9px}
+.controls button.active{color:var(--orange);border-color:#aa603d}
+.view{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);border:1px solid #394450;border-radius:10px;padding:4px;gap:2px}
+.view button,.seg button{border:0;background:transparent;color:#b3bfcb;padding:7px 13px}
+.view button:hover,.seg button:hover,.view button.active,.seg button.active{background:#34414e;color:white}
+#help{position:absolute;bottom:19px;width:100%;text-align:center;color:#a3b0c0;font-size:12px;pointer-events:none}
+aside{background:var(--panel);border-left:1px solid var(--edge);padding:0 23px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#435060 var(--panel)}
+section{padding:20px 0;border-bottom:1px solid var(--edge)}
+section:last-child{border-bottom:0}
+.row,.legend{justify-content:space-between;gap:10px}
+h2{font-size:14px;margin:0;font-weight:600;display:flex;align-items:center;gap:9px}
+h2 svg{color:var(--orange);width:18px;height:18px}
+#digits{font:bold 38px var(--mono);letter-spacing:-2px;color:var(--orange)}
+.unit{font:12px var(--mono);color:var(--muted)}
+.speedline{padding-top:12px}
+.seg{background:#0f151c;gap:3px;border:1px solid #2a333f;padding:3px;border-radius:8px}
+.seg button{padding:6px 13px;font-size:12px}
+#run{width:100%;padding:9px 12px;background:var(--orange);color:#1d1714;border:0;font-weight:bold;margin-top:13px}
+#run:hover{background:#ff935f}
+#run.active{background:#34414f;color:#fff}
+input[type=range]{display:block;appearance:none;background:transparent;cursor:pointer;width:100%;height:20px;margin:7px 0 0;--pct:0%;--from:0%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#374452 var(--from),var(--orange) var(--from) var(--pct),#374452 var(--pct));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#f8fcff;box-shadow:0 1px 5px #0006;margin-top:-5px;border:2px solid #fff}
+input[type=range]::-moz-range-track{background:#43505c;height:4px}
+input[type=range]::-moz-range-progress{background:var(--orange)}
+.legend{font:11px var(--mono);color:#93a3b6;margin-top:1px}
+output{font:14px var(--mono);color:#ff9467}
+.panto{font-size:13px;color:#c2cbd5;margin-top:14px}
+#center{padding:0 7px;font:inherit;font-size:11px;background:none;color:#bdc8d3;border:none}
+#center:hover{color:var(--orange)}
+.pair{gap:9px}.pair button{flex:1}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.checks button{font-size:13px;padding:9px 5px}
+footer{border-top:1px solid var(--edge);gap:22px;font:11px var(--mono);color:#9dabbc;letter-spacing:.35px}
+footer b{font-weight:500;color:#d5e0eb}
+footer .sep{color:#617286}
+#notice{position:absolute;left:10%;width:80%;top:44%;color:white;background:#16212a;padding:14px;text-align:center;border-radius:6px}
+[hidden]{display:none!important}
+@media(max-height:820px) and (min-width:761px){section{padding:14px 0}.panto,.checks{margin-top:10px}.speedline{padding-top:6px}body{grid-template-rows:54px minmax(0,1fr) 31px}#run{margin-top:8px}}
+@media(max-width:950px){#help{font-size:11px}.view button{padding:7px 10px}footer{gap:11px}.wide{display:none}}
+@media(max-width:760px){body{grid-template-rows:50px minmax(0,1fr) 28px}header,footer{padding:0 12px;gap:9px}header small,.off,#help,.desktop{display:none}header strong{font-size:15px}header button{padding:6px 9px;font-size:12px}.logo{width:25px}main{grid-template-columns:1fr;grid-template-rows:45% minmax(0,1fr)}main.closed{grid-template-rows:100%}aside{border-left:0;border-top:1px solid var(--edge);padding:0 18px}section{padding:13px 0}.panto,.speedline{margin-top:8px;padding-top:0}#caption{top:14px;left:14px}h1{font-size:23px;letter-spacing:-1px;margin:5px 0}#caption p{font-size:10px}.tag{font-size:9px}.controls{top:12px;right:12px}.controls button{padding:7px}.view{bottom:8px}.view button{font-size:12px;padding:5px 8px}.view svg{display:none}footer{font-size:10px}.checks{grid-template-columns:1fr 1fr}.legend{font-size:10px}#digits{font-size:30px}}
+@media(max-height:540px) and (orientation:landscape){main{grid-template-rows:1fr;grid-template-columns:minmax(0,1fr) 270px}.view{bottom:8px}#help,#caption p,.tag{display:none}#caption{top:5px;left:12px}h1{font-size:23px}}
+</style>
+</head><body>
+<header><svg viewBox="0 0 40 36" class="logo" style="stroke:none;fill:currentColor"><path d="M1 30 13 6H20L8 30Zm11 0L24 6h7L19 30Zm11 0L35 6h5L28 30Z"/></svg><strong>Railway Viewer</strong><small>PHASE 0 &nbsp; / &nbsp; v0.1</small><span class="spacer"></span><span class="off">本地离线</span><button id="reset" data-icon="reset">重置</button><button id="panel" title="收起或展开控制面板" aria-label="控制面板" data-icon="panel"></button></header>
+<main>
+<div id="stage">
+<div id="caption"><div class="tag">MOTION TEST &nbsp;/&nbsp; 01</div><h1>RX-00</h1><p>Block on Wheels &nbsp; · &nbsp; 2-C+C-2</p></div>
+<div class="controls"><button id="orbit" data-icon="orbit" title="自动环绕" aria-label="自动环绕"></button><button id="fit" data-icon="focus" title="回到默认视角" aria-label="回到默认视角"></button><button id="full" data-icon="full" title="全屏" aria-label="全屏"></button></div>
+<div class="view"><button data-cam="iso" class="active" data-icon="cube">透视</button><button data-cam="side">侧面</button><button data-cam="front">正面</button><button data-cam="top">俯视</button><button data-cam="wheel">轮对</button><button data-cam="roof">弓架</button></div>
+<div id="help">左键旋转　 ·　滚轮缩放　 ·　右键平移　 ·　空格启停</div>
+<div id="notice">正在加载本地 GLB…</div></div>
+<aside>
+<section><div class="row"><h2 data-icon="speed">轮速测试</h2><span class="unit" id="travel">0.0 m</span></div>
+<div class="row speedline"><div><span id="digits">0</span> <span class="unit">km/h</span></div>
+<div class="seg"><button id="forward" class="active">前进</button><button id="reverse">倒退</button></div></div>
+<input type="range" aria-label="速度" id="speed" min="0" max="160" value="0"><div class="legend"><span>0</span><span>40</span><span>80</span><span>120</span><span>160</span></div>
+<button id="run" data-icon="play">开始滚动</button></section>
+<section><div class="row"><h2 data-icon="steer">车架转向</h2><output id="sv"></output></div>
+<input type="range" aria-label="车架转向" id="steer" min="-100" max="100" value="0"><div class="legend"><span>左转</span><button id="center">回正</button><span>右转</span></div></section>
+<section><h2 data-icon="panto">受电弓</h2>
+<label class="row panto" for="pantoA">A 端 · 前弓<output id="av"></output></label><input type="range" id="pantoA" min="0" max="100">
+<label class="row panto" for="pantoB">B 端 · 后弓<output id="bv"></output></label><input type="range" id="pantoB" min="0" max="100"></section>
+<section><h2 data-icon="inspect">外观检查</h2><div class="checks">
+<button data-icon="lamp" id="lightA">前灯 A</button><button data-icon="lamp" id="lightB">后灯 B</button><button data-icon="eye" id="hide">隐藏车身</button><button data-icon="wire" id="wire">线框模式</button>
+</div></section>
+</aside></main>
+<footer><span><b id="fps">—</b> FPS</span><span><b id="tris">—</b> TRIS</span><span><b>10</b> AXLES</span><span class="wide"><b>1,435</b> mm</span><span class="spacer"></span><span class="desktop">GLB &nbsp; / &nbsp; WEBGL 2</span><span>RX-00 &nbsp;·&nbsp; 0.1</span></footer>
+<script>window.onerror=(m)=>{let a=document.getElementById('notice');a.hidden=false;a.textContent='加载失败，请用开启硬件加速的新版 Edge 或 Chrome 打开。 '+m}</script>
+<script>/*APP*/</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "id":"RX-00", "revision":"0.1", "units":"m",
+  "gauge":1.435, "bodyLength":21.6, "width":3.05,
+  "mainPivot":4.25, "drivers":[1.6,3.92,6.24], "driverRadius":0.724,
+  "pilotPivot":8.82,"pilots":[-0.75,0.75],"pilotRadius":0.46,
+  "maxFrameAngleDeg":3.5, "pantograph":{"x":6.6,"z":4.32,"length":1.42,"minAngle":0.105,"maxAngle":0.91},
+  "default":{"speed":0,"direction":1,"steer":0,"pantoA":0.14,"pantoB":0.91,"lightA":true,"lightB":false},
+  "axes":"Blender +X front A, +Z up, +Y left. GLB +X front A, +Y up, -Z left. Frame origin at articulation."
+}
