@@ -50,7 +50,7 @@ func setup(controller: Node) -> void:
 	for i in 2:
 		var btn := Button.new()
 		stock.add_child(btn)
-		init_button(btn, ["RS-1", "GG1"][i], app.select_train.bind(i))
+		init_button(btn, app.stock[i].label, app.select_train.bind(i))
 	for i in 6:
 		var btn := Button.new()
 		views.add_child(btn)
@@ -114,7 +114,7 @@ func header() -> void:
 func sync() -> void:
 	header()
 	var rs: bool = app.current == 0
-	title.text = "ALCO RS-1" if rs else "PRR GG1"
+	title.text = app.stock[app.current].name
 	plate.text = "C&NW   #1066    /    B-B" if rs else "PRR   #4935    /    2-C+C-2"
 	for btn in stock.get_children():
 		highlight(btn, btn.get_index() == app.current)
@@ -145,7 +145,7 @@ func reverse_direction() -> void:
 
 func cycle_speed() -> void:
 	var choices := speeds.duplicate()
-	choices.append(app.motion.LIMIT[app.current])
+	choices.append(app.stock[app.current].max_speed_kmh)
 	app.motion.speed = choices[(choices.find(app.motion.speed)+1)%choices.size()]
 	sync()
 

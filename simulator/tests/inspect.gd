@@ -11,6 +11,11 @@ func check(condition: bool, message: String) -> void:
 		failed = true
 
 func inspect_stock(app: Node, i: int) -> void:
+	var spec: Dictionary = app.stock[i]
+	check(spec.id==["cnw_1066", "prr_4935"][i],"GD04 vehicle order")
+	check(spec.gauge_mm==1435,"Prototype gauge")
+	check(absf(spec.coupler_span_m-app.span)<0.0001,"Catalog span")
+	check(app.hud.title.text==spec.name,"Catalog name")
 	var mats := {}
 	var ntris := 0
 	var textured := 0
@@ -32,6 +37,7 @@ func inspect_stock(app: Node, i: int) -> void:
 	check(absf(app.span-[16.75765,24.2316][i])<0.0001,"Coupler span")
 	for key in ["Coupling_Point_A","Coupling_Point_B"]:
 		var coupler = app.train.find_child(key,true,false)
+		check(absf(coupler.global_position.y-spec.coupler_height_m)<0.0001,"Catalog coupler height")
 		check(absf(coupler.global_position.y-0.88)<0.0001,"Coupler height")
 	var wheels = app.train.find_children("Wheelset_*" if i==0 else "Axle?*", "Node3D", true, false)
 	var count := 0
@@ -40,7 +46,9 @@ func inspect_stock(app: Node, i: int) -> void:
 			continue
 		var expected := 0.508 if i==0 else (0.4572 if "P" in w.name else 0.7239)
 		check(absf(w.global_position.y-expected)<0.0001,"Axle centre height "+str(w.name))
+		check(w.name in spec.wheelsets,"Catalog wheelset")
 		count += 1
+	check(count==spec.wheelsets.size(),"Catalog axle count")
 	check(count==[4,10][i],"Axle count")
 	print("Stock ",i," meshes=",meshes.size()," materials=",mats.size()," triangles=",ntris," axles=",count)
 

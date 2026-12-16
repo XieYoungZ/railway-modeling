@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "prr_4935",
+  "revision": "P253",
+  "name": "PRR GG1",
+  "label": "GG1",
+  "model": "models/GG1_P253/release/PRR_GG1_4935_P253.glb",
+  "max_speed_kmh": 160.9,
+  "gauge_mm": 1435,
+  "coupler_span_m": 24.2316,
+  "coupler_height_m": 0.88,
+  "wheelsets": [
+    "AxleAD0", "AxleAD1", "AxleAD2", "AxleAP0", "AxleAP1",
+    "AxleBD0", "AxleBD1", "AxleBD2", "AxleBP0", "AxleBP1"
+  ]
+}

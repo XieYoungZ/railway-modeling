@@ -1,6 +1,5 @@
 extends RefCounted
 ## Rigid constant-radius exhibit. Units are m, s, rad, except for the km/h dial.
-const LIMIT := [96.5, 160.9]
 const RADIUS := 180.0
 const PANTO_LENGTH := 1.46
 var model: Node3D

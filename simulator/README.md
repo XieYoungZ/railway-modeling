@@ -46,7 +46,7 @@
 
 ## 从仓库复现
 
-仅从仓库全新检出时需要 Python 3。先在 simulator 目录运行下列命令，prepare.py 会按 models.sha256 从仓库复制原模型并核对字节。ZIP 中已含副本，省略复制即可。
+从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/ASSET_STANDARDS.md)，对照 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json。完整工程包自带生成物，可直接导入。
 
 ```sh
 python3 prepare.py

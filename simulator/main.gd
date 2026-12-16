@@ -1,6 +1,7 @@
 extends Node3D
 
-const STOCK := [preload("res://assets/CNW1066_R24.glb"), preload("res://assets/PRR_GG1_4935_P253.glb")]
+const CATALOG := preload("res://assets/stock.json")
+var stock: Array = CATALOG.data
 const Track := preload("res://track.gd")
 const Hud := preload("res://hud.gd")
 const FOV := 33.0
@@ -77,7 +78,7 @@ func select_train(index: int) -> void:
 		remove_child(train)
 		train.queue_free()
 	current = index
-	train = STOCK[index].instantiate()
+	train = (load(stock[index].model) as PackedScene).instantiate()
 	add_child(train)
 	var a: Node3D = train.find_child("Coupling_Point_A", true, false)
 	var b: Node3D = train.find_child("Coupling_Point_B", true, false)

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "cnw_1066",
+  "revision": "R24",
+  "name": "ALCO RS-1",
+  "label": "RS-1",
+  "model": "work/CNW1066_R24/Model/CNW1066_R24.glb",
+  "max_speed_kmh": 96.5,
+  "gauge_mm": 1435,
+  "coupler_span_m": 16.75765,
+  "coupler_height_m": 0.88,
+  "wheelsets": ["Wheelset_A1", "Wheelset_A2", "Wheelset_B1", "Wheelset_B2"]
+}

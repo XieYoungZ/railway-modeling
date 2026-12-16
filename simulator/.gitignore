@@ -1,3 +1,4 @@
 .godot/
 assets/*.glb
 build/
+assets/stock.json

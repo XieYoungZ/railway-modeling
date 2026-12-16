@@ -7,6 +7,7 @@
 | 数字 N Gauge 怎么玩、首盒套装的候选尺寸 | [游戏设计](GDD.md) |
 | 版本范围、任务顺序和验收方法 | [Roadmap](ROADMAP.md) |
 | 当前可以运行什么、如何导入和测试 | [Simulator 工程说明](../simulator/README.md) |
+| 车辆清单、模型来源、机械节点与单位 | [统一资产规范](ASSET_STANDARDS.md) |
 | 模型检查与产品摄影 | [Viewer](../viewer/v097/README.md) · [Studio](../studio/rs04/README.md) |
 | 已归档的版本和取回方式 | [历史版本](ARCHIVE.md) |
 
