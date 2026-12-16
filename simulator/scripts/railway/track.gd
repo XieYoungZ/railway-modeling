@@ -31,13 +31,13 @@ func _ready() -> void:
 
 	# Low ballast shoulder and a studio floor extending beyond the camera far plane.
 	var ballast := ShaderMaterial.new()
-	ballast.shader = preload("res://ballast.gdshader")
+	ballast.shader = preload("res://shaders/ballast.gdshader")
 	box("Ballast", Vector3(LENGTH, 0.19, 3.16), Vector3(0, -0.39, 0), ballast)
 	for side in [-1, 1]:
 		var bank := box("Shoulder", Vector3(LENGTH, 0.08, 0.48), Vector3(0,-0.435,side*1.775), ballast)
 		bank.rotation.x = side * 0.46
 	var floor_mat := ShaderMaterial.new()
-	floor_mat.shader = preload("res://floor.gdshader")
+	floor_mat.shader = preload("res://shaders/floor.gdshader")
 	var floor_mesh := box("Floor", Vector3(420, 0.1, 420), Vector3(0,-0.535,0), floor_mat)
 	floor_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

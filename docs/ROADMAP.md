@@ -4,6 +4,13 @@
 
 **当前目标是 v0.2 First Layout。** GD01–04 与 GD05a 是技术原型记录。GD04 已能在展示台演示轮对、车架和双弓，用户指出机车留在原处、枕木后移而地面静止。第一版沙盘必须让机车真实绕桌面行驶。
 
+## 首圈前的工程整理 · 2026-12-16
+
+- ☑ RE01　[PR #6](https://github.com/XieYoungZ/railway-modeling/pull/6) 已将 GD04、游戏设计与任务基线合入 main（6a43ac4），恢复副本已验证。
+- ☑ RE02　[产品和文档入口](README.md)已整理。归档两份旧 Studio 单文件并实测取回。
+- ☑ RE03　[统一资产规范](ASSET_STANDARDS.md)已接入两台机车，清单控制模型、名称和限速。
+- ☑ RE04　[Godot 工程目录](ARCHITECTURE.md)已整理，干净导入和两套导出预设的资源包回读通过。
+
 <a id="first-layout"></a>
 ## v0.2 · First Layout
 
@@ -54,11 +61,12 @@
 
 后续首先推进 v0.4，建议 🟠 High。建筑与布景可按主题合并制作，道岔拓扑、转盘对接等机械约束单独按 🟠 High 验证。商业上架暂无排期。
 
-## 并行事项 · Windows 分发
+## 并行事项 · 存储与 Windows 分发
 
 | Priority | Task | Effort | 推荐理由 |
 |---|---|---|---|
 | P0 | ☐ GD03 Defender 告警复核 | 🟠 High | Windows 报告 GD03 ZIP 命中 Trojan:Script/Sabsik.FL.A!ml。复查构建来源、依赖及 Windows 安全结果，单独记录结论。 |
-| P1 | ☐ GitHub Releases 附件交付 | 🔵 Medium | 原生附件上传返回 HTTP 401。独立下载分支仅作临时方案，普通 Git 单文件有 100 MiB 限制。 |
+| P1 | ☐ RE05 Git LFS 与历史资产管理 | 🟠 High | 评估额度、备份和干净检出，再决定哪些新增二进制资产进入 LFS。 |
+| P1 | ☐ RE06 自动构建与版本发布 | 🟠 High | 解决 Releases 附件上传 HTTP 401，验证构建、校验和、回退与分发。普通 Git 单文件有 100 MiB 限制。 |
 
-安全复核建议单独按 🟠 High 处理，与 FL01 规划并行。附件上传与下载校验可合并为 🔵 Medium。告警原因未定，建议暂缓新 EXE 分发，不能用加白或哈希一致代替安全验收。
+安全复核建议单独按 🟠 High 处理，与 FL01 规划并行。RE05、RE06 分别按 🟠 High 推进，RE06 内可合并验证上传与下载校验。告警原因未定，建议暂缓新 EXE 分发，不能用加白或哈希一致代替安全验收。

@@ -1,5 +1,7 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
+**2026-12-16 · RE01–04**　[PR #6](https://github.com/XieYoungZ/railway-modeling/pull/6) 已合入 GD04 基线。工程整理在 chore/re01-04，见[文档索引](docs/README.md)和第 4 节。游戏仍为 GD04。
+
 **2026-12-16 · 主线确定**　Railway Simulator v0.2 First Layout 以一台 RS-1 和一圈预拼的正圆弯轨起步。[游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md)。已完成规划，尚未实现。
 
 **当前原型 GD04**　[机械展示台](simulator/README.md) 已实现。用户反馈车速变化时只有枕木后移，地面不动。v0.2 将用固定机位验收车辆在沙盘上的实际位移。Windows 分发告警见第 8 节。
@@ -18,8 +20,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 候选 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
-| Railway Simulator | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
+| Railway Simulator 主线 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
+| Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
 | Railway Viewer | v0.9.7 | R24、分车型限速、当前车型进入 Studio v0.4.0、三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
 | GG1 历史回退 | Phase 2.5.2 | 160,334 三角面、671 节点、31 材质、4096 × 2048 UV 五金线、双端 Janney 与 Pilot |
 | PRR GG1 #4935 | Phase 2.5.3 Master | 164,342 三角面、681 节点、31 材质，两端风笛及声源。正式母版 |
@@ -30,6 +32,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 | 机械系统 | Level 2 ＋单车线路采样 | 双车架按弦角转向，T05 专项仍待验收 |
 
 ## 3. Completed Tasks ｜ 已完成
+
+- [x] 2026-12-16 · RE01–04 备份和合入 GD04，重整文档、共享车辆清单和 Godot 工程。详见第 4、9 节。
 
 - [x] 2026-12-16 · 整理 [Digital N Gauge 游戏设计](docs/GDD.md)和[开发路线图](docs/ROADMAP.md)，记录正圆入门套装范围与验收方法。仅文档。
 - [x] 2026-12-16 · GD01–03 完成独立 Godot 工程、模型静态材质与基础环境。见[工程说明](simulator/README.md)和[原生测试](simulator/tests/native.log)。
@@ -110,6 +114,13 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ## 4. Current Work in Progress ｜ 当前状态
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
+### RE01–04 · Checkpoint · 2026-12-16
+
+- **恢复点。** 原 main 为 0ef9953。整理前提交 1faac96 经 PR #6 合入 6a43ac4，核对两者目录树一致。基线分支 chore/godot-gd04 的完整历史另存为云端 /workspace/backups/re01/gd04.bundle，旁有 SHA256SUMS。已从备份克隆并执行 git fsck、原模型校验与 Godot 回归。该文件只涵盖基线分支可达历史，不含其他下载分支。
+- **工作分支。** chore/re01-04 从 6a43ac4 继续。文档统一在 docs/，共享定义在 assets/，保留 models/ 与 work/ 原路径。RS-1 仍取自 R24 工作目录，哈希固定。按 [资产规范](docs/ASSET_STANDARDS.md) 准备资源，再按 [Simulator 说明](simulator/README.md) 导入工程。
+- **历史清理。** Studio v0.2 与 v0.2.1 单文件移出当前目录，共 34,548,561 字节，已从基线独立恢复并按原清单复验。详见[归档](docs/ARCHIVE.md)。保留现用构建、Viewer 测试依赖、冻结母版与 rollback。未改写历史。
+- **验证。** 五项 Python 资产测试通过。干净导入、主场景启动、GD01–03 静态检查与 GD04 运动检查通过。Web、Windows x64 预设导出的 PCK 均在 Linux Godot 4.7.2 回读并通过两组检查。GG1 最大轴心偏差约 6.03 mm，双弓 404 次采样。未复测 Windows 实机，未发布程序，告警仍见第 8 节。
 
 ### Railway Simulator v0.2 · First Layout 规划
 
@@ -409,6 +420,15 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 已完成设计与规划。FL01–FL09 尚未开始，任务状态与验收方法统一维护在 [Roadmap](docs/ROADMAP.md#first-layout)。下一项 FL01 建议 🟠 High。FL02 可与 FL07 固定机位合做，FL03、FL04、FL06、FL05 分别按 🟠 High 独立验证。下方保留原型与各工具的历史清单，工具内优先级仅适用于对应产品。
 
+### 工程整理
+
+| Priority | Task | Effort | 推荐理由 | 进度与验证 |
+|---|---|---|---|---|
+| 完成 | ☑ RE01 保存 GD04 与文档基线 | 🔵 Medium | 保留整理前恢复点 | 2026-12-16 · PR #6 合并，备份恢复通过 |
+| 完成 | ☑ RE02 仓库与文档入口 | 🔵 Medium | 明确三个产品分工 | 2026-12-16 · 入口检查与历史归档复验通过 |
+| 完成 | ☑ RE03 统一资产规范 | 🟠 High | 固定车辆来源，复用元数据 | 2026-12-16 · RS-1、GG1 已接入，五项资产测试通过 |
+| 完成 | ☑ RE04 Godot 工程结构 | 🔵 Medium | 分离场景、脚本和着色器 | 2026-12-16 · 干净导入与两种 PCK 回读通过 |
+
 ### Railway Simulator · Godot 独立原型
 
 | Priority | Task | Effort | 推荐理由 | 进度与验证 |
@@ -596,7 +616,7 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。核对 chore/godot-gd04 和未提交修改。阅读本文件第 4、8、9 节、[游戏设计](docs/GDD.md)、[Roadmap](docs/ROADMAP.md) 和 [GD04 工程说明](simulator/README.md)。当前主线为 v0.2 正圆入门套装，下一项为 FL01。先报告现状，按用户指定范围继续。
+> /resume 继续 Railway Simulator。先核对 main 和 chore/re01-04 的提交关系及未提交修改。阅读本文件第 4、8、9 节、[游戏设计](docs/GDD.md)、[Roadmap](docs/ROADMAP.md) 和 [GD04 工程说明](simulator/README.md)。当前主线为 v0.2 正圆入门套装，下一项为 FL01。先报告现状，按用户指定范围继续。
 
 以下为 Viewer 与建模恢复入口。
 

@@ -2,8 +2,8 @@ extends Node3D
 
 const CATALOG := preload("res://assets/stock.json")
 var stock: Array = CATALOG.data
-const Track := preload("res://track.gd")
-const Hud := preload("res://hud.gd")
+const Track := preload("res://scripts/railway/track.gd")
+const Hud := preload("res://scripts/ui/hud.gd")
 const FOV := 33.0
 var camera := Camera3D.new()
 var sun := DirectionalLight3D.new()
@@ -20,7 +20,7 @@ var pitch := 0.0
 var distance := 0.0
 var fingers := {}
 var stage := Track.new()
-var motion := preload("res://motion.gd").new()
+var motion := preload("res://scripts/vehicles/motion.gd").new()
 
 func _ready() -> void:
 	stage.name = "Track"

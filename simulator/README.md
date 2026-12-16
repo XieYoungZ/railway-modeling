@@ -2,7 +2,7 @@
 
 这是独立的 Godot 4.7.2 标准版工程。当前演示两台机车的轮对、转向架和 GG1 双弓。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
-[游戏设计](../docs/GDD.md) · [Roadmap](../docs/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
+[工程结构](../docs/ARCHITECTURE.md) · [游戏设计](../docs/GDD.md) · [Roadmap](../docs/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
 
 **下一版 v0.2 First Layout** 计划让一台 RS-1 沿预拼的正圆弯轨在桌面上实际移动。当前 GD04 仍是机械展示台，机车留在原处，枕木后移，地面保持静止。详见[首圈目标与验收](../docs/ROADMAP.md#first-layout)。
 
@@ -42,11 +42,11 @@
 - 轴向沿用 GLB 的 +X 朝 A 端、+Y 向上。轨顶 0 m，两股轨头各宽 70 mm，内距 1,435 mm，直线展示轨长 54 m。轨枕、垫板和道钉使用 MultiMesh，模型采用原始面数，关闭自动 LOD 与几何压缩。
 - CNW1066 R24 保留 167,124 三角面、404 个网格实例和 22 种材质。PRR4935 P253 保留 164,342 三角面、639 个网格实例和 31 种材质。原始彩色图集均为 4,096 × 2,048。两端车钩高 0.88 m。相机依照各车的实际车钩坐标对焦。
 - 采用 Compatibility 渲染。GLB 中 RS-1 的 Glass • smoke blue 未写入底色，默认显示纯白。运行时仅对这块玻璃使用烟蓝色 #233a43 近似，未改写 GLB。光照、地面、道砟为展示近似，未做历史色彩标定或移植 Viewer 做旧层。
-- 主脚本 main.gd 负责场景、相机和输入。hud.gd 提供中文界面。track.gd 与两份 gdshader 生成轨道和环境。按键提示适用于桌面，窄屏建议横向查看。
+- 入口为 scenes/main.tscn。scripts/ 下的 core、ui、railway、vehicles 分别负责主场景和机位、界面、展示轨道、车辆机械运动。道砟与地面材质放在 shaders/。按键提示适用于桌面，窄屏建议横向查看。
 
 ## 从仓库复现
 
-从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/ASSET_STANDARDS.md)，对照 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json。完整工程包自带生成物，可直接导入。
+从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/ASSET_STANDARDS.md)，对照仓库根目录的 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json。完整工程包自带生成物，可直接导入。
 
 ```sh
 python3 prepare.py

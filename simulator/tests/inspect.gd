@@ -53,7 +53,7 @@ func inspect_stock(app: Node, i: int) -> void:
 	print("Stock ",i," meshes=",meshes.size()," materials=",mats.size()," triangles=",ntris," axles=",count)
 
 func run() -> void:
-	var app = load("res://main.tscn").instantiate()
+	var app = load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	var heads = app.stage.find_children("RailHead*","MeshInstance3D",false,false)
 	check(heads.size()==2,"Rail head count")
