@@ -2,15 +2,15 @@
 
 从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
 
-**[下载 Windows 显卡测试预览 · PP02b](https://raw.githubusercontent.com/XieYoungZ/railway-modeling/db71dde0ee2854c0aa4d8ab74b6d52e91a7bd6c2/Railway_PP02b_Win64.zip)**　[下载与运行说明](docs/PP02b.md) · [所有发布版本](https://github.com/XieYoungZ/railway-modeling/releases)。解压后打开 Railway_PP02b.exe。预览包未签名，Windows 实机验证进行中。遇到安全告警请停止运行。
+**当前开发版 · [PP05c / PP05d 沙盘工坊](docs/PP05cd.md)**　[后续计划](docs/ROADMAP.md#preproduction) · [主要验证结果](docs/ROADMAP.md#verification)。从源代码运行请先按[工程说明](simulator/README.md)准备模型。
 
 ## 从这里开始
 
 | 想做什么 | 入口 | 当前状态 |
 |---|---|---|
-| 运行 Railway Simulator | [Godot 工程和操作](simulator/README.md) | 主游戏 `v0.2.0-mvp`。M1-PC 免费开箱、16 节拼轨、RS-1 遥控行车、跟车、音效和存档，另有[规格目录](docs/TRACK_REFERENCE.md)。 |
+| 运行 Railway Simulator | [操作与复现](simulator/README.md) · [自由铺轨和零件栏](docs/PP05cd.md) | 开发版 0.3.0-pp05cd.1 可从空桌选用 33 种轨件，旋转、吸附、移动和闭环试车。原首盒 v0.2.0-mvp 保留。 |
 | 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 首盒已验收。当前进行[前期制作](docs/ROADMAP.md#preproduction)，继续使用 Godot。 |
-| 了解建造与模拟设计 | [三款游戏的研究与实测](docs/PP01.md) · [七个系统草案](docs/ARCHITECTURE.md#proposed) | 先验证自由拼装、持久化和画面，再扩充车辆。 |
+| 了解建造与模拟设计 | [竞品研究](docs/PP01.md) · [七个系统](docs/ARCHITECTURE.md#proposed) | 一张 M1-PC 可在建造与观赏之间切换。[规格目录](docs/TRACK_REFERENCE.md) |
 | 检查模型 | [Railway Viewer](viewer/v097/README.md) | v0.9.7，保留 Three.js 检视和机械检查。 |
 | 拍摄模型 | [Railway Studio](studio/rs04/README.md) | v0.4.0，保留摄影及 Blender 工作流，暂停新功能。 |
 
@@ -22,7 +22,7 @@
 
 **RS-1 Phase 2 · R24 候选**　[工程、参考与复现](work/CNW1066_R24/README.md) · [Blender](work/CNW1066_R24/Model/CNW1066_R24.blend) · [GLB](work/CNW1066_R24/Model/CNW1066_R24.glb) · [R23/R24 对照和交接](work/CNW1066_R24/QA/Handoff.md)。01–07 累计精修，v0.9.7 使用 R24，v0.9.6 保留 R12。
 
-**历史版本**　[Viewer v0.9.5](viewer/out/RailwayViewer_v0.9.5.html) 与 [Studio v0.2.2](studio/rs02/RailwayStudio_v0.2.2.html) 保留固定 GG1 P252 摄影棚。
+**历史版本**　[Viewer v0.9.5 归档](docs/ARCHIVE.md#viewer-095) 与 [Studio v0.2.2](studio/rs02/RailwayStudio_v0.2.2.html) 保留固定 GG1 P252 摄影棚。
 
 **Viewer v0.9.4 复验**　Node.js 24 环境首次在 `viewer/` 执行 `npm ci`。回到仓库根目录执行 `python tools/verify_viewer.py`，加 `--browser` 可运行 Playwright 回归。脚本在临时副本中重建，保留发布文件和历史截图。
 

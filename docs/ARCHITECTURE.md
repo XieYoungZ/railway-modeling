@@ -1,47 +1,71 @@
 # Railway 工程结构
 
-[文档索引](README.md) · [运行与验证](../simulator/README.md) · [资产规范](ASSET_STANDARDS.md)
+[文档索引](README.md) · [设计验证](ROADMAP.md#verification) · [运行与验证](../simulator/README.md) · [资产规范](ASSET_STANDARDS.md)
 
 <a id="proposed"></a>
-## Railway Simulator · 七个系统的职责草案
+## Railway Simulator · 七个系统
 
-首盒基线见下方 Godot 文件表。这里是 [PP01 研究](PP01.md) 后采用的逻辑分工，PP03 可依据原型结果调整。目录和运行时暂时沿用现状。每个系统可以从普通数据、函数和测试开始，不要求建立七套常驻服务。
+**PP03 采用七个职责边界，共用一份运行中的沙盘。** M1-PC 是开箱模板。第一次铺轨以后，玩家保存的实例、连接和车辆决定下次打开的世界。建造、开车和观赏切换输入工具及视角，沙盘一直存在。
 
-| 系统 | 子系统 | 负责的事情 |
+Godot 4.7.2 继续负责场景树、输入、绘制、音频和平台导出。布局、建造规则和运行计算优先用可单独测试的 GDScript 数据对象。主场景组装依赖，持有当前会话和物理时钟。先在单线程的物理步边界提交编辑，避免界面、运行和自动保存各自改写同一份数据。[PP03 验证](ROADMAP.md#verification)覆盖等长换轨与跨进程读档。[工坊](PP05cd.md)已把等长换轨、单一摆件和独立存档接进正式场景。
+
+| 系统 | 子系统 | 谁能改什么 |
 |---|---|---|
-| Asset Library · 资产库 | Rolling Stock 车辆、Track 轨道、Infrastructure 基础设施、Building 建筑、Scenery 景物 | 记录可重复使用的规格、模型、端口、用途和版本。套装引用零件和初始数量。 |
-| Layout System · 沙盘系统 | Baseboard 底板与地形、Object Placement 实例摆放、Track Network 轨道连接、Inventory 收藏与库存 | 维护这张桌上的实例、位置、连接和余量。所有权和在用数量分开。 |
-| Construction System · 建造系统 | Preview 预览、Snapping 吸附、Validation 校验、Undo / Redo 撤销与重做 | 生成候选变更，查验当前占用和库存，一次提交。预览不改存档。 |
-| Simulation · 模拟系统 | Train 编组、Coupling 连挂、Traction 动力、Routing 路径、Signalling 信号 | 维护运行中的有向路线、车辆次序和占用。即使看不到车辆也要继续计算。 |
-| Presentation · 表现系统 | Rendering 渲染、Audio 声音、Camera 相机、Environment 环境 | 根据布局、车辆状态和事件更新模型、接缝声与局部布景。调整视距只改变显示和听感。 |
-| Interface · 操作界面 | Controller 遥控器、Builder 建造工具、Collection 收藏册 | 管理选中对象和操作意图。旋钮绑定编组 ID，机位可独立切换。 |
-| Persistence · 数据持久化 | Save / Load 存读、Blueprint 模板、Sharing 分享 | 保存带版本的布局及运行快照。分享模板可以剥离个人相机、音量和运行进度。 |
+| Asset Library · 资产库 | Rolling Stock、Track、Infrastructure、Building、Scenery | 提供只读的车辆、轨道、设施、建筑与景物规格。维护资产版本、模型引用、几何、端口及套装清单。 |
+| Layout System · 沙盘系统 | Baseboard、Object Placement、Track Network、Inventory | 持有本盘底板、摆放实例、外部连接和手工覆盖。库存查询读取玩家共享持有量，结合当前沙盘实例推导本盘已用及可用数量。 |
+| Construction System · 建造系统 | Preview、Snapping、Validation、Undo / Redo | 生成临时预览、定位吸附口、给出缺件及阻塞原因。复核后提交一次布局变更，维护当次会话的编辑历史。 |
+| Simulation · 模拟系统 | Train、Coupling、Traction、Routing、Signalling | 持有车辆实例、编组、方向、沿轨位置、运行时道岔状态和路径锁定。提供占用查询，按固定时间步推进车辆。 |
+| Presentation · 表现系统 | Rendering、Audio、Camera、Environment | 把实例和运行快照变成模型、声源、镜头和环境。视距、静音、景深和主题只影响表现。 |
+| Interface · 操作界面 | Home、Controller、Builder、Collection | 主页选择新游戏、加载游戏与收藏。盘内 Parts 复用同一目录，遥控器向选定编组发送意图。 |
+| Persistence · 数据持久化 | Player Profile、Save / Load、Blueprint、Sharing | 分开持久化玩家资料和各个沙盘。沙盘保存同一时刻的布局与运行状态。校验和迁移通过后才切换会话。 |
 
-### 一次操作怎样跨系统
+<a id="profile"></a>
+### 玩家资料和沙盘存档 · PP05b 与 PP06 目标
+
+共享范围为同一份本地玩家资料下的所有沙盘。主场景加载一次玩家资料，主页、收藏册和建造工具查询相同的持有数量。切换沙盘只替换当前布局和仿真会话。详见[双存档示例](GDD.md#home)。
+
+| 数据归属 | 持久记录 | 写入边界 |
+|---|---|---|
+| 资产库 | 规格 ID、模型、品番、尺寸、套装配方 | 随游戏内容发布。查询目录不会改变任何人的收藏。 |
+| 玩家资料 | 领取记录、持有量、最近成功打开的沙盘 ID | 每次发放按稳定来源 ID 去重。发放时把领取记录和物品数量一起保存。建造、读档、撤销和复制沙盘都无权发放物品。 |
+| 沙盘存档 | 独立的 save_id、名称、玩法、底板、物体、端口、车辆状态、视角、保存时间 | 新建生成独立 ID，名称仅供显示。保存与备份只针对当前 ID。每个沙盘用自身实例统计已用数量。 |
+| 运行时查询 | 本盘剩余数量、建造候选、可见缩略图列表、历史栈 | 从当前资料与选中沙盘重新计算。切换沙盘后不沿用上一张桌子的占用与撤销栈。 |
+
+**开箱与读档。** 在 A 中领取免费扩展，B 下次打开即使用更新后的资料。只有套装模式检查本盘剩余量。创意模式的放置不改变玩家资料。旧档缺少某规格或超出当前持有量时提示冲突，保留原档，避免用存档内容覆盖收藏或静默删件。
+
+**兼容 PP05。** 工坊的 [Session](../simulator/scripts/construction/session.gd) 从 [PlayerProfile](../simulator/scripts/construction/player_profile.gd) 读取持有量。v3 沙盘只含本盘状态，另保留 v1 和 [v2](../simulator/scripts/construction/legacy_v2.gd) 专用读取器。导入时先用[旧版回读规则](../simulator/scripts/core/workshop_save.gd)区分主档与备份，主档和备份代表同一张沙盘。v1 首盒和由其复制而来的工坊进度按领取来源去重。只有确认有效的发放可以进入玩家资料，不能把多个旧档的数量相加。
+
+**迁移可重试。** 目前保留旧档，固定迁入 network.json，先写玩家资料，再写沙盘。重试时按领取来源去重。以下为 PP06 多档目标。为每个来源记录唯一的目标沙盘 ID，先校验候选资料和沙盘，分开写入并回读，全部成功才标记迁移完成。中断后复用同一 ID 和发放记录。日常新建空白沙盘不触发旧档导入。单个槽位损坏或版本较新时隔离该槽，保留读取其他沙盘的入口。
+
+### 换轨时谁先做什么
 
 ```mermaid
 flowchart TD
-    UI[操作界面] -->|选择零件和端口| Edit[建造系统]
-    Asset[资产库] -->|规格与吸附条件| Edit
-    Layout[沙盘系统] -->|已有实例与库存| Edit
-    Sim[模拟系统] -->|车轮及编组占用| Edit
-    Edit -->|试拼结果与失败原因| UI
-    Edit -->|确认并复核后一次提交| Layout
-    UI -->|编组调速与换向| Sim
-    Layout -->|有向连通关系| Sim
-    Layout -->|变动范围| View[表现系统]
-    Sim -->|姿态与声音事件| View
+    UI[操作界面] -->|选中实例与操作| Edit[建造系统]
+    Asset[资产库] -->|几何和兼容端口| Edit
+    Layout[沙盘系统] -->|版本、连接和库存| Edit
+    Sim[模拟系统] -->|当前占用与锁定| Edit
+    Edit -->|预览或拒绝原因| UI
+    Edit -->|确认时复核并提交| Layout
+    UI -->|按编组 ID 调速| Sim
+    Layout -->|已验证的连接变动| Sim
+    Layout -->|变化的实例| View[表现系统]
+    Sim -->|姿态与过缝事件| View
     Layout -->|布局快照| Save[数据持久化]
-    Sim -->|运行快照| Save
+    Sim -->|同一时刻的运行快照| Save
 ```
 
-**恢复顺序**　读取版本与规格引用，建立实例，检查轨道端口和库存，再恢复有向路径、编组位置和相机。启动车辆前确认路径有效。旧版 v1 通过原配方和已铺数量重建实例，保留旧档供回退。
+图中箭头表示数据流。主场景协调读写顺序，模拟系统向建造工具提供只读占用查询。任何一步失败，保留上一次有效布局、车辆和历史。只有提交成功才通知表现系统及自动保存。
 
-**必须分清的三组数据**
+<a id="contracts"></a>
+### 关键边界
 
-- **规格和实例**　S248PC 是可复用的规格。桌上四节同样的直轨各有编号。库存不足时仍可移动已摆好的那一节。
-- **网络和路线**　网络记录所有可连接的端口，列车前后架按已选路线采样。车头进入道岔后，车尾通过前保留本次通行方向。累计里程用于轮转与统计，不能代替位置。
-- **生成和手调**　围栏、道床边缘可派生。已经手动移动或隐藏的对象要保留覆盖记录。自动布景无权改变轨道长度或通行条件。
+- **规格、收藏与实例。** 四节 S248PC 共用一条规格。各沙盘分别分配自己的实例 ID。移动只改变本盘位姿，拆除只增加本盘可用数，玩家持有量不变。
+- **连接与行车。** 轨道图保存端口关系。按弧长采样车架与轮对。规划中的 [DCC 控制](GDD.md#driving)按编组寻址，列车前进或后退时沿当前接通的道岔行驶。累计里程用于轮转和统计，列车位置保存在当前轨段上。
+- **生成与手调。** 围栏、碎石及草地按局部规则生成。移动或隐藏某个细节会留下人工覆盖记录。更新附近布景时优先保留这些选择。
+- **恢复与回退。** 先验证版本和资产，建立实例和连接，再定位车辆、验证占用并恢复视角。旧档迁移使用独立槽位。[多档迁移](#profile)按来源去重。
+- **编辑事务。** 预览只保存意图与布局版本。提交时重算目标轨件的两端连接、库存、板边与占用，任一校验失败便保留原布局。撤销与重做同样复查当前列车和持有量。车辆由轨件 ID、进入端及局部里程定位，布局重排时保留轮转里程。
+- **音效。** 当前工坊仍按轴位触发接缝声。AU01 计划改用通用轮轨循环和加减速音色，行车求解无需为声音逐轴计算接缝。
 
 ## 从仓库到运行画面
 
@@ -60,7 +84,15 @@ flowchart TD
 
 | 文件 | 职责 |
 |---|---|
-| [project.godot](../simulator/project.godot) → [scenes/starter.tscn](../simulator/scenes/starter.tscn) | [主入口](../simulator/scripts/core/starter.gd)，控制开盒、预设铺轨、启停、观察和本地收藏。 |
+| [project.godot](../simulator/project.godot) → [workshop.tscn](../simulator/scenes/workshop.tscn) | [工坊主场景](../simulator/scripts/core/workshop.gd)沿用首盒控制和相机，绑定当前列车、布局、轨道显示节点、长椅预览和独立存档。 |
+| [layout.gd](../simulator/scripts/construction/layout.gd) / [session.gd](../simulator/scripts/construction/session.gd) | 按 A/B 端口建立开口与闭环线路，校验各件位姿、连接、车钩占用和长椅范围。通过预览、确认、撤销与重做管理编辑。 |
+| [rail_builder.gd](../simulator/scripts/construction/rail_builder.gd) / [track_snap.gd](../simulator/scripts/construction/track_snap.gd) | 处理自由摆放、拖动、取消和端口吸附。指针选空口，通过刚体变换对齐接入端，另一端重用存档的接头位置及切线校验。 |
+| [track_clearance.gd](../simulator/scripts/construction/track_clearance.gd) / [track_preview.gd](../simulator/scripts/railway/track_preview.gd) | 校验候选件与现有道床的重叠。着色预览使用独立材质，不写入布局。移动保持实例 ID，两端重连一次提交。 |
+| [parts_tray.gd](../simulator/scripts/ui/parts_tray.gd) | 从 tracks.json 生成可翻页的零件栏和首盒快捷入口，按当前沙盘计算可用量。[工坊操作与约束](PP05cd.md) |
+| [workshop_hud.gd](../simulator/scripts/ui/workshop_hud.gd) / [bench.gd](../simulator/scripts/railway/bench.gd) | 显示工坊工具、可用数量和锚定到轨道的屏幕标记，按桌面射线预览长椅与朝向。 |
+| [workshop_save.gd](../simulator/scripts/core/workshop_save.gd) | 独立的 player_profile.json、network.json 和各自的 .bak。读取前校验依赖与实例图，异常时只读保护。 |
+| [offline.py](../simulator/offline.py) | 对应单线程 Web 模板。打包时把显式存档和引擎的定期同步串行写入同一 IndexedDB。工坊等本批写入完成再显示手动保存结果。 |
+| [starter.tscn](../simulator/scenes/starter.tscn) | [首盒基类](../simulator/scripts/core/starter.gd)保留 v1 开盒、预设铺轨、启停、观察和本地收藏。 |
 | [starter_route.gd](../simulator/scripts/railway/starter_route.gd) 与 [pc_track.gd](../simulator/scripts/railway/pc_track.gd) | 读取配方，建立端口、里程及三维轨件，检查各端口闭合。 |
 | [rs1_path.gd](../simulator/scripts/vehicles/rs1_path.gd) | 先求每个转向架轮轴间弦，再匹配车架枢轴间距。 |
 | [starter_hud.gd](../simulator/scripts/ui/starter_hud.gd) | 绘制封面、配方引导和收藏册，处理双标注。 |

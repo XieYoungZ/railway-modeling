@@ -3,3 +3,13 @@ assets/*.glb
 build/
 assets/stock.json
 assets/tracks.json
+
+# Generated QA outputs and temporary benchmarks stay outside source control.
+tests/*.log
+tests/*.png
+tests/*.jpg
+tests/*.json
+tests/*.csv
+*.pck
+*.exe
+*.zip

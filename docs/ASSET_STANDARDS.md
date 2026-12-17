@@ -18,7 +18,7 @@ Godot 工程会得到 `simulator/assets/stock.json` 和两个 GLB，三者均可
 
 ## 车辆清单
 
-路径采用 `assets/rolling_stock/<类别>/<id>/vehicle.json`，当前类别为 locomotives。每个车辆原型只存一份清单。以后编组里同型号的两辆车分别保存实例编号、里程、朝向和运行状态。
+路径采用 `assets/rolling_stock/<类别>/<id>/vehicle.json`，当前类别为 locomotives。每个车辆原型只存一份清单。[实例规则](ARCHITECTURE.md#contracts) 约定同型号车辆分别保存实例 ID 和朝向。编组保存车辆顺序、沿轨锚点和行驶状态。
 
 | 字段 | 规则 |
 |---|---|

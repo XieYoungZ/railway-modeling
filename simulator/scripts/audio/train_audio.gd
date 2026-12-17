@@ -25,6 +25,8 @@ var previous := 0.0
 var rpm := 0.0
 var gain := 0.0
 var hits_played := 0
+# A server can advance the same joint events without starting mixer voices.
+var playback_enabled := true
 
 func setup(route: RefCounted = null, initial_m := 0.0) -> void:
 	if route:
@@ -53,7 +55,7 @@ func _player(sample: AudioStreamWAV) -> AudioStreamPlayer2D:
 	return player
 
 func horn() -> void:
-	if active:
+	if active and playback_enabled:
 		whistle.play()
 
 func update_sound(dt: float, on_track: bool, muted: bool, kmh: float, meters: float,
@@ -79,7 +81,8 @@ func update_sound(dt: float, on_track: bool, muted: bool, kmh: float, meters: fl
 		rpm = target
 		gain = 0.
 		active = true
-		engine.play()
+		if playback_enabled:
+			engine.play()
 	rpm = lerpf(rpm,target,1-exp(-dt*4.5))
 	gain = lerpf(gain,level,1-exp(-dt*17))
 	engine.pitch_scale = 1.0 + rpm*0.94
@@ -91,7 +94,7 @@ func update_sound(dt: float, on_track: bool, muted: bool, kmh: float, meters: fl
 		if rolling.playing:
 			rolling.stop()
 		return
-	if not rolling.playing:
+	if playback_enabled and not rolling.playing:
 		rolling.play()
 	# Ignore teleports (restores, resets and test seeks) instead of replaying
 	# the intervening joints as a single burst.
@@ -114,5 +117,6 @@ func _crossings(start: float, finish: float, speed: float) -> void:
 			voice.stream = HITS[variant]
 			voice.volume_linear = gain*ACCENTS[i]*(0.12+0.16*speed)
 			voice.pitch_scale = 0.97+0.013*variant
-			voice.play()
+			if playback_enabled:
+				voice.play()
 			hits_played += 1

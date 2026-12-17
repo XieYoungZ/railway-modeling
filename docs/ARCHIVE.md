@@ -40,4 +40,19 @@ git archive 6a43ac45bdb171127badc518dfda027fcdc925b1 studio/rs02 | tar -x -C bac
 (cd backups/rs02/studio/rs02 && sha256sum -c MANIFEST.sha256)
 ```
 
-Viewer v0.9.3 至 v0.9.6 仍被回归脚本、打包流程或校验清单引用。保留这些版本、冻结母版以及 rollback/ 内的独立恢复包。
+<a id="viewer-095"></a>
+## Viewer 旧联动版与截图 · 2026-12-16
+
+[首盒标签](https://github.com/XieYoungZ/railway-modeling/tree/v0.2.0-mvp/viewer)保留 v0.9.5 单文件、配套 linked 工程、旧 UI 脚本和 45 张截图，以及 qa085 的历史日志。69 个文件逐一与标签比对一致，合计 42,457,284 字节。当前 Viewer 为 v0.9.7。v0.9.3、v0.9.4 仍供校验，v0.9.6 为 Studio 联动基线。冻结母版、Studio 原件及 rollback/ 保留。
+
+若要取回 v0.9.5 及对应工作目录，可在仓库根目录执行以下命令。
+
+```sh
+mkdir -p backups/viewer-095
+git archive v0.2.0-mvp viewer studio/rs02 | tar -x -C backups/viewer-095
+(cd backups/viewer-095/viewer && sha256sum -c linked/MANIFEST.sha256)
+```
+
+## Simulator 测试与旧说明
+
+当前的操作与构建见[工坊](PP05cd.md)和[工程说明](../simulator/README.md)，验证结论见[路线图](ROADMAP.md#verification)。早期采样、摄影场景、基准程序、测试日志和配套工具可在[清理前的开发分支提交](https://github.com/XieYoungZ/railway-modeling/tree/49b4f518037feb613f70581b08e9337ec6370df3)查阅。该提交对应 PP02b.1，实机四组通过的是修正窗口尺寸问题后的 PP02b.2。

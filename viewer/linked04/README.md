@@ -12,4 +12,4 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P studio/r
 python studio/rs04/preview.py
 ```
 
-默认只监听本机 3000 端口。在另一终端执行 python studio/rs04/test_studio.py /tmp/new-studio-test，测试目录应为新目录。Cloud Preview 通过已认证的 HTTP 端口启动 preview.py --host 0.0.0.0。根路径为联动版，/studio/ 为独立版。勿将未带鉴权的原始服务直接暴露在公网。对照旧版可打开 [v0.9.5](../out/RailwayViewer_v0.9.5.html)。
+默认只监听本机 3000 端口。在另一终端执行 python studio/rs04/test_studio.py /tmp/new-studio-test，测试目录应为新目录。Cloud Preview 通过已认证的 HTTP 端口启动 preview.py --host 0.0.0.0。根路径为联动版，/studio/ 为独立版。勿将未带鉴权的原始服务直接暴露在公网。对照旧版可打开 [v0.9.5 归档](../../docs/ARCHIVE.md#viewer-095)。
