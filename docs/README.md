@@ -6,6 +6,8 @@
 |---|---|
 | 数字 N Gauge 怎么玩、首盒套装的尺寸 | [游戏设计](GDD.md) |
 | Rolling Line、VRMNX、Tiny Glade 的建造机制与首盒试验 | [PP01 研究](PP01.md) · [七个系统草案](ARCHITECTURE.md#proposed) |
+| RS-1 与 M1-PC 的 6 个机位、景深和后端切换 | [PP02 / PP04 渲染对比与复现](PP02-04.md) |
+| 从 GitHub 下载 Windows 性能测试，查看本机报告 | [PP02b 下载与测量说明](PP02b.md) |
 | 版本范围、任务顺序和验收方法 | [Roadmap](ROADMAP.md) |
 | 当前可以运行什么、如何导入和测试 | [Simulator 工程说明](../simulator/README.md) |
 | 目录分工、启动场景与运行依赖 | [工程结构](ARCHITECTURE.md) |

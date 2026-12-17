@@ -2,6 +2,8 @@
 
 从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
 
+**[下载 Windows 显卡测试预览 · PP02b](https://github.com/XieYoungZ/railway-modeling/releases/download/simulator/v0.2.1-pp02b.1/Railway_PP02b_Win64.zip)**　[下载与运行说明](docs/PP02b.md) · [所有发布版本](https://github.com/XieYoungZ/railway-modeling/releases)。解压后打开 Railway_PP02b.exe。预览包未签名，Windows 实机验证进行中。遇到安全告警请停止运行。
+
 ## 从这里开始
 
 | 想做什么 | 入口 | 当前状态 |

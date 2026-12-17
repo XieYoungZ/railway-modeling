@@ -1,5 +1,9 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
+**2026-12-16 · [PP02b Windows 测试预览](docs/PP02b.md)**　C / D 方向已获认可。测试包内可在看车时开关景深，平原、沙漠已加入[沙盘规划](docs/GDD.md)。Windows 实测报告待回传。默认游戏和 main 保留原基线。
+
+**2026-12-16 · [PP02a / PP04a 样片完成](docs/PP02-04.md)**　同一 RS-1 R24 和 M1-PC，6 个机位共 21 张 1080p 截图。继续使用 Godot，保留现行 Compatibility。Windows 性能及最终风格待验收，见[路线图](docs/ROADMAP.md#preproduction)。
+
 **2026-12-16 · [PP01 研究完成](docs/PP01.md)**　保留 Godot，进入[前期制作](docs/ROADMAP.md#preproduction)。[七个系统的职责](docs/ARCHITECTURE.md#proposed)供 PP03 调整。v0.2 运行代码未变，v0.3 车辆开发暂缓。
 
 **2026-12-16 · [M1-PC MVP](simulator/README.md) 已验收**　以 `v0.2.0-mvp` 作为首盒基线。单列遥控器、通用火车音效和自动存档已完成[联动验证](simulator/tests/mvp.log)。下一阶段在 `simulator/v0.3-rolling-stock` 开发。穿模细节暂缓。
@@ -30,7 +34,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 开发分支 | Pre-production · PP01 | simulator/v0.3-rolling-stock，从 fef0ce8 起步。先做建造、画面与架构验证。 |
+| Railway Simulator 开发分支 | Pre-production · PP02b 预览 | simulator/v0.3-rolling-stock，从 fef0ce8 起步。先做建造、画面与架构验证。 |
 | Railway Simulator 主线 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
 | Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
@@ -45,6 +49,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ## 3. Completed Tasks ｜ 已完成
 
+- [x] 2026-12-16 · PP02a 和 PP04a 完成[同机位对比](docs/PP02-04.md)，没有改动游戏默认画面或车辆几何。
 - [x] 2026-12-16 · PP01 三款游戏建造与技术研究，补充换轨、平行吸附和读档对照。Viewer 的七个重复文件已[归档并验证恢复](docs/ARCHIVE.md)。
 
 - [x] 2026-12-16 · FL10 单列遥控器、FL08 通用火车音效、FL09 保存与恢复。[首盒操作](simulator/README.md)与[测试记录](simulator/tests/mvp.log)。
@@ -136,6 +141,20 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ## 4. Current Work in Progress ｜ 当前状态
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
+### PP02b · 测试预览 Checkpoint · 2026-12-16
+
+- 以 9651d4d 为开发起点，分支 simulator/v0.3-rolling-stock，目标预览标签 simulator/v0.2.1-pp02b.1。用户授权以 XieYoungZ 推送开发分支并公开预览，main 保持首盒 fef0ce8。[下载和运行](docs/PP02b.md)。
+- 四轮测试分别覆盖跟车、弯道与贴轨。报告仅在本机生成。景深为同一摄影方案的开关。木桌之外，后续将尝试平原和沙漠两种桌面环境。
+- 核验 Godot 4.7.2 官方完整模板 SHA-512 及 SHA-256，原样使用 Windows x64 发布模板。临时工程导入、导出包回读、Linux 发布模板加载同一 PCK、软件渲染自检和进程重启通过。10 组 Godot 测试和 11 项 Python 测试通过。
+- 旧版 GD03 告警未结。新版本未签名，未通过 Windows Defender 或 Windows GPU 实机验收。下一步依据真实 TXT 或 JSON 分析帧时间和资源，见[前期制作](docs/ROADMAP.md#preproduction)。
+
+### PP02a / PP04a · Checkpoint · 2026-12-16
+
+- 在 simulator/v0.3-rolling-stock 上以 9651d4d 为本轮恢复点。v0.2.0-mvp（fef0ce8）、主场景、存档、导出配置、模型母版均未修改。没有发布新安装包。
+- [Godot 采集脚本](simulator/tests/photo_study.gd)从首盒场景建起完整环线。A 为现行场景，B 只切 Forward+，C 叠加摄影灯光、材质和分机位景深，D 仅关闭 C 的景深。[离线对比页生成器](tools/photo_gallery.py)核对同机位记录并内嵌 PNG。大图与对比页存放在工作区仓库外。
+- 由 Godot 4.7.2 在 Linux 虚拟显示器运行。OpenGL 和 Vulkan 均使用 llvmpipe。六个机位共 21 张 1920 × 1080 原图，镜头与车位记录一致。计时字段在两种后端完成小样本自检。原八组 Godot 回归、11 项 Python 测试及车辆校验通过。对比页的六机位切换、景深开关对照、原图、全屏、触摸与离线检查通过。
+- [对照结论与复现](docs/PP02-04.md)保留观赏与施工两套镜头策略。尚未实测 Windows GPU、运行中的景深及大布局，未得到用户对风格的最终确认。当前任务状态以[前期制作](docs/ROADMAP.md#preproduction)为准。
 
 ### PP01 · Checkpoint · 2026-12-16
 
@@ -485,7 +504,7 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ### Railway Simulator · 主线
 
-☑ M1-PC 首盒与 [PP01](docs/PP01.md) 完成。未完成任务见 [前期制作](docs/ROADMAP.md#preproduction)。下一项 PP02 为 🟠 High，建议同 PP04 共用场景。PP03 独立按 🔴 Extra High 设计，PP05、PP07 分别按 🟠 High 验证。下方保留原型与工具历史清单。
+☑ M1-PC 首盒、[PP01](docs/PP01.md) 与 [PP02a / PP04a](docs/PP02-04.md) 完成。未完成任务见[前期制作](docs/ROADMAP.md#preproduction)。建议下一项 PP03 独立按 🔴 Extra High 设计，PP02b 和 PP04b 可共用 Windows 测试，PP05、PP07 分别按 🟠 High 验证。下方保留原型与工具历史清单。
 
 ### 工程整理
 
@@ -683,7 +702,7 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。先核对 simulator/v0.3-rolling-stock 和 v0.2.0-mvp（fef0ce8），保护未提交修改。阅读[前期制作](docs/ROADMAP.md#preproduction)、[研究报告](docs/PP01.md)、[七个系统](docs/ARCHITECTURE.md#proposed)和本文件第 4、8、9 节。当前保留 Godot，先报告进度，按用户指定范围继续。代表仓库所有者操作前核实 GitHub 与本地 Git 署名。
+> /resume 继续 Railway Simulator。先核对 simulator/v0.3-rolling-stock 和 v0.2.0-mvp（fef0ce8），保护未提交修改。阅读[前期制作](docs/ROADMAP.md#preproduction)、[研究报告](docs/PP01.md)、[渲染对照](docs/PP02-04.md)、[PP02b](docs/PP02b.md)、[七个系统](docs/ARCHITECTURE.md#proposed)和本文件第 4、8、9 节。当前保留 Godot，先报告进度，按用户指定范围继续。代表仓库所有者操作前核实 GitHub 与本地 Git 署名。
 
 以下为 Viewer 与建模恢复入口。
 
