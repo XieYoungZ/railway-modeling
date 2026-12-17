@@ -144,7 +144,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ### PP02b · 测试预览 Checkpoint · 2026-12-16
 
-- 以 9651d4d 为开发起点，分支 simulator/v0.3-rolling-stock，目标预览标签 simulator/v0.2.1-pp02b.1。用户授权以 XieYoungZ 推送开发分支并公开预览，main 保持首盒 fef0ce8。[下载和运行](docs/PP02b.md)。
+- 以 9651d4d 为开发起点，分支 simulator/v0.3-rolling-stock，预览标签 simulator/v0.2.1-pp02b.1 指向 9826c50。用户授权以 XieYoungZ 推送开发分支并公开预览，main 保持首盒 fef0ce8。[下载和运行](docs/PP02b.md)。
+- GitHub 允许写入分支、标签与 Release 正文，上传附件的 uploads.github.com 持续返回 HTTP 401。采用独立分支 downloads/pp02b.1（db71dde）和正文首行直链，避免合并二进制文件。公开下载两份 ZIP 均通过 SHA-256 和解压校验。以发布正文和开发分支说明为准，标签上的预留附件链接未启用。
 - 四轮测试分别覆盖跟车、弯道与贴轨。报告仅在本机生成。景深为同一摄影方案的开关。木桌之外，后续将尝试平原和沙漠两种桌面环境。
 - 核验 Godot 4.7.2 官方完整模板 SHA-512 及 SHA-256，原样使用 Windows x64 发布模板。临时工程导入、导出包回读、Linux 发布模板加载同一 PCK、软件渲染自检和进程重启通过。10 组 Godot 测试和 11 项 Python 测试通过。
 - 旧版 GD03 告警未结。新版本未签名，未通过 Windows Defender 或 Windows GPU 实机验收。下一步依据真实 TXT 或 JSON 分析帧时间和资源，见[前期制作](docs/ROADMAP.md#preproduction)。

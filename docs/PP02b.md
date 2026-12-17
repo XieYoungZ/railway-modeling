@@ -1,13 +1,13 @@
 # PP02b · Windows 显卡测试预览
 
-[下载 Windows x64 ZIP](https://github.com/XieYoungZ/railway-modeling/releases/download/simulator/v0.2.1-pp02b.1/Railway_PP02b_Win64.zip) · [GitHub 发布页](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.2.1-pp02b.1) · [全套操作说明](PP02b.txt)
+[下载 Windows x64 ZIP](https://raw.githubusercontent.com/XieYoungZ/railway-modeling/db71dde0ee2854c0aa4d8ab74b6d52e91a7bd6c2/Railway_PP02b_Win64.zip) · [GitHub 发布页](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.2.1-pp02b.1) · [全套操作说明](PP02b.txt)
 
 **测试内容为 C&NW 1066 RS-1 R24 在 M1-PC 上的四组动态画面对照。** 这是独立测试程序。现行游戏仍为 v0.2.0-mvp。测试会在本机写报告，无联网和自动上传功能。
 
 ## 第一次从 GitHub 下载
 
 1. 打开 [Releases](https://github.com/XieYoungZ/railway-modeling/releases)，点标题带 PP02b 的预览版。手机浏览器也可以直接点上方的 ZIP 链接。
-2. 在正文下方展开 **Assets**，点 **Railway_PP02b_Win64.zip**。GitHub 的 **Source code** 和绿色 **Code → Download ZIP** 提供项目源码。带 Godot 字样的附件给开发者使用。
+2. 点击发布正文第一行的 **下载 Windows x64 测试包**。本版 ZIP 存放在独立下载分支。下方 **Assets → Source code** 和绿色 **Code → Download ZIP** 提供项目源码。
 3. 在 Windows 中右键压缩包，选「全部解压」。进入新文件夹，确认 EXE 和 PCK 在一起，双击 **Railway_PP02b.exe**。
 4. 看一眼显卡名称和分辨率，点「开始测试」。测试程序中途会重开一次，电脑无需重启。让窗口保持前台。
 5. 成绩单上点「复制摘要」。可将文字粘回对话，或用「打开报告目录」取出最新的 TXT 或 JSON。点「看车」后可用 D 切换景深，右方向键换机位。
