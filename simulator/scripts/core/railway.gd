@@ -4,11 +4,15 @@ const Library := preload("res://scripts/core/board_library.gd")
 const Home := preload("res://scripts/ui/home.gd")
 const Workshop := preload("res://scenes/workshop.tscn")
 const Save := preload("res://scripts/core/starter_save.gd")
+const DisplayPreferences := preload("res://scripts/core/display_preferences.gd")
+const SettingsPanel := preload("res://scripts/ui/display_settings.gd")
+const Style := preload("res://scripts/ui/dcc_style.gd")
 const ERRORS := {
 	"name":"请输入 1 至 24 个字符的沙盘名称，避免特殊符号。",
 	"duplicate":"已有同名沙盘，换个名字即可保留两张沙盘。",
 	"profile":"玩家资料异常，请先检查存档。",
 	"kit":"请先领取首盒。",
+	"layout":"初始布局不可用，请选择其他布局。",
 	"save":"写入失败，请检查存储空间后重试。"
 }
 var library := Library.new()
@@ -18,12 +22,65 @@ var pending_path := ""
 var transition := false
 var closing := false
 var storage: JavaScriptObject
+var preferences := DisplayPreferences.new()
+var display: Dictionary
+var settings: CanvasLayer
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	if OS.has_feature("web"):
 		storage = JavaScriptBridge.get_interface("railwayStorage")
+	display = preferences.load_saved()
+	Style.light = display.light
+	preferences.apply(get_window(),display)
 	_show_home()
+
+# The same modal owns input on either screen. Suspending the scene also pauses
+# traction, audio and autosaves, without rewriting the current train state.
+func _settings() -> void:
+	if transition or settings or (home and home.screen != "home"):
+		return
+	if board:
+		board.ui.pack.cancel()
+		board.process_mode = PROCESS_MODE_DISABLED
+	else:
+		home.process_mode = PROCESS_MODE_DISABLED
+	settings = SettingsPanel.new()
+	add_child(settings)
+	settings.theme_changed.connect(_refresh_theme)
+	settings.save_requested.connect(_save_settings)
+	settings.cancelled.connect(_close_settings)
+	settings.setup(preferences,display)
+
+func _refresh_theme() -> void:
+	if home:
+		home.refresh_theme()
+	if board:
+		board.ui.refresh_theme()
+
+func _save_settings(data: Dictionary) -> void:
+	transition = true
+	var ok := Save.is_persistent() and preferences.save(data)
+	if ok and not await _sync_disk():
+		# Do not leave an unconfirmed in-memory write to flush on a later save.
+		preferences.save(display)
+		ok = false
+	transition = false
+	if not ok:
+		settings.save_failed()
+		return
+	display = data
+	_close_settings()
+
+func _close_settings() -> void:
+	settings.hide()
+	settings.queue_free()
+	settings = null
+	if board:
+		board.process_mode = PROCESS_MODE_INHERIT
+		board.refresh()
+	else:
+		home.process_mode = PROCESS_MODE_INHERIT
 
 func _show_home(kit_only := false) -> void:
 	home = Home.new()
@@ -31,10 +88,12 @@ func _show_home(kit_only := false) -> void:
 	home.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var items: Array = [] if kit_only else library.scan()
 	home.setup(library,items,kit_only)
+	home.settings_requested.connect(_settings)
 	home.open_requested.connect(_open)
 	home.create_requested.connect(_create)
 	home.resume_create.connect(_retry)
 	home.kit_requested.connect(_claim)
+	home.expansion_requested.connect(_claim.bind(true))
 	home.back_to_workshop.connect(_cancel_kit)
 
 func _dismiss_home() -> void:
@@ -70,11 +129,11 @@ func _can_write() -> bool:
 	home.warn("浏览器未启用本地存储，无法保存。请检查浏览器设置。")
 	return false
 
-func _claim() -> void:
+func _claim(expansion := false) -> void:
 	if not _can_write():
 		return
 	_busy(true)
-	var ok := library.claim_kit()
+	var ok := library.claim_expansion() if expansion else library.claim_kit()
 	if ok:
 		ok = await _sync_disk()
 	_busy(false)
@@ -85,15 +144,15 @@ func _claim() -> void:
 		_cancel_kit()
 		board.builder.mode(false)
 	else:
-		home.show_page(home.previous)
-		home.warn("M1-PC 已加入收藏。每张沙盘均可使用整套轨件。")
+		home.show_page(home.screen if expansion else home.previous)
+		home.warn("免费扩展已加入收藏。每张沙盘可多用 2 节 S124PC 和 1 张站前长椅。" if expansion else "M1-PC 已加入收藏。每张沙盘均可使用整套轨件。")
 		home.message_box.add_theme_color_override("font_color",Home.Finish.AMBER)
 
-func _create(title: String, oval: bool, creative: bool, vehicle: bool) -> void:
+func _create(title: String, layout: String, creative: bool, vehicle: bool, ground := "maple") -> void:
 	if not _can_write():
 		return
 	_busy(true)
-	var result := library.create_board(title,oval,creative)
+	var result := library.create_board(title,layout=="oval",creative,layout=="maple",ground)
 	_busy(false)
 	if result.error:
 		home.warn(ERRORS.get(result.error,ERRORS.save))
@@ -139,6 +198,7 @@ func _open(path: String, vehicle: bool) -> void:
 	board.board_name = item.name
 	board.board_status = item.status
 	board.session = item.session
+	board.settings_requested.connect(_settings)
 	board.home_requested.connect(_leave)
 	board.kit_requested.connect(_offer_kit)
 	add_child(board)
@@ -199,6 +259,8 @@ func _leave() -> void:
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_WM_CLOSE_REQUEST or transition:
 		return
+	if settings:
+		settings.cancel()
 	if not board:
 		get_tree().quit()
 		return

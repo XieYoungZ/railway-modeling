@@ -4,6 +4,8 @@ extends RefCounted
 const Slot := preload("res://scripts/core/workshop_save.gd")
 const Session := preload("res://scripts/construction/session.gd")
 const Profile := preload("res://scripts/construction/player_profile.gd")
+const MAPLE := preload("res://assets/maple_loop.json")
+const Boards := preload("res://scripts/construction/baseboards.gd")
 const ORIGINAL := "network.json"
 const WRITABLE := ["", "v1", "v2"]
 
@@ -26,14 +28,24 @@ func _profile_path() -> String:
 	return Slot.profile_path(_root.path_join(ORIGINAL))
 
 func claim_kit() -> bool:
+	return _claim(false)
+
+func claim_expansion() -> bool:
+	return _claim(true)
+
+func _claim(expansion: bool) -> bool:
 	if not _scanned:
 		scan()
 	if profile_error or (_expect_profile and not FileAccess.file_exists(_profile_path())):
 		return false
-	if has_kit():
+	if expansion and not has_kit():
+		return false
+	if profile.claimed() or (has_kit() and not expansion):
 		return true
 	# Never change displayed inventory until the replacement succeeds.
 	var next := Profile.new()
+	if expansion:
+		next.claim()
 	if not Slot.write_profile(_profile_path(),next):
 		return false
 	_expect_profile = true
@@ -102,7 +114,25 @@ func scan() -> Array[Dictionary]:
 		return a.stamp > b.stamp if a.stamp != b.stamp else a.path < b.path)
 	return boards
 
-func create_board(name: String, kit: bool, creative: bool) -> Dictionary:
+# The example contains only geometry. Use the normal validator and a fresh
+# train for both its thumbnail and the editable copy, never a player profile.
+func maple_loop() -> Session:
+	var session := Session.new(profile)
+	session.new_game(true,true)
+	var data := session.snapshot()
+	data.layout = MAPLE.data
+	data.content_revision = Session.BOARD_REVISION
+	var centre := Boards.bounds(Boards.cells(data.layout)).get_center()
+	data.view.focus = [centre.x,0.0,centre.y]
+	data.view["fit_all"] = true
+	if session.restore(data) or session.path.routes.size()!=1 or not session.path.routes[0].closed:
+		return null
+	# The engine starts at the station straddling the east joint.
+	if session.place_train(0,379.24,false):
+		return null
+	return session
+
+func create_board(name: String, kit: bool, creative: bool, maple := false, ground := "maple") -> Dictionary:
 	name = name.strip_edges()
 	if not Slot.valid_name(name):
 		return {"error":"name","path":""}
@@ -114,10 +144,20 @@ func create_board(name: String, kit: bool, creative: bool) -> Dictionary:
 			return {"error":"duplicate","path":""}
 	if not creative and not has_kit():
 		return {"error":"kit","path":""}
-	var session := Session.new(profile)
-	session.new_game(not kit,creative)
-	if kit:
-		session.collect_train()
+	var session: Session
+	if maple:
+		if kit or not creative:
+			return {"error":"layout","path":""}
+		session = maple_loop()
+		if not session:
+			return {"error":"layout","path":""}
+	else:
+		session = Session.new(profile)
+		session.new_game(not kit,creative)
+		if kit:
+			session.collect_train()
+	if session.set_ground(ground):
+		return {"error":"layout","path":""}
 	# Paths are random, local IDs. A display name never becomes a filename.
 	var id := "%08x%08x%08x" % [randi(),randi(),randi()]
 	var path := _root.path_join("board_"+id+".json")

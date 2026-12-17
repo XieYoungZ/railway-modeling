@@ -30,8 +30,7 @@ func begin() -> void:
 		return
 	app.cancel()
 	app.ui.pack.cancel()
-	app.tool = "vehicle"
-	app.hover = ""
+	app.tool = "cars"
 	app.sync_train()
 	active = true
 	_revision = app.session.revision
@@ -60,8 +59,6 @@ func cancel() -> void:
 	problem = ""
 	ghost.route = null
 	_restore()
-	if app.tool == "vehicle":
-		app.tool = "network"
 	app.ui.sync()
 
 func flip() -> void:
@@ -155,7 +152,7 @@ func mouse(event: InputEventMouse) -> bool:
 		return false
 	if event.pressed:
 		var card: bool = app.ui.card_hit(at)
-		var lift: bool = not active and app.tool == "network" and _over_train(at)
+		var lift: bool = not active and app.tool == "cars" and _over_train(at)
 		if not (card or lift or (active and app.ui.on_board(at))):
 			return false
 		begin()

@@ -2,7 +2,10 @@ extends Node3D
 ## Original sectional track. The rail top is y=0. Each piece has its own
 ## entrance transform so the same object can sit in the tray or on the board.
 const Route := preload("res://scripts/railway/starter_route.gd")
+const Boards := preload("res://scripts/construction/baseboards.gd")
 const TABLE := -0.93
+var _grid := {}
+var _boards: Node3D
 var cache := {}
 var pieces: Array[Node3D] = []
 var wood := ShaderMaterial.new()
@@ -23,15 +26,16 @@ static func finish(hex: String, metal := 0.0) -> StandardMaterial3D:
 	mat.roughness = 0.79 - metal
 	return mat
 
+func set_ground(id: String) -> void:
+	wood.set_shader_parameter("terrain",{"maple":0,"grass":1,"desert":2}[id])
+
 func build(route: Route) -> void:
 	wood.shader = preload("res://shaders/ash.gdshader")
 	ballast.shader = preload("res://shaders/ballast.gdshader")
 	ballast.set_shader_parameter("stone_size", 0.118)
 	ballast.set_shader_parameter("base", Vector3(0.44,0.46,0.48))
 	gauge = route.gauge
-	block(self, Vector3(0,TABLE-2,0), Vector3(242,4,132), wood)
-	block(self, Vector3(0,TABLE-4.7,0), Vector3(241,1.4,131), finish("5f392b"))
-	block(self, Vector3(0,TABLE-5.9,0), Vector3(238,1,128), finish("203f38"))
+	set_boards(Boards.ORIGIN)
 	for part in route.parts:
 		if not cache.has(part.code):
 			cache[part.code] = segment(part)
@@ -42,6 +46,72 @@ func build(route: Route) -> void:
 		add_child(piece)
 		piece.transform = part.pose
 		pieces.append(piece)
+
+# A shared top has no overlapping side faces at joints. Only the two lower
+# trim layers are individual, inset modules. Rail nodes never move with them.
+func set_boards(grid: Dictionary) -> void:
+	if _grid == grid or grid.is_empty():
+		return
+	_grid = grid.duplicate()
+	if _boards:
+		_boards.free()
+	_boards = Node3D.new()
+	_boards.name = "Baseboards"
+	add_child(_boards)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_material(wood)
+	surface.set_smooth_group(-1)
+	var trim := []
+	var feet := []
+	for cell: Vector2i in grid:
+		_slab(surface,cell)
+		var centre := Boards.rect(cell).get_center()
+		trim.append(Transform3D(Basis.IDENTITY,Vector3(centre.x,TABLE-4.7,centre.y)))
+		feet.append(Transform3D(Basis.IDENTITY,Vector3(centre.x,TABLE-5.9,centre.y)))
+	surface.generate_normals()
+	var top := MeshInstance3D.new()
+	top.mesh = surface.commit()
+	_boards.add_child(top)
+	repeated(_boards,trim,Vector3(Boards.SIZE.x-1,1.4,Boards.SIZE.y-1),finish("5f392b"))
+	repeated(_boards,feet,Vector3(Boards.SIZE.x-4,1,Boards.SIZE.y-4),finish("203f38"))
+
+func _slab(surface: SurfaceTool, cell: Vector2i) -> void:
+	var rect := Boards.rect(cell)
+	var a := Vector3(rect.position.x,TABLE,rect.position.y)
+	var b := Vector3(rect.end.x,TABLE,rect.position.y)
+	var c := Vector3(rect.end.x,TABLE,rect.end.y)
+	var d := Vector3(rect.position.x,TABLE,rect.end.y)
+	var down := Vector3.DOWN*4
+	var north := _grid.has(cell+Vector2i.UP)
+	var east := _grid.has(cell+Vector2i.RIGHT)
+	var south := _grid.has(cell+Vector2i.DOWN)
+	var west := _grid.has(cell+Vector2i.LEFT)
+	# Interpolate the four distances to shared edges for the wood finish.
+	# An exterior edge receives a constant neutral distance instead.
+	const FAR := 256.0
+	for p: Vector3 in [a,b,c,a,c,d]:
+		surface.set_uv(Vector2(p.x-a.x if west else FAR,p.z-a.z if north else FAR))
+		surface.set_uv2(Vector2(c.x-p.x if east else FAR,c.z-p.z if south else FAR))
+		# Interpolated distance to each exterior edge. Joined edges contribute
+		# a constant one, leaving a continuous mat across adjacent slabs.
+		surface.set_color(Color(1 if west or p.x==c.x else 0,1 if north or p.z==c.z else 0,
+			1 if east or p.x==a.x else 0,1 if south or p.z==a.z else 0))
+		surface.add_vertex(p)
+	surface.set_color(Color(0,0,0,0))
+	surface.set_uv(Vector2.ONE*FAR)
+	surface.set_uv2(Vector2.ONE*FAR)
+	for p: Vector3 in [d,c,b,d,b,a]:
+		surface.add_vertex(p+down)
+	var corners := [a,b,c,d]
+	var joined := [north,east,south,west]
+	for i in 4:
+		if joined[i]:
+			continue
+		var u: Vector3 = corners[i]
+		var v: Vector3 = corners[(i+1)%4]
+		for p: Vector3 in [v,u,u+down,v,u+down,v+down]:
+			surface.add_vertex(p)
 
 func block(parent: Node3D, pos: Vector3, dims: Vector3, mat: Material) -> void:
 	var box := BoxMesh.new()

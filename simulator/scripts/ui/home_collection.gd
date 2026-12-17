@@ -2,16 +2,20 @@ extends Control
 ## This view reads the common collection only. Construction and vehicle
 ## placement are the only places where a board's usage can reduce availability.
 signal request_kit()
+signal request_expansion()
+signal tab_selected(index: int)
 signal use_vehicle()
 
 const Style := preload("res://scripts/ui/dcc_style.gd")
 const Badge := preload("res://scripts/ui/rs1_badge.gd")
 const Layout := preload("res://scripts/construction/layout.gd")
+const Scenery := preload("res://scripts/construction/scenery_catalog.gd")
+const Art := preload("res://scripts/ui/scenery_art.gd")
 const Route := preload("res://scripts/railway/starter_route.gd")
 const Stock := preload("res://assets/stock.json")
 const TABS := ["套装","车辆","轨件","景物"]
 const ROWS := 6
-const LINE := Color("3c4142")
+var border := Style.LINE if Style.light else Color("3c4142")
 
 var tab := 0
 var page := 0
@@ -30,10 +34,11 @@ class TrackArt extends "res://scripts/ui/parts_tray.gd":
 		if code:
 			_icon(Vector2.ZERO,140,code,DATA.data.pieces[code])
 
-func setup(profile, has_kit: bool, vehicles: bool) -> void:
+func setup(profile, has_kit: bool, vehicles: bool, initial_tab := -1) -> void:
 	size = Vector2(1024,488)
 	kit = has_kit
-	owned = profile.owned if kit else {}
+	# Until browser sync succeeds the claim must remain available for retry.
+	owned = profile.owned.duplicate() if kit else {}
 	route.build()
 	codes = route.counts.keys()
 	for code in Route.DATA.data.pieces:
@@ -42,6 +47,8 @@ func setup(profile, has_kit: bool, vehicles: bool) -> void:
 	for i in TABS.size():
 		_button("tab%d" % i,TABS[i],Rect2(i*110,0,106,44),_select.bind(i))
 	_button("kit","打开首盒",Rect2(666,423,330,44),request_kit.emit)
+	_button("expansion","领取免费扩展" if kit else "先打开首盒",Rect2(666,423,330,44),
+		request_expansion.emit if kit else request_kit.emit)
 	_button("vehicle","选择沙盘",Rect2(666,423,330,44),use_vehicle.emit)
 	_button("parts","查看轨件",Rect2(666,423,330,44),_select.bind(2))
 	_button("prev","上一页",Rect2(760,443,86,40),_turn.bind(-1))
@@ -56,7 +63,11 @@ func setup(profile, has_kit: bool, vehicles: bool) -> void:
 		art.mouse_filter = MOUSE_FILTER_IGNORE
 		add_child(art)
 		thumbnails.append(art)
-	_select(1 if vehicles else 0)
+	_select(initial_tab if initial_tab >= 0 else (1 if vehicles else 0))
+
+func disable_grants() -> void:
+	keys.kit.disabled = true
+	keys.expansion.disabled = true
 
 func _button(id: String, title: String, box: Rect2, callback: Callable) -> void:
 	var b := Button.new()
@@ -74,9 +85,11 @@ func _button(id: String, title: String, box: Rect2, callback: Callable) -> void:
 
 func _select(index: int) -> void:
 	tab = index
+	tab_selected.emit(tab)
 	for i in TABS.size():
 		Style.button(keys["tab%d" % i],"active" if i == tab else "dock")
 	keys.kit.visible = tab == 0 and not kit
+	keys.expansion.visible = tab == 3 and not owned.has(Layout.BENCH)
 	keys.parts.visible = tab == 0 and kit
 	keys.vehicle.visible = tab == 1
 	keys.prev.visible = tab == 2
@@ -120,12 +133,12 @@ func _draw() -> void:
 	if tab == 2:
 		_tracks()
 		return
-	draw_style_box(Style.surface(Style.WELL,7,LINE),Rect2(0,66,614,422))
-	draw_style_box(Style.surface(Style.CASE,7,LINE),Rect2(638,66,386,422))
+	draw_style_box(Style.surface(Style.WELL,7,border),Rect2(0,66,614,422))
+	draw_style_box(Style.surface(Style.CASE,7,border),Rect2(638,66,386,422))
 	match tab:
 		0: _starter()
 		1: _vehicle()
-		3: _bench()
+		3: _scenery()
 
 func _heading(label: String, title: String, caption: String) -> void:
 	_text(26,105,label,15,Style.DIM)
@@ -174,26 +187,35 @@ func _vehicle() -> void:
 	_field(4,"持有","1 台",Style.AMBER)
 	_text(666,393,"每张沙盘都能放置这台机车。",16,Style.DIM)
 
-func _bench() -> void:
-	_heading("站前长椅","站前长椅","木质椅面     /     铸铁支架")
-	for x in [137,461]:
-		draw_line(Vector2(x,165),Vector2(x+8,357),Color("296548"),16,true)
-		draw_rect(Rect2(x-10,349,36,10),Color("356e55"))
-	draw_line(Vector2(142,310),Vector2(469,310),Color("296548"),7,true)
-	for i in 5:
-		var y := 161+i*27
-		var slat := Rect2(99,y,416,22)
-		draw_style_box(Style.surface(Color("af6638") if i%2 else Color("b97140"),3),slat)
-		draw_rect(Rect2(102,y+1,410,2),Color("d89262"))
-		for x in [137,461]:
-			draw_circle(Vector2(x+i*1.5,y+10),3,Color("e2bb7d"))
-	_field(0,"长度","%.2f m" % Layout.BENCH_LENGTH)
-	_field(1,"宽度","%.2f m" % Layout.BENCH_WIDTH)
-	_field(2,"来源","免费扩展")
-	_field(3,"持有","%d 张" % owned.get(Layout.BENCH,0),Style.AMBER)
-	if not owned.has(Layout.BENCH):
-		_text(666,365,"在套装模式下打开「建造 → 长椅」，",16,Style.DIM)
-		_text(666,395,"领取长椅与 2 节 S124PC。",16,Style.DIM)
+func _scenery() -> void:
+	var claimed := owned.has(Layout.BENCH)
+	_text(22,104,"建筑与景物",18)
+	_text(413,104,"创意模式下全部可用",16,Style.DIM)
+	var i := 0
+	for group in Scenery.GROUPS:
+		for code in group:
+			var corner := Vector2(21+(i%3)*194,126+floori(i/3.0)*174)
+			draw_style_box(Style.surface(Style.CASE,5,border),Rect2(corner,Vector2(184,162)))
+			Art.draw(self,corner+Vector2(92,49),172,code,1.35)
+			draw_string(Style.FONT,corner+Vector2(0,111),Scenery.LABELS[code],HORIZONTAL_ALIGNMENT_CENTER,184,18,Style.TEXT)
+			var caption := "仅限创意模式"
+			if code == Layout.BENCH:
+				caption = "持有 %d 张" % owned[code] if claimed else "免费扩展"
+			draw_string(Style.FONT,corner+Vector2(0,139),caption,HORIZONTAL_ALIGNMENT_CENTER,184,15,
+				Style.AMBER if code == Layout.BENCH else Style.DIM)
+			i += 1
+	_text(666,124,"免费扩展",29)
+	draw_rect(Rect2(666,146,330,1),Style.LINE)
+	_field(0,"站前长椅","1 张")
+	_field(1,"S124PC 直轨","2 节")
+	_field(2,"领取状态","已入库" if claimed else "未领取",Style.AMBER)
+	draw_rect(Rect2(666,287,330,1),Style.LINE)
+	_text(666,325,"每份收藏限领一次，各沙盘独立使用。",16,Style.DIM)
+	if not kit:
+		_text(666,359,"打开 M1-PC 首盒后即可领取。",16,Style.DIM)
+	elif claimed:
+		_text(666,371,"在「建造 → 建筑与景物 → 小物件」",16)
+		_text(666,401,"中选择站前长椅，点击桌面摆放。",16)
 
 func _tracks() -> void:
 	var headers := {180:"轨件",332:"品番",460:"类别",611:"N 规格",793:"铁路尺寸",942:"持有"}

@@ -1,4 +1,4 @@
-"""Build and verify Railway_PP06_Win64.zip with the unmodified Godot player."""
+"""Build and verify Railway_BB02_Win64.zip with the unmodified Godot player."""
 import argparse
 import hashlib
 import os
@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SIM = ROOT / 'simulator'
-NAME = 'Railway_PP06'
+NAME = 'Railway_BB02'
 ZIP = NAME + '_Win64.zip'
 # templates/windows_release_x86_64.exe from the verified 4.7.2 TPZ (Godot 4.7.2 standard export templates).
 TEMPLATE_SHA = 'd34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562'
@@ -20,20 +20,24 @@ NOTICES = ('assets/Godot-LICENSE.txt', 'assets/OFL.txt', 'assets/Barlow-OFL.txt'
 # Run outside res:// so the verifier itself never ships in the game.
 PROBE = '''extends SceneTree
 func _initialize() -> void:
-    var ok: bool = ProjectSettings.get_setting("application/config/version") == "0.4.0-pp06.1"
+    var ok: bool = ProjectSettings.get_setting("application/config/version") == "0.4.4-bb02.1"
     ok = ok and ProjectSettings.get_setting("application/config/name") == "Railway Simulator"
     ok = ok and ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/railway.tscn"
     ok = ok and not DirAccess.dir_exists_absolute("res://tests")
     for path in ["scenes/railway.tscn","scripts/core/board_library.gd","scripts/ui/home.gd",
             "assets/home/rs1.jpg","scripts/ui/home_collection.gd","scenes/workshop.tscn", "scenes/main.tscn", "assets/stock.json",
-            "assets/tracks.json", "assets/Label.otf", "assets/BarlowCondensed-SemiBold.ttf",
+            "assets/maple_loop.json", "assets/tracks.json", "assets/Label.otf", "assets/BarlowCondensed-SemiBold.ttf",
+            "scripts/ui/ground_style.gd", "shaders/ash.gdshader", "scripts/construction/baseboards.gd", "scripts/ui/board_editor.gd",
+            "scripts/core/display_preferences.gd", "scripts/ui/display_settings.gd",
             "scripts/ui/dcc_handset.gd", "scripts/ui/dcc_dock.gd", "scripts/audio/train_audio.gd",
             "scripts/audio/brake.wav", "scripts/construction/vehicle_placement.gd",
+            "scripts/construction/scenery_catalog.gd","scripts/construction/build_tool.gd",
+            "scripts/railway/scenery.gd","scripts/ui/scenery_art.gd",
             "scripts/construction/train_snap.gd", "scripts/ui/rs1_badge.gd"]:
         if not ResourceLoader.exists("res://" + path):
-            push_error("Missing PP06 resource: " + path)
+            push_error("Missing BB02 resource: " + path)
             ok = false
-    print("PP06 pack verified: ", ok)
+    print("BB02 pack verified: ", ok)
     quit(0 if ok else 1)
 '''
 
@@ -77,7 +81,7 @@ def build(template, output):
         raise ValueError('Use Godot 4.7.2 standard')
     guide = ROOT / 'docs/play/controls.txt'
     if not guide.read_text(encoding='utf-8-sig').strip():
-        raise ValueError('Missing PP06 instructions')
+        raise ValueError('Missing BB02 instructions')
     subprocess.run([sys.executable, 'prepare.py'], cwd=SIM, check=True)
     godot(SIM, '--import')
     output.mkdir(exist_ok=True, parents=True)
@@ -88,7 +92,7 @@ def build(template, output):
         probe = folder / 'verify.gd'
         probe.write_text(PROBE, encoding='utf-8')
         godot(SIM, '--export-pack', 'Windows x64', str(pack))
-        godot(folder, '--main-pack', str(pack), '--script', str(probe), expect='PP06 pack verified: true')
+        godot(folder, '--main-pack', str(pack), '--script', str(probe), expect='BB02 pack verified: true')
         godot(folder, '--main-pack', str(pack), '--script', str(SIM / 'tests/inspect.gd'), expect='PASS GD01-03')
         # A fresh launch may autosave. Isolate it from the builder's real user data.
         env = dict(os.environ, XDG_DATA_HOME=str(folder / 'local'), APPDATA=str(folder / 'local'))

@@ -1,11 +1,14 @@
 extends Control
 ## One home for local boards. Browsing and editing a draft never write a board.
 signal open_requested(path: String, vehicle: bool)
-signal create_requested(title: String, kit: bool, creative: bool, vehicle: bool)
+signal create_requested(title: String, layout: String, creative: bool, vehicle: bool, ground: String)
 signal kit_requested
+signal expansion_requested
 signal resume_create
 signal back_to_workshop
+signal settings_requested
 const Finish := preload("res://scripts/ui/dcc_style.gd")
+const Ground := preload("res://scripts/ui/ground_style.gd")
 const Plan := preload("res://scripts/ui/board_plan.gd")
 const Collection := preload("res://scripts/ui/home_collection.gd")
 const Layout := preload("res://scripts/construction/layout.gd")
@@ -27,11 +30,13 @@ var library: RefCounted
 var boards: Array = []
 var screen := "home"
 var previous := "home"
+var collection_tab := -1
 var using_vehicle := false
 var in_workshop := false
 var page := 0
 var draft := ""
-var oval := true
+var initial := "oval"
+var ground := "maple"
 var creative := false
 var busy := false
 var retry_create := false
@@ -55,6 +60,7 @@ func setup(service: RefCounted, entries: Array, from_workshop := false) -> void:
 		icons[id] = Finish.icon(ICONS[id])
 	icons.cars = Finish.icon(Finish.SYMBOLS.cars)
 	icons.build = Finish.icon(Finish.SYMBOLS.build)
+	icons.settings = Finish.icon(Finish.SYMBOLS.settings)
 	fade.gradient = Gradient.new()
 	fade.gradient.offsets = PackedFloat32Array([0,.055,.145,.25,1])
 	fade.gradient.colors = PackedColorArray([Color("191d20"),Color("191d20df"),Color("191d2030"),Color("191d2000"),Color("191d2000")])
@@ -79,6 +85,13 @@ func setup(service: RefCounted, entries: Array, from_workshop := false) -> void:
 	_fit()
 	show_page("kit" if in_workshop else "home")
 
+func refresh_theme() -> void:
+	# The settings sheet can only be opened from the landing page.
+	if screen == "home":
+		var notice := message_box.text
+		show_page(screen)
+		warn(notice)
+
 func _fit() -> void:
 	size = get_viewport_rect().size
 	var factor := minf(size.x/DESIGN.x, size.y/DESIGN.y)
@@ -87,8 +100,11 @@ func _fit() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO,size), Color("191d20") if screen=="home" else Color("202325"))
-	if screen != "home" or not backdrop:
+	if screen != "home":
+		draw_rect(Rect2(Vector2.ZERO,size), Finish.DOCK if Finish.light else Color("202325"))
+		return
+	draw_rect(Rect2(Vector2.ZERO,size), Color("191d20"))
+	if not backdrop:
 		return
 	var span := minf(size.x*.73,layer.scale.x*878)
 	var height := span*backdrop.get_height()/backdrop.get_width()
@@ -107,6 +123,9 @@ func _draw() -> void:
 			if edge:
 				zone.position.y = frame.end.y-zone.size.y
 		draw_texture_rect(gradient,zone,false)
+	# The photograph and its captions keep the original dark studio background.
+	if Finish.light:
+		draw_rect(Rect2(0,0,roundf(layer.position.x + 380*layer.scale.x),size.y), Finish.WELL)
 
 func _place(node: Control, x: float, y: float, w: float, h: float) -> void:
 	layer.add_child(node)
@@ -159,10 +178,11 @@ func _key(id: String, title: String, action: Callable, x: float,y: float,w: floa
 	_place(b,x,y,w,h)
 	return b
 
-func _thumbnail(board: RefCounted, ring: bool, x: int, y: int, w: int, h: int) -> void:
+func _thumbnail(board: RefCounted, ring: bool, x: int, y: int, w: int, h: int) -> Plan:
 	var thumb := Plan.new()
 	thumb.setup(board,ring,w>250)
 	_place(thumb,x,y,w,h)
+	return thumb
 
 func _brand() -> void:
 	var mark := Control.new()
@@ -184,6 +204,7 @@ func show_page(id: String) -> void:
 	screen = id
 	queue_redraw()
 	if id=="home":
+		collection_tab = -1
 		_landing()
 	else:
 		_key("back","返回",go_back,32,32,118,46,"dock","back")
@@ -197,9 +218,16 @@ func show_page(id: String) -> void:
 				var content := Collection.new()
 				_place(content,48,162,1024,488)
 				content.request_kit.connect(unbox)
+				content.request_expansion.connect(expansion_requested.emit)
+				content.tab_selected.connect(func(tab: int): collection_tab = tab)
 				content.use_vehicle.connect(_select_vehicle)
-				content.setup(library.profile, library.has_kit(), id=="vehicles")
-	message_box = _label("",48,650,1024,15,Finish.ERROR)
+				content.setup(library.profile, library.has_kit(), id=="vehicles",collection_tab)
+				if library.profile_error:
+					content.disable_grants()
+	if id == "home":
+		message_box = _label("",408,650,650,15,Color("ff9380"))
+	else:
+		message_box = _label("",48,650,1024,15,Finish.ERROR)
 	if library.profile_error and not in_workshop:
 		warn("玩家资料异常，已暂停写入。请在加载游戏中查看可读的沙盘。")
 	if retry_create and id=="new":
@@ -244,7 +272,7 @@ func _select_vehicle() -> void:
 
 func _train(board: RefCounted) -> String:
 	if not board.on_rails():
-		return "未放车" if board.layout.tracks else "空桌"
+		return "未放车" if board.layout.tracks else ("仅景物" if board.layout.props else "空桌")
 	if board.at_end():
 		return "已到尽头 · 换向后发车"
 	if board.train.running:
@@ -270,8 +298,9 @@ func _landing() -> void:
 	_plate(57,y+123,265,1,Finish.LINE,Color.TRANSPARENT,0)
 	_key("vehicles","车辆仓库",show_page.bind("vehicles"),54,y+135,278,50,"dock","cars",18)
 	_key("collection","我的收藏",show_page.bind("collection"),54,y+188,278,50,"dock","collection",18)
-	_label("ALCO  RS-1",780,582,280,28,Finish.TEXT,Finish.DIGITS,true)
-	_label("C&NW    /    1066",790,625,270,17,Finish.AMBER,Finish.DIGITS,true)
+	_key("settings","设置",settings_requested.emit,54,y+241,278,50,"dock","settings",18)
+	_label("ALCO  RS-1",780,582,280,28,Color("fffefa"),Finish.DIGITS,true)
+	_label("C&NW    /    1066",790,625,270,17,Color("f4b458"),Finish.DIGITS,true)
 
 func _default_title() -> String:
 	var n := boards.size()+1
@@ -282,10 +311,16 @@ func _default_title() -> String:
 		n += 1
 	return "沙盘 %02d" % n
 
-func _choose(ring: bool, unlimited: bool) -> void:
-	oval = ring
-	creative = unlimited
+func _choose(layout: String, unlimited: bool) -> void:
+	initial = layout
+	creative = unlimited or initial=="maple"
 	show_page("new")
+
+func _pick_ground(id: String, preview: Plan) -> void:
+	ground = id
+	preview.ground = ground
+	for option in Ground.LABELS:
+		Ground.style_button(keys["ground_"+option],option,option==ground)
 
 func _new_board() -> void:
 	if draft.is_empty():
@@ -302,8 +337,13 @@ func _new_board() -> void:
 	input.add_theme_font_size_override("font_size",20)
 	input.add_theme_color_override("font_color",Finish.TEXT)
 	input.add_theme_color_override("caret_color",Finish.AMBER)
-	input.add_theme_color_override("selection_color",Color("876131"))
-	for state in ["normal","focus"]:
+	input.add_theme_color_override("font_selected_color",Finish.TEXT)
+	input.add_theme_color_override("font_placeholder_color",Finish.DIM)
+	input.add_theme_color_override("font_uneditable_color",Finish.DIM)
+	input.add_theme_color_override("clear_button_color",Finish.DIM)
+	input.add_theme_color_override("clear_button_color_pressed",Finish.AMBER)
+	input.add_theme_color_override("selection_color",Finish.GOLD if Finish.light else Color("876131"))
+	for state in ["normal","focus","read_only"]:
 		var style := Finish.surface(Finish.WELL,5,Finish.AMBER if state=="focus" else Finish.LINE)
 		style.content_margin_left = 16
 		style.content_margin_right = 12
@@ -311,25 +351,41 @@ func _new_board() -> void:
 	_place(input,48,216,442,52)
 	_label("初始布局",48,301,250,17,Finish.DIM)
 	_label("玩法",48,421,200,17,Finish.DIM)
-	var choices := [
-		["oval","M1-PC 环线",48,340,oval,true,creative],
-		["empty","空白桌面",276,340,not oval,false,creative],
-		["limited","套装模式",48,460,not creative,oval,false],
-		["creative","创意模式",276,460,creative,oval,true]]
-	for choice in choices:
-		_key(choice[0],choice[1],_choose.bind(choice[5],choice[6]),choice[2],choice[3],214,52,"ink" if choice[4] else "soft").disabled = retry_create
+	var sample := initial=="maple"
+	var layouts := {"oval":"M1-PC 环线","empty":"空白桌面","maple":"枫林环线"}
+	var x := 48
+	for id in layouts:
+		var button := _key(id,layouts[id],_choose.bind(id,creative),x,340,142,52,"ink" if initial==id else "soft")
+		button.disabled = retry_create
+		x += 150
+	_key("limited","套装模式",_choose.bind(initial,false),48,460,214,52,"soft" if creative else "ink").disabled = retry_create or sample
+	_key("creative","创意模式",_choose.bind(initial,true),276,460,214,52,"ink" if creative else "soft").disabled = retry_create
 	input.editable = not retry_create
-	_label("轨件可以无限使用，不会加入收藏。" if creative else "使用已收藏的零件，每张沙盘独立计算余量。",48,532,470,16,Finish.DIM)
+	var help := "轨件和景物不限量，不会加入收藏。" if creative else "使用已收藏的零件，每张沙盘独立计算余量。"
+	_label("枫林环线仅限创意模式，可自由改建。" if sample else help,48,532,470,16,Finish.DIM)
 	_plate(548,173,524,391,Finish.WELL,Finish.LINE)
-	_thumbnail(null,oval,575,188,470,272)
-	_label("M1-PC" if oval else "空白桌面",579,474,228,22,Finish.TEXT,strong)
-	_label("16 节   /   534.91 m" if oval else "0 节",788,479,248,16,Finish.AMBER,Finish.FONT,true)
-	_label("铺好环线后，将 RS-1 拖到轨道上。" if oval else "从第一节轨道开始，随时可以放车。",579,519,460,16,Finish.DIM)
+	var example: RefCounted = library.maple_loop() if sample else null
+	var count := "16 节   /   534.91 m" if initial=="oval" else "0 节"
+	var tip := "铺好环线后，将 RS-1 拖到轨道上。" if initial=="oval" else "从第一节轨道开始，随时可以放车。"
+	if example:
+		count = "%d 节   /   %.2f m" % [example.layout.tracks.size(),example.path.length]
+		tip = "5 块桌板拼成 U 形，按空格发车，按 C 跟车。"
+	var preview := _thumbnail(example,initial=="oval",575,188,470,272)
+	_label(layouts[initial],579,474,210,22,Finish.TEXT,strong)
+	_label(count,788,479,248,16,Finish.AMBER,Finish.FONT,true)
+	_label(tip,579,519,460,16,Finish.DIM)
+	_label("地表",48,603,68,17,Finish.DIM)
+	x = 124
+	for id in Ground.LABELS:
+		var button := _key("ground_"+id,Ground.LABELS[id],_pick_ground.bind(id,preview),x,590,116,52)
+		button.disabled = retry_create
+		x += 125
+	_pick_ground(ground,preview)
 	var needed: bool = not creative and not library.has_kit()
 	var action := "打开首盒" if needed else ("重试保存" if retry_create else "创建沙盘")
 	_key("create",action,_create,824,590,248,55,"gold","next",19).disabled = not library.profile_error.is_empty()
 	if using_vehicle:
-		_label("已选车辆    RS-1    /    C&NW 1066",48,602,582,17,Finish.AMBER)
+		_label("已选车辆    RS-1    /    C&NW 1066",548,109,524,17,Finish.AMBER,Finish.FONT,true)
 
 func _create() -> void:
 	draft = input.text.strip_edges()
@@ -340,7 +396,7 @@ func _create() -> void:
 	elif not creative and not library.has_kit():
 		unbox()
 	else:
-		create_requested.emit(draft,oval,creative,using_vehicle)
+		create_requested.emit(draft,initial,creative,using_vehicle,ground)
 
 func _kit() -> void:
 	_plate(48,165,487,393,Finish.WELL,Finish.LINE)
@@ -404,7 +460,7 @@ func _load_game() -> void:
 		_label(_date(item.stamp),248,y+50,270,15,Finish.DIM)
 		if board:
 			var mode := "创意" if board.creative else "套装"
-			_label("%s模式     /     %d 节" % [mode,board.layout.tracks.size()],580,y+12,312,17)
+			_label("%s模式   /   %s   /   %d 节" % [mode,Ground.LABELS[board.ground],board.layout.tracks.size()],580,y+12,312,17)
 		var state: String = WARN.get(item.status,"")
 		if not state and board:
 			state = _train(board)

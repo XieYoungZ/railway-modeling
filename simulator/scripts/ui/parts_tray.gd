@@ -1,21 +1,34 @@
 extends Control
 ## The tray browses the catalogue. Selection never reserves or places a piece.
 const DATA := preload("res://assets/tracks.json")
-const FONT := preload("res://assets/Label.otf")
-const TABS := ["首盒","直轨","弯轨","特殊"]
+const Style := preload("res://scripts/ui/dcc_style.gd")
+const Catalog := preload("res://scripts/construction/scenery_catalog.gd")
+const Art := preload("res://scripts/ui/scenery_art.gd")
+const FONT := Style.FONT
+const GROUPS := ["轨道","建筑与景物"]
+const TABS := [["首盒","直轨","弯轨","特殊件"],["车站","楼房","树木","小物件"]]
+const HOUSE := "M2 11l7-6 7 6M4 10v10h10V10M8 20v-6h3v6M16 4h5v16h-4m1-11h3m-3 5h3"
 const PER_PAGE := 6
 const GAP := 8.0
-const PANEL := Color("242829")
-const INK := Color("fffefa")
-const AMBER := Color("f4b458")
-const FOG := Color("c6c9c7")
-const SEAM := Color("525658")
-const SHADOW := Color("131517")
+var _seam: Color:
+	get: return Style.LINE if Style.light else Color("525658")
+var _shadow: Color:
+	get: return Color("d0cfc8") if Style.light else Color("131517")
+var _hover_fill: Color:
+	get: return Color("e1e1da") if Style.light else Color("383c3f")
 
 var app: Node
-var tab := 0
-var page := 0
-var groups := [[],[],[],[]]
+var group := 0
+var tab: int:
+	get: return _tabs[group]
+	set(value): _tabs[group] = value
+var page: int:
+	get: return _pages_by_tab[group][tab]
+	set(value): _pages_by_tab[group][tab] = value
+var _tabs := [0,0]
+var _pages_by_tab := [[0,0,0,0],[0,0,0,0]]
+var _catalogue := [[[],[],[],[]],Catalog.GROUPS]
+var _symbols := []
 var _hot := ""
 var _down := ""
 var _display := []
@@ -26,19 +39,21 @@ func setup(controller: Node) -> void:
 	mouse_force_pass_scroll_events = false
 	mouse_exited.connect(_release)
 	visibility_changed.connect(_release)
+	_symbols = [Style.icon(Style.SYMBOLS.build),Style.icon(HOUSE)]
+	var tracks: Array = _catalogue[0]
 	var kit: Dictionary = DATA.data.ovals["M1-PC"]
 	for code in ["S248PC",kit.curve] + kit.far_left_to_right + kit.near_left_to_right:
-		if code not in groups[0]:
-			groups[0].append(code)
+		if code not in tracks[0]:
+			tracks[0].append(code)
 	for code in DATA.data.pieces:
 		var spec: Dictionary = DATA.data.pieces[code]
 		var index := 2 if spec.kind == "curve" else (1 if spec.role == "standard" else 3)
-		groups[index].append(code)
+		tracks[index].append(code)
 
 func sync(width: float) -> void:
 	size = Vector2(width,154)
 	# The HUD also syncs during placement drags. Redraw only changed cards.
-	var state := [width,tab,page,app.part_code,app.session.creative,app.n_units]
+	var state := [width,group,tab,page,app.part_code,app.session.creative,app.n_units]
 	for code in _codes():
 		state.append(_available(code))
 	if state != _display:
@@ -46,32 +61,52 @@ func sync(width: float) -> void:
 		queue_redraw()
 
 func _codes() -> Array:
-	return groups[tab].slice(page*PER_PAGE,(page+1)*PER_PAGE)
+	return _catalogue[group][tab].slice(page*PER_PAGE,(page+1)*PER_PAGE)
+
+# Copying from the board should reveal the source without clearing the new tool.
+func reveal(code: String) -> void:
+	var target := 1 if Catalog.LABELS.has(code) else 0
+	var sections: Array = _catalogue[target]
+	var section: int = _tabs[target]
+	if code not in sections[section]:
+		section = sections.find_custom(func(row): return code in row)
+	if section >= 0:
+		group = target
+		tab = section
+		page = floori(sections[tab].find(code)/float(PER_PAGE))
+		sync(size.x)
 
 func _available(code: String) -> int:
 	var counts: Dictionary = app.session.path.get("counts",{})
 	return maxi(0,app.session.owned.get(code,0)-counts.get(code,0))
 
 func _pages() -> int:
-	return ceili(groups[tab].size()/float(PER_PAGE))
+	return ceili(_catalogue[group][tab].size()/float(PER_PAGE))
 
 func _span() -> float:
-	return minf(size.x-28,1080)
+	return size.x-28
+
+func _group_rect(index: int) -> Rect2:
+	return Rect2(14,4,88,38) if index == 0 else Rect2(106,4,134,38)
 
 func _tab_rect(index: int) -> Rect2:
-	return Rect2((size.x-_span())*0.5+index*86,7,82,32)
+	var stride := minf(90,(size.x-416)/4.0)
+	return Rect2(262+index*stride,6,stride-4,34)
 
 func _arrow(direction: int) -> Rect2:
-	return Rect2((size.x+_span())*0.5-(36 if direction>0 else 134),7,36,32)
+	return Rect2(size.x-14-(36 if direction>0 else 134),7,36,32)
 
 func _tile(index: int) -> Rect2:
 	var step := (_span()+GAP)/PER_PAGE
-	return Rect2((size.x-_span())*0.5+index*step,46,step-GAP,96)
+	return Rect2(14+index*step,46,step-GAP,96)
 
 # Viewport coordinates include the workshop's responsive HUD transform.
 func tile_center(code: String) -> Vector2:
 	var i := _codes().find(code)
 	return get_global_transform_with_canvas()*_tile(i).get_center() if i >= 0 else Vector2(-1,-1)
+
+func group_center(index: int) -> Vector2:
+	return get_global_transform_with_canvas()*_group_rect(index).get_center()
 
 func tab_center(index: int) -> Vector2:
 	return get_global_transform_with_canvas()*_tab_rect(index).get_center()
@@ -80,9 +115,12 @@ func page_center(direction: int) -> Vector2:
 	return get_global_transform_with_canvas()*_arrow(direction).get_center()
 
 func _hit(at: Vector2) -> String:
-	for i in TABS.size():
+	for i in GROUPS.size():
+		if _group_rect(i).has_point(at):
+			return GROUPS[i]
+	for i in TABS[group].size():
 		if _tab_rect(i).has_point(at):
-			return TABS[i]
+			return TABS[group][i]
 	if page > 0 and _arrow(-1).has_point(at):
 		return "prev"
 	if page+1 < _pages() and _arrow(1).has_point(at):
@@ -128,13 +166,17 @@ func _gui_input(event: InputEvent) -> void:
 		_:
 			return
 	_down = ""
-	if target in TABS:
-		tab = TABS.find(target)
-		page = 0
+	var before := [group,tab,page]
+	if target in GROUPS:
+		group = GROUPS.find(target)
+	elif target in TABS[group]:
+		tab = TABS[group].find(target)
 	elif target in ["prev","next"]:
 		page = clampi(page+(-1 if target == "prev" else 1),0,_pages()-1)
 	elif target:
 		app.pick_part(target)
+	if before != [group,tab,page]:
+		app.clear_selection()
 	_hover(_hit(event.position))
 	sync(size.x)
 	queue_redraw()
@@ -153,37 +195,57 @@ func _label(rect: Rect2, baseline: float, text: String, px: int, ink: Color, ali
 func _draw() -> void:
 	if not app:
 		return
-	draw_rect(Rect2(Vector2.ZERO,size),PANEL)
-	draw_rect(Rect2(0,0,size.x,1),SHADOW)
-	draw_rect(Rect2(0,1,size.x,1),SEAM)
-	for i in TABS.size():
-		var rect := _tab_rect(i)
-		var active := i == tab
-		if _hot == TABS[i]:
-			_plate(rect,SHADOW if _down == _hot else Color("383c3f"),SEAM)
-		if i:
-			draw_rect(Rect2(rect.position+Vector2(-3,6),Vector2(1,20)),Color("414446"))
+	draw_rect(Rect2(Vector2.ZERO,size),Style.CASE)
+	draw_rect(Rect2(0,0,size.x,1),_shadow)
+	draw_rect(Rect2(0,1,size.x,1),_seam)
+	for i in GROUPS.size():
+		var rect := _group_rect(i)
+		var active := i == group
+		var tint := Style.AMBER if active else Style.DIM
+		if _hot == GROUPS[i]:
+			_plate(rect,_shadow if _down == _hot else _hover_fill,_seam)
 		if active:
-			draw_rect(Rect2(rect.position+Vector2(8,31),Vector2(rect.size.x-16,2)),AMBER)
-		_label(rect,22,"%s  %d" % [TABS[i],groups[i].size()],15,AMBER if active else INK)
-	var right := (size.x+_span())*0.5
+			draw_rect(Rect2(rect.position+Vector2(6,35),Vector2(rect.size.x-12,3)),Style.AMBER)
+		draw_texture_rect(_symbols[i],Rect2(rect.position+Vector2(11,9),Vector2(20,20)),false,tint)
+		_label(rect.grow_side(SIDE_LEFT,-38),25,GROUPS[i],16,tint,HORIZONTAL_ALIGNMENT_LEFT)
+	draw_rect(Rect2(250,11,1,24),_seam)
+	for i in TABS[group].size():
+		var rect := _tab_rect(i)
+		var title: String = TABS[group][i]
+		if i == tab or _hot == title:
+			var active := Color("d5d6ce") if Style.light else Color("43494c")
+			var fill := active if i == tab else _hover_fill
+			_plate(rect,_shadow if _down == title else fill,_seam if i == tab else fill)
+		_label(rect,23,title,16,Style.TEXT if i == tab else Style.DIM)
 	if _pages() > 1:
-		_label(Rect2(right-232,7,86,32),21,"滚轮翻页",14,FOG)
-	_label(Rect2(right-98,7,62,32),21,"%d / %d" % [page+1,_pages()],14,INK)
+		_pager()
+	var codes := _codes()
+	for i in codes.size():
+		_card(_tile(i),codes[i])
+
+func _pager() -> void:
+	var right := size.x-14
+	if right-232 > _tab_rect(3).end.x:
+		_label(Rect2(right-232,7,86,32),21,"滚轮翻页",14,Style.DIM)
+	_label(Rect2(right-98,7,62,32),21,"%d / %d" % [page+1,_pages()],14,Style.TEXT)
 	for direction in [-1,1]:
 		var enabled: bool = page+direction >= 0 and page+direction < _pages()
 		var target := "prev" if direction < 0 else "next"
 		var rect := _arrow(direction)
-		var fill := Color("3b3e42") if enabled else Color("202325")
-		if _hot == target:
-			fill = SHADOW if _down == target else Color("515457")
-		_plate(rect,fill,SEAM if enabled else Color("373b3e"))
+		var fill := Style.WELL if Style.light else Color("3b3e42")
+		var edge := _seam
+		var ink := Style.TEXT
+		if not enabled:
+			fill = Style.CASE if Style.light else Color("202325")
+			edge = _shadow if Style.light else Color("373b3e")
+			ink = Style.DISABLED if Style.light else Color("686c70")
+		elif _hot == target:
+			var hover := _hover_fill if Style.light else Color("515457")
+			fill = _shadow if _down == target else hover
+		_plate(rect,fill,edge)
 		var mid := rect.get_center()
 		for side in [-1,1]:
-			draw_line(mid+Vector2(-3*direction,6*side),mid+Vector2(3*direction,0),INK if enabled else Color("686c70"),2,true)
-	var codes := _codes()
-	for i in codes.size():
-		_card(_tile(i),codes[i])
+			draw_line(mid+Vector2(-3*direction,6*side),mid+Vector2(3*direction,0),ink,2,true)
 
 func _measure(spec: Dictionary) -> String:
 	if spec.kind == "curve":
@@ -194,38 +256,49 @@ func _measure(spec: Dictionary) -> String:
 
 func _card(rect: Rect2, code: String) -> void:
 	var selected: bool = code == app.part_code
-	var bg := Color("37352d") if selected else Color("2b2e30")
-	var edge := AMBER if selected else SEAM
+	var bg := Style.WELL if Style.light else Color("2b2e30")
+	if selected:
+		bg = Color("fff0d3") if Style.light else Color("37352d")
+	var edge := Style.AMBER if selected else _seam
 	if _hot == code:
-		bg = bg.lightened(0.075)
+		bg = bg.darkened(0.035) if Style.light else bg.lightened(0.075)
 		if not selected:
-			edge = Color("83878b")
+			edge = Style.DIM if Style.light else Color("83878b")
 	if _down == code:
-		bg = bg.darkened(0.18)
-	_plate(Rect2(rect.position+Vector2(0,2),rect.size),SHADOW,SHADOW)
+		bg = bg.darkened(0.08 if Style.light else 0.18)
+	_plate(Rect2(rect.position+Vector2(0,2),rect.size),_shadow,_shadow)
 	_plate(rect,bg,edge,2 if selected else 1)
 	if not selected:
 		draw_rect(Rect2(rect.position+Vector2(5,1),Vector2(rect.size.x-10,1)),Color("ffffff14"))
 	var tight := rect.size.x < 129
 	var pad := 6 if tight else 9
+	var scenery := Catalog.LABELS.has(code)
 	var count := _available(code)
 	var note := "无限" if app.session.creative else "×%d" % count
+	if scenery and not app.session.creative and code != Catalog.BENCH:
+		note = "创意"
 	var qty_px := 12 if tight else 14
 	var width := FONT.get_string_size(note,HORIZONTAL_ALIGNMENT_LEFT,-1,qty_px).x+6
 	var badge := Rect2(rect.end.x-pad-width,rect.position.y+6,width,20)
 	if selected:
-		_plate(badge,AMBER,AMBER)
-	var dim := Color("a9acae") if not count and not app.session.creative else FOG
-	_label(badge,15,note,qty_px,SHADOW if selected else dim)
+		_plate(badge,Style.GOLD,Style.GOLD)
+	var dim := Style.DIM
+	if not count and not app.session.creative:
+		dim = Color("656962") if Style.light else Color("a9acae")
+	_label(badge,15,note,qty_px,Style.ON_GOLD if selected else dim)
+	if scenery:
+		Art.draw(self,rect.get_center()+Vector2(0,-7),rect.size.x,code)
+		_label(rect,86,Catalog.LABELS[code],16,Style.AMBER if selected else Style.TEXT)
+		return
 	# At 708 px the longest SKU shares a 106 px card with the quantity.
 	var title := Rect2(rect.position+Vector2(pad,0),Vector2(rect.size.x-2*pad-width-2,26))
 	var px := 14 if tight else 16
 	while px > 11 and FONT.get_string_size(code,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x > title.size.x:
 		px -= 1
-	_label(title,21,code,px,INK,HORIZONTAL_ALIGNMENT_LEFT)
+	_label(title,21,code,px,Style.TEXT,HORIZONTAL_ALIGNMENT_LEFT)
 	var spec: Dictionary = DATA.data.pieces[code]
 	_icon(rect.get_center(),rect.size.x,code,spec)
-	_label(rect.grow(-pad),85-pad,_measure(spec),14,FOG,HORIZONTAL_ALIGNMENT_LEFT)
+	_label(rect.grow(-pad),85-pad,_measure(spec),14,Style.DIM,HORIZONTAL_ALIGNMENT_LEFT)
 
 # All layers share the same oblique projection, including the joint at either
 # end. Compress lengths to keep short pieces readable at the smallest scale.
@@ -301,4 +374,4 @@ func _feeder() -> void:
 	draw_line(Vector2(1,15),Vector2(1,22),Color("f1ede2"),2,true)
 	draw_rect(Rect2(-7,7,14,8),Color("383c40"))
 	draw_rect(Rect2(-5,12,10,6),Color("a76821"))
-	draw_rect(Rect2(-5,13,10,3),AMBER)
+	draw_rect(Rect2(-5,13,10,3),Color("f4b458"))

@@ -1,7 +1,8 @@
 extends RefCounted
-## One board, one optional R24. History holds layouts;
-## driving state, camera and the shared collection are outside edit history.
+## One modular layout, one optional R24. History holds layouts;
+## driving state, camera, ground and the shared collection are outside edit history.
 const Layout := preload("res://scripts/construction/layout.gd")
+const Boards := preload("res://scripts/construction/baseboards.gd")
 const Clearance := preload("res://scripts/construction/track_clearance.gd")
 const Example := preload("res://scripts/construction/network_example.gd")
 const Profile := preload("res://scripts/construction/player_profile.gd")
@@ -13,11 +14,17 @@ const STOCK := Save.STOCK
 const BRAKE_MPS2 := 6.0
 const END_EPS_M := 1e-8
 const CONTENT_REVISION := "pp05b-network.1"
+const SCENERY_REVISION := "ux07-scenery.1"
+const BOARD_REVISION := "bb01-boards.1"
+const GROUND_REVISION := "bb02-ground.1"
+const GROUNDS := ["maple","grass","desert"]
+const MIN_BOARD_ZOOM := 0.035
 
 var profile: Profile
 var owned: Dictionary:
 	get: return profile.owned
 var creative := false
+var ground := "maple"
 var layout := {}
 var train := {}
 var view := {}
@@ -25,15 +32,36 @@ var path := {} # derived network, plus the active train route
 var revision := 0
 var past: Array[Dictionary] = []
 var future: Array[Dictionary] = []
-var _track_roots := {}
+var _reserved_roots := {}
 var _next_track := 1
+var _next_prop := 1
 
 func _init(player: Profile = null) -> void:
 	profile = player if player != null else Profile.new()
 
+static func _legacy_props(props: Dictionary) -> bool:
+	return props.is_empty() or (props.size() == 1 and props.get("bench1") is Dictionary \
+		and is_same(props.bench1.get("code"),Layout.BENCH))
+
 func snapshot() -> Dictionary:
-	return {"schema":3,"track_schema":Route.DATA.data.schema_version,"content_revision":CONTENT_REVISION,
-		"creative":creative,"layout":layout,"train":train,"view":view}.duplicate(true)
+	# Use the earliest compatible reader. An older version must identify
+	# unsupported content as newer instead of recovering a stale backup.
+	var content := CONTENT_REVISION if _legacy_props(layout.get("props",{})) else SCENERY_REVISION
+	if layout.has("boards"):
+		content = BOARD_REVISION
+	var data := {"schema":3,"track_schema":Route.DATA.data.schema_version,"content_revision":content,
+		"creative":creative,"layout":layout,"train":train,"view":view}
+	if ground != "maple":
+		data.content_revision = GROUND_REVISION
+		data["ground"] = ground
+	return data.duplicate(true)
+
+# Switching surface materials keeps the current build preview valid.
+func set_ground(value: String) -> String:
+	if value not in GROUNDS:
+		return "ground"
+	ground = value
+	return ""
 
 func new_game(blank := false, unlimited := false) -> void:
 	var route := Route.new()
@@ -93,11 +121,16 @@ func set_creative(value: bool) -> String:
 func next_track_id() -> String:
 	return "rail%04d" % _next_track
 
-func _remember_tracks() -> void:
-	for id in layout.tracks:
-		_track_roots[id.get_slice(".",0)] = true
-	while _track_roots.has(next_track_id()):
+func next_prop_id() -> String:
+	return "prop%04d" % _next_prop
+
+func _remember_ids() -> void:
+	for id in layout.tracks.keys() + layout.props.keys():
+		_reserved_roots[id.get_slice(".",0)] = true
+	while _reserved_roots.has(next_track_id()):
 		_next_track += 1
+	while _reserved_roots.has(next_prop_id()):
+		_next_prop += 1
 
 static func _valid_train(t: Dictionary, network: Dictionary) -> bool:
 	return t.size() == 9 and is_same(t.get("id"),"train1") and is_same(t.get("vehicle"),"rs1") \
@@ -107,12 +140,15 @@ static func _valid_train(t: Dictionary, network: Dictionary) -> bool:
 		and t.get("running") is bool and (not t.running or t.speed > 0) and t.get("anchor") is Dictionary \
 		and ((t.anchor.is_empty() and not t.running) or Layout.valid_anchor(network,t.anchor))
 
-static func _valid_view(v: Dictionary) -> bool:
+static func _valid_view(v: Dictionary, multi_board := false) -> bool:
 	if not (v.get("focus") is Array and v.focus.size() == 3 and v.focus.all(Layout.number)):
 		return false
-	return v.size() == 7 and Vector3(v.focus[0],v.focus[1],v.focus[2]).is_finite() \
+	if v.has("fit_all") and (not multi_board or not v.fit_all is bool):
+		return false
+	return v.size() == (8 if v.has("fit_all") else 7) and Vector3(v.focus[0],v.focus[1],v.focus[2]).is_finite() \
 		and Layout.number(v.get("yaw")) and Layout.number(v.get("tilt")) and v.tilt >= 0.13 \
-		and v.tilt <= 1.56 and Layout.number(v.get("zoom")) and v.zoom >= 0.76 and v.zoom <= 12 \
+		and v.tilt <= 1.56 and Layout.number(v.get("zoom")) \
+		and v.zoom >= (MIN_BOARD_ZOOM if multi_board else 0.76) and v.zoom <= 12 \
 		and v.get("following") is bool and v.get("muted") is bool and v.get("n_units") is bool
 
 func import_v2(raw: Dictionary) -> String:
@@ -133,17 +169,28 @@ func import_v2(raw: Dictionary) -> String:
 
 func restore(raw: Variant) -> String:
 	if not raw is Dictionary or not Layout.number(raw.get("schema")) or raw.schema != 3 \
-			or not is_same(raw.get("content_revision"),CONTENT_REVISION) \
+			or raw.get("content_revision") not in [CONTENT_REVISION,SCENERY_REVISION,BOARD_REVISION,GROUND_REVISION] \
 			or not Layout.number(raw.get("track_schema")) or raw.track_schema != Route.DATA.data.schema_version:
 		return "version"
-	if raw.size() != 7 or not raw.get("creative") is bool or not raw.get("layout") is Dictionary \
+	var themed: bool = raw.content_revision == GROUND_REVISION
+	if themed:
+		if not raw.get("ground") is String or raw.ground == "maple" or raw.ground not in GROUNDS:
+			return "ground"
+	elif raw.has("ground"):
+		return "ground"
+	if raw.size() != (8 if themed else 7) or not raw.get("creative") is bool or not raw.get("layout") is Dictionary \
 			or not raw.get("view") is Dictionary or not raw.get("train") is Dictionary \
 			or not raw.train.get("anchor") is Dictionary:
 		return "structure"
+	if not themed and raw.layout.has("boards") != (raw.content_revision == BOARD_REVISION):
+		return "structure"
+	if raw.content_revision == CONTENT_REVISION and raw.layout.get("props") is Dictionary \
+			and not _legacy_props(raw.layout.props):
+		return "prop"
 	var network := Layout.compile_network(raw.layout,owned,raw.creative,raw.train.anchor)
 	if network.error:
 		return network.error
-	return _install(raw.layout,raw.train,raw.view,network,raw.creative)
+	return _install(raw.layout,raw.train,raw.view,network,raw.creative,raw.get("ground","maple"))
 
 # Keep the original M1-PC deployment point independent of wheel odometry.
 static func home_m(route: Route) -> float:
@@ -175,8 +222,10 @@ static func _bind(network: Dictionary, a: Dictionary, running := false) -> bool:
 	network.route = route
 	return true
 
-func _install(base: Dictionary, t: Dictionary, camera: Dictionary, network: Dictionary, unlimited: bool) -> String:
-	if not _valid_train(t,network) or not _valid_view(camera) or (camera.following and t.anchor.is_empty()) \
+func _install(base: Dictionary, t: Dictionary, camera: Dictionary, network: Dictionary,
+		unlimited: bool, surface := "maple") -> String:
+	if not _valid_train(t,network) or not _valid_view(camera,base.has("boards")) \
+			or (camera.following and t.anchor.is_empty()) \
 			or not _bind(network,t.anchor,t.running):
 		return "state"
 	layout = base.duplicate(true)
@@ -187,11 +236,13 @@ func _install(base: Dictionary, t: Dictionary, camera: Dictionary, network: Dict
 	if train.running and at_end():
 		train.running = false
 	creative = unlimited
+	ground = surface
 	past.clear()
 	future.clear()
-	_track_roots.clear()
+	_reserved_roots.clear()
 	_next_track = 1
-	_remember_tracks()
+	_next_prop = 1
+	_remember_ids()
 	revision += 1
 	return ""
 
@@ -379,16 +430,23 @@ static func _place(candidate: Dictionary, intent: Dictionary) -> String:
 
 # Placement commands carry solved world poses and explicit connections.
 # Cursor projection and snap candidate choice belong to the construction UI.
-func _plan(intent: Variant) -> Dictionary:
+func _plan(intent: Variant, preview_only := false) -> Dictionary:
 	if layout.is_empty() or not intent is Dictionary or not intent.get("action") is String:
 		return {"error":"intent"}
 	var candidate := layout.duplicate(true)
 	var id: Variant = intent.get("id")
-	if intent.action in ["split","merge","place","move","remove"] and not Layout.valid_id(id):
+	if intent.action in ["split","merge","place","move","remove","place_prop","move_prop","remove_prop"] \
+			and not Layout.valid_id(id):
 		return {"error":"target"}
 	if on_rails() and intent.action in ["place","move","remove","clear","kit","example","disconnect"]:
 		return {"error":"park"}
 	match intent.action:
+		"add_board","remove_board":
+			if not intent.get("cell") is Vector2i:
+				return {"error":"board_target"}
+			var failure := Boards.change(candidate,intent.cell,intent.action == "add_board")
+			if failure:
+				return {"error":failure}
 		"split","merge":
 			var failure := _replace(candidate,id,intent.action == "split")
 			if failure:
@@ -420,6 +478,21 @@ func _plan(intent: Variant) -> Dictionary:
 			var route := Route.new()
 			route.build()
 			candidate = Layout.from_kit(route)
+		"place_prop","move_prop":
+			var moving: bool = intent.action == "move_prop"
+			if candidate.props.has(id) != moving or candidate.tracks.has(id) or not intent.get("piece") is Dictionary:
+				return {"error":"target"}
+			if moving and not is_same(intent.piece.get("code"),candidate.props[id].code):
+				return {"error":"target"}
+			candidate.props[id] = intent.piece.duplicate()
+			# A creative prop ghost changes no rails, train or limited stock.
+			# Recheck the complete candidate on commit, history and load.
+			if preview_only and creative:
+				var why := Layout.prop_error(id,intent.piece,path.by_id,path.prop_bins,false,path.boards)
+				return {"error":why} if why else {"error":"","candidate":candidate}
+		"remove_prop":
+			if not candidate.props.erase(id):
+				return {"error":"target"}
 		"bench":
 			var p: Variant = intent.get("pose")
 			if not p is Dictionary:
@@ -430,7 +503,12 @@ func _plan(intent: Variant) -> Dictionary:
 				return {"error":"target"}
 		_:
 			return {"error":"intent"}
+	# Whole-layout recipes replace the contents, never the table beneath them.
+	if intent.action in ["clear","example","kit"] and layout.has("boards"):
+		candidate["boards"] = layout.boards.duplicate(true)
 	var network := _check(candidate)
+	if intent.action == "remove_board" and network.error in ["pose","bounds","prop"]:
+		return {"error":"board_occupied"}
 	if network.error:
 		return network
 	if intent.action in ["place","move"] and Clearance.conflicts(network,id):
@@ -438,7 +516,7 @@ func _plan(intent: Variant) -> Dictionary:
 	return {"error":"","candidate":candidate,"path":network}
 
 func preview(intent: Variant) -> Dictionary:
-	var plan := _plan(intent)
+	var plan := _plan(intent,true)
 	if plan.error:
 		return plan
 	var request := {"error":"","revision":revision,"intent":intent.duplicate(true),"ghost":plan.candidate}
@@ -446,6 +524,15 @@ func preview(intent: Variant) -> Dictionary:
 		var component: int = plan.path.by_id[intent.id].component
 		request["closed"] = plan.path.routes[component].closed
 	return request
+
+func _accept_edit(candidate: Dictionary, network: Dictionary) -> void:
+	layout = candidate
+	path = network
+	# Removing the last extension must leave a readable legacy camera state.
+	if not layout.has("boards"):
+		view.erase("fit_all")
+		view.zoom = maxf(view.zoom,0.76)
+	revision += 1
 
 func commit(request: Variant) -> String:
 	if not request is Dictionary or not Layout.number(request.get("revision")) \
@@ -457,10 +544,8 @@ func commit(request: Variant) -> String:
 		return plan.error
 	past.append(layout)
 	future.clear()
-	layout = plan.candidate
-	path = plan.path
-	_remember_tracks()
-	revision += 1
+	_accept_edit(plan.candidate,plan.path)
+	_remember_ids()
 	return ""
 
 func history(redo := false) -> String:
@@ -472,7 +557,5 @@ func history(redo := false) -> String:
 	if loop.error:
 		return loop.error
 	destination.append(layout)
-	layout = source.pop_back()
-	path = loop
-	revision += 1
+	_accept_edit(source.pop_back(),loop)
 	return ""

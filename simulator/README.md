@@ -1,4 +1,4 @@
-# Railway Simulator · 沙盘工坊 · 0.4.0-pp06.1
+# Railway Simulator · 沙盘工坊 · 0.4.4-bb02.1
 
 这是独立的 Godot 4.7.2 标准版工程。启动 [railway.tscn](scenes/railway.tscn) 进入主页，从「新游戏」「继续游戏」或「加载游戏」打开一张[沙盘](scenes/workshop.tscn)。保留首盒预设、RS-1 行车和 GD04 机械展示台。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
@@ -12,7 +12,12 @@
 
 1. 主页选 **新游戏**，输入名称，保留默认的 **M1-PC 环线** 和 **套装模式**。首次使用套装时选 **打开首盒 → 确认领取**，再点 **创建沙盘**。
 2. 16 节轨道已经铺好。把游戏赠车 RS-1 从车卡拖到轨道上，按 F 可翻转，松手放车。空格启停，C 跟车。也可新建空白桌面自行拼轨，或点「首盒试车」一键铺轨并放车。
-3. 从 **菜单 → 保存并返回主页** 换盘。「车辆仓库」可先选车再选盘。「我的收藏」显示全局持有量，套装模式下每盘独立扣除已用件。创意模式轨件不限量。
+3. 从 **菜单 → 保存并返回主页** 换盘。「车辆仓库」可先选车再选盘。「我的收藏」显示全局持有量，套装模式下每盘独立扣除已用件。创意模式下可连续摆放 33 种轨件和 6 种景物。
+4. 点 **建造 → 建筑与景物**，按车站、楼房、树木和小物件选件。按 Esc 清空手中工具后可点选或拖动物件。整盘操作移到 **菜单 → 沙盘管理**。
+5. 在 **建造 → 桌板** 或 **菜单 → 沙盘管理 → 桌板** 中从四边接板。**新游戏 → 枫林环线** 可直接试跑五板 U 形线路。详见[扩建桌面](../docs/play/README.md#baseboards)。
+6. 新游戏能选枫木、草原或沙漠。可在 **建造 → 桌板** 或 **菜单 → 沙盘管理 → 地表** 中随时[更换地表](../docs/play/README.md#ground)，按当前沙盘独立保存。
+
+在主页或 **菜单 → 设置** 打开[画面设置](../docs/play/README.md#settings)，可在深色与浅色间切换。桌面版可调窗口、全屏、窗口分辨率、画质和垂直同步，网页版提供画质和 3D 渲染比例。设备偏好保存到 `user://display_settings.json`，各沙盘共用。
 
 共享收藏保存在 `user://player_profile.json`，新盘分别使用 `user://board_<id>.json`，旧盘沿用 `user://network.json`。保存失败时保留当前沙盘。请在升级前[备份整个存档目录](../docs/play/README.md#save)，旧档迁移与库存规则见[存储说明](../docs/development/ARCHITECTURE.md#profile)。
 
@@ -136,7 +141,7 @@ FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene
 ```sh
 mkdir -p build
 godot --headless --export-release Web build/index.html
-python3 offline.py build build/Railway_PP06.html
+python3 offline.py build build/Railway_BB02.html
 ```
 
 模型与涂装沿用原项目资产。Godot 遵循 [MIT 许可](assets/Godot-LICENSE.txt)，依赖许可见 [Godot notices](https://godotengine.org/license/)。中文界面使用 Noto Sans CJK SC 的字形子集，见 [SIL OFL](assets/OFL.txt)。扩展界面文案时需同步补充 assets/glyphs.txt 与 Label.otf。
@@ -146,7 +151,7 @@ python3 offline.py build build/Railway_PP06.html
 按上文导入工程。安装与 Godot 4.7.2 标准版匹配的 Windows x86_64 导出模板，使用 Python 3.11 或更新版本运行 [打包脚本](../tools/build_pp05.py)。下例从 simulator 目录执行，第一个参数指向官方发布模板。脚本验证哈希、导出入口、运行资源、模板及 ZIP 完整性。Godot 回读检查不覆盖 Windows 真机与安全验收。
 
 ```sh
-python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/pp06
+python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/ux07
 ```
 
-历史 GD04 使用内嵌资源的单文件 EXE。当前版本需将 Railway_PP06.exe 和 Railway_PP06.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。
+历史 GD04 使用内嵌资源的单文件 EXE。当前版本需将 Railway_BB02.exe 和 Railway_BB02.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。

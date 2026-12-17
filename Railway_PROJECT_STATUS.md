@@ -1,6 +1,8 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-17 · [铁路沙盘 0.4.0-pp06.1](docs/play/README.md)**　[v0.4.0 Alpha 1](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.4.0-alpha.1) 已发布。启动进入主页，按沙盘单独存档，所有沙盘共享收藏。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
+**2026-12-17 · [BB02 桌板地表](docs/play/README.md#ground) · 0.4.4-bb02.1**　每盘可选枫木、草原或沙漠，在 [BB01 枫林环线](docs/play/README.md#baseboards) 上可直接比较。包含玩家已确认的 [H6 画面与配色](docs/play/README.md#settings)和 [UX07 底部零件盒](docs/play/README.md#scenery)。main 源码版，未另发 Release。详见第 4 节。
+
+**2026-12-17 · 铁路沙盘 0.4.0-pp06.1**　[v0.4.0 Alpha 1](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.4.0-alpha.1) 已发布。启动进入主页，按沙盘单独存档，所有沙盘共享收藏。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
@@ -14,7 +16,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 主线 | 0.4.0-pp06.1 · 主页、多存档、首盒、零件收藏和单车仓库 | [PP06 操作](docs/play/README.md) · v0.4.0 Alpha 1 |
+| Railway Simulator 主线 | 0.4.4-bb02.1 · 三种地表、可扩展桌板、枫林环线、画面设置、深浅配色、底部零件盒 | [BB02 操作](docs/play/README.md#ground) · main 源码版 |
+| Railway Simulator 公开版 | 0.4.0-pp06.1 · 主页、多存档、首盒、零件收藏和单车仓库 | [PP06 操作](https://github.com/XieYoungZ/railway-modeling/blob/7ca08ab822069bbc4556ebed68652cb71b45729a/docs/play/README.md) · v0.4.0 Alpha 1 |
 | Railway Simulator 回退点 | 0.3.2-ui02.1 · 掌上 DCC、底栏、托盘和首盒试车 | `5a7f4fe` · 玩家已确认 |
 | Railway Simulator 首盒回退点 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
@@ -110,6 +113,31 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ## 4. Current Work in Progress ｜ 当前状态
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
+### BB02 · 枫木、草原与沙漠 Checkpoint · 2026-12-17
+
+- 在「新游戏」「建造 → 桌板」与「菜单 → 沙盘管理 → 地表」点选，整张沙盘独立保存。行车时保留列车位置与速度、镜头和景物。接板后图案跨缝延续，保留外缘木框。加载列表缩略图与文字反映地表。
+- [实现](docs/development/ARCHITECTURE.md#ground)共用板体材质和轨面高度。枫木保留先前的主档格式。草原与沙漠使用 `bb02-ground.1`，切回枫木后旧版仍可能因备份含新地表而只读。回退需[先备份并恢复整个目录](docs/play/README.md#save)。地表独立于建造撤销记录，暂不支持局部涂绘或地形起伏。
+- [验证摘要](docs/planning/ROADMAP.md#verification)记录平台、相机、读档和行车检查。上一试玩版为 0.4.3-bb01.1，Git 基线 `7ca08ab` 为 PP06。UX07 至 BB02 作为一批提交至 main，公开下载继续使用 Alpha 1。玩家试玩、Windows 实机和 Defender 待验。后续见[路线图 VS01](docs/planning/ROADMAP.md#preproduction)。
+
+### BB01 · 可扩展桌板与枫林环线 Checkpoint · 2026-12-17
+
+- 从「建造 → 桌板」或「菜单 → 沙盘管理 → 桌板」进入。每块 242 × 132 m，暂定每盘最多 16 块。允许跨缝铺轨和摆景，初始板、被占用的板和拆掉会切断连接的板受保护。行车中可接板、拆空板、撤销和重做。
+- 原坐标不变。旧档按原点单板恢复，多板写入 `layout.boards` 和 `bb01-boards.1`。已修正桌板键类型导致的存档失败，保存全景偏好 `view.fit_all`，读档时按实际窗口重新取景。H6 及更早版本无法加载多板，回退请使用[升级前备份](docs/play/README.md#save)。桌板页与普通沙盘共用网页保存状态，等「写入中」消失再刷新或关闭。
+- M1-PC 仍为默认。新游戏另有创意模式的「枫林环线」，每次从 `simulator/assets/maple_loop.json` 创建独立副本。五块板、54 节轨道、261 件景物，RS-1 已在车站等候。模板不含玩家存档。
+- [验证摘要](docs/planning/ROADMAP.md#verification)记录了接缝、行车、存档、示例和五种窗口的检查。玩家试玩、Windows 实机与 Defender 待验。上一试玩版为 0.4.2-h6.1，Git 基线 `7ca08ab` 为 PP06。UX07、H6、BB01 留在本地工作区，未提交、未推送、未发版。下一项见[路线图 BB02](docs/planning/ROADMAP.md#preproduction)。
+
+### H6 · 设备画面设置和浅色界面 Checkpoint · 2026-12-17
+
+- 按玩家要求仅改变配色，沿用掌上 DCC 的布局和操作。深色仍为默认，浅色使用暖白与浅灰。主页和盘内菜单共用同一设置面板，打开时暂停，关闭后恢复。
+- [画面偏好](docs/development/ARCHITECTURE.md#display)与玩家资料及单盘存档分离。桌面支持三档画质、全屏、窗口尺寸和垂直同步。网页提供三档画质和 3D 渲染比例。超时或取消会还原显示。
+- [检查摘要](docs/planning/ROADMAP.md#verification)涵盖实际窗口和网页持久化。Windows 实机、Defender、垂直同步实效和玩家配色反馈待验。本轮未提交、未推送、未发版。上一版试玩包为 0.4.1-ux07.1，Git 基线 `7ca08ab` 仍为 PP06，不能用它单独回退到 UX07。后续按[路线图](docs/planning/ROADMAP.md#preproduction)推进 BB01。
+
+### UX07a–d · 底部零件盒 Checkpoint · 2026-12-17
+
+- 采用玩家选定的底部零件盒，沿用掌上 DCC。轨道与建筑景物共用选择、移动、复制和连续摆放。选中可换直轨才出现换轨操作，右击取消，右拖平移。整盘操作移至「菜单 → 沙盘管理」。
+- 站房、两层住宅、雪松、路灯和木栅栏暂供创意模式布景。套装仍可领取两节 S124PC 和一张长椅。新景物保存时写入 `ux07-scenery.1`，Alpha 1 无法打开此类沙盘。[回退前先备份整个存档目录](docs/play/README.md#save)。
+- [验证记录](docs/planning/ROADMAP.md#verification)包含五种窗口、闭环、行车、布景和浏览器持久化。本轮基于 `7ca08ab` 在本地开发，未推送、未发版。Windows 实机、Defender 和玩家手感待验。下轮建议先做 H6 全局画面设置，UX07e 搜索与 UX07f 批量编辑分开安排。
 
 ### REL01 · 首个多沙盘 Alpha 发布 Checkpoint · 2026-12-17
 
@@ -455,9 +483,9 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ## 9. TODO ｜ 持续更新的任务清单
 
-- [Simulator 开发顺序和验收场景](docs/planning/ROADMAP.md#preproduction)已列出 REL01、H6 画面设置、BB01–02、VS01–03、编组与道岔。已完成的验证见[测试摘要](docs/planning/ROADMAP.md#verification)。
+- [Simulator 开发顺序和验收场景](docs/planning/ROADMAP.md#preproduction)已列出 REL01、H6 画面设置、BB01–02、VS01–03、编组与道岔。另见[底部零件盒和批量编辑](docs/planning/ROADMAP.md#ux)。已完成的验证见[测试摘要](docs/planning/ROADMAP.md#verification)。
 - [建模、Viewer 与 Studio 任务清单](docs/planning/BACKLOG.md)保留既有编号、完成记录、更新规则和暂缓项。修改对应产品时在原表更新。
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[近期计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。当前版本为 v0.4.0 Alpha 1（PP06），UI02 回退点为 5a7f4fe。先报告状态，再按用户指定范围继续。玩家选择 B + C，已确认 UX01–UX04 的 R1–R12。[UI01](docs/planning/UI01.md#review)选定第二轮 03「掌上 DCC」原版，[UI02](docs/planning/UI02.md#system)首批控件已通过玩家试玩。GitHub 写操作核实账号与提交署名均为 XieYoungZ。
+> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[近期计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。main 的 BB02（0.4.4-bb02.1）已接入枫木、草原与沙漠，包含 BB01 可扩展桌板与枫林环线、H6 画面与配色、UX07 底部零件盒，基于 7ca08ab。公开版为 v0.4.0 Alpha 1（PP06）。先报告状态，再按用户指定范围继续。玩家选择 B + C，已确认 UX01–UX04 的 R1–R12。[UI01](docs/planning/UI01.md#review)选定第二轮 03「掌上 DCC」原版，[UI02](docs/planning/UI02.md#system)首批控件已通过玩家试玩。GitHub 写操作核实账号与提交署名均为 XieYoungZ。

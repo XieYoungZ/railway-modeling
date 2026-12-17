@@ -2,6 +2,7 @@ extends Control
 ## The handset only requests actions. Displayed speed and braking come from the train.
 signal changed()
 
+const Finish := preload("res://scripts/ui/dcc_style.gd")
 const FONT := preload("res://assets/Label.otf")
 const NUMBER := preload("res://assets/BarlowCondensed-SemiBold.ttf")
 const WIDTH := 212.0
@@ -229,30 +230,37 @@ func _disc(at: Vector2, radius: float, color: Color) -> void:
 	draw_circle(at,radius,color,true,-1,true)
 
 func _header() -> void:
-	_plate(Rect2(Vector2.ZERO,size),17,Color("0d1011"),19)
-	_plate(Rect2(0,0,WIDTH,size.y-4),16,Color("15181a"))
-	_plate(Rect2(1,1,WIDTH-2,size.y-7),15,Color("83888b"))
-	_finish(Rect2(2,2,WIDTH-4,size.y-8),14,Color("46494d"),Color("222529"),.35)
+	# Only the moulded case and its printing change. Keep the LCD, dial and lamps.
+	var ivory := Finish.light
+	var lettering := Finish.TEXT if ivory else WHITE
+	var secondary := Finish.DIM if ivory else SILVER
+	var accent := Finish.AMBER if ivory else AMBER
+	var top := Color("fffef9") if ivory else Color("46494d")
+	var bottom := Color("d6d6cf") if ivory else Color("222529")
+	_plate(Rect2(Vector2.ZERO,size),17,Color("848681") if ivory else Color("0d1011"),19)
+	_plate(Rect2(0,0,WIDTH,size.y-4),16,Color("b6b8b2") if ivory else Color("15181a"))
+	_plate(Rect2(1,1,WIDTH-2,size.y-7),15,Color("fffffd") if ivory else Color("83888b"))
+	_finish(Rect2(2,2,WIDTH-4,size.y-8),14,top,bottom,.35)
 	draw_texture_rect(_grain,Rect2(6,6,WIDTH-12,size.y-16),true,Color(1,1,1,.035))
 	for i in 13:
-		draw_rect(Rect2(65+i*6.5,12,4.5,4.5),Color("595e62"))
-		draw_rect(Rect2(65+i*6.5,12,3.4,4),BLACK)
+		draw_rect(Rect2(65+i*6.5,12,4.5,4.5),Color("ffffff") if ivory else Color("595e62"))
+		draw_rect(Rect2(65+i*6.5,12,3.4,4),Color("555753") if ivory else BLACK)
 	if folded:
-		var x := _label(12,38,_speed(app.actual_speed_kmh()),23,WHITE,NUMBER)
-		_label(x+3,38,"km/h",12,SILVER,NUMBER)
-		_label(13,51,"设定",10,SILVER)
-		_label(38,51,_speed(app.motion.speed),13,AMBER,NUMBER)
+		var x := _label(12,38,_speed(app.actual_speed_kmh()),23,lettering,NUMBER)
+		_label(x+3,38,"km/h",12,secondary,NUMBER)
+		_label(13,51,"设定",10,secondary)
+		_label(38,51,_speed(app.motion.speed),13,accent,NUMBER)
 		_button(Hit.RUN,MINI_RUN,"",app.motion.running)
 	else:
 		_plate(Rect2(14,27,23,23),5,AMBER)
 		_label(21,44,"A",16,BLACK,NUMBER)
-		_label(44,44,"RS-1",17,WHITE,NUMBER)
-		_label(79,43,"1066",14,SILVER,NUMBER)
+		_label(44,44,"RS-1",17,lettering,NUMBER)
+		_label(79,43,"1066",14,secondary,NUMBER)
 	for item in [Hit.PIN,Hit.FOLD,Hit.CLOSE]:
 		var c: Vector2 = [PIN,FOLD,CLOSE][item-Hit.PIN].get_center()
-		var ink := AMBER if item == Hit.PIN and pinned else SILVER
+		var ink := accent if item == Hit.PIN and pinned else secondary
 		if _hover == item:
-			_plate(Rect2(c-Vector2(12,12),Vector2(24,24)),5,Color("ffffff1a"))
+			_plate(Rect2(c-Vector2(12,12),Vector2(24,24)),5,Color("00000014") if ivory else Color("ffffff1a"))
 		match item:
 			Hit.PIN:
 				var d := Vector2(.82,.57)
@@ -301,11 +309,12 @@ func _lcd(running: bool) -> void:
 
 func _knob() -> void:
 	var theta: float = ARC_START+ARC_SPAN*app.motion.speed/app.max_speed
+	var ticks := Color("414540") if Finish.light else SILVER
 	for i in 41:
 		var ray := Vector2.from_angle(ARC_START+ARC_SPAN*i/40)
-		_line(CENTER+ray*53,CENTER+ray*(58 if i%5==0 else 56),SILVER,1.4 if i%5==0 else .85)
-	_label(22,262,"0",14,SILVER,NUMBER)
-	_label(103,262,_speed(app.max_speed),14,SILVER,NUMBER)
+		_line(CENTER+ray*53,CENTER+ray*(58 if i%5==0 else 56),ticks,1.4 if i%5==0 else .85)
+	_label(22,262,"0",14,ticks,NUMBER)
+	_label(103,262,_speed(app.max_speed),14,ticks,NUMBER)
 	_disc(CENTER+Vector2(0,3),51,Color("121415a0"))
 	_disc(CENTER,51,BLACK)
 	# Light stays fixed on the metal rim while the flutes rotate with the dial.
@@ -334,21 +343,25 @@ func _knob() -> void:
 	_line(CENTER+ray*17,CENTER+ray*39,AMBER,5)
 
 func _button(item: Hit, rect: Rect2, title: String, active := false) -> void:
-	var light := Color("4b4e53")
-	var dark := Color("373a3e")
-	var ink := WHITE
+	var ivory := Finish.light
+	var light := Color("fffefa") if ivory else Color("4b4e53")
+	var dark := Color("dcddd7") if ivory else Color("373a3e")
+	var ink := Finish.TEXT if ivory else WHITE
 	if item == Hit.RUN:
+		ink = WHITE
 		light = Color("dd5535") if active else Color("32826b")
 		dark = Color("b73321") if active else Color("1f6454")
 	elif item == Hit.REVERSE and active:
-		ink = Color("a5a7a7")
+		ink = Color("797c76") if ivory else Color("a5a7a7")
 	elif active:
-		ink = AMBER
-		light = Color("5a5146")
+		ink = Finish.AMBER if ivory else AMBER
+		light = Color("fff2d6") if ivory else Color("5a5146")
+		if ivory:
+			dark = Color("f9cf91")
 	if _hover == item:
 		light = light.lightened(.15)
 		dark = dark.lightened(.1)
-	_plate(rect,5,BLACK,2)
+	_plate(rect,5,Color("848681") if ivory else BLACK,2)
 	rect.size.y -= 3
 	if _down == item and _hover == item:
 		rect.position.y += 2

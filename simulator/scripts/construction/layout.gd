@@ -2,10 +2,12 @@ extends RefCounted
 ## Rigid sectional track. End A is local x=0. End B is at the end of the arc.
 ## World coordinates are prototype metres. Stored links are undirected port pairs.
 const Route := preload("res://scripts/railway/starter_route.gd")
+const Boards := preload("res://scripts/construction/baseboards.gd")
+const Scenery := preload("res://scripts/construction/scenery_catalog.gd")
 # FL06 measurements at the two R24 coupling markers, relative to the model origin.
 const COUPLER_A_M := 8.302625
 const COUPLER_B_M := -8.455025
-const BENCH := "test.bench"
+const BENCH := Scenery.BENCH
 const BENCH_LENGTH := 2.4
 const BENCH_WIDTH := 0.9
 const BENCH_CLEARANCE := 3.4
@@ -62,41 +64,100 @@ static func free_counts(layout: Dictionary, owned: Dictionary) -> Dictionary:
 		left[item.code] = left.get(item.code, 0) - 1
 	return left
 
-static func _on_board(p: Dictionary) -> bool:
-	return number(p.get("x")) and number(p.get("z")) and number(p.get("yaw")) \
-		and absf(p.x) <= 121 and absf(p.z) <= 66 and Vector2(p.yaw,0).is_finite()
+static func _on_board(p: Dictionary, grid := Boards.ORIGIN) -> bool:
+	if not number(p.get("x")) or not number(p.get("z")) or not number(p.get("yaw")) \
+			or not Vector2(p.yaw,0).is_finite():
+		return false
+	# Both edges are inclusive, even if only the negative-side tile exists.
+	for cell: Vector2i in grid:
+		if absf(p.x-cell.x*Boards.SIZE.x)<=Boards.SIZE.x/2 and absf(p.z-cell.y*Boards.SIZE.y)<=Boards.SIZE.y/2:
+			return true
+	return false
 
 static func pose(p: Dictionary) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, p.yaw), Vector3(p.x, 0, p.z))
 
-static func _inside(point: Vector3) -> bool:
-	return absf(point.x) <= 121 + EPS_M and absf(point.z) <= 66 + EPS_M
-
-# Check the two ballast edges, including the extrema inside a bend. The
-# rerailer ramps and feeder socket protrude beyond this 4 m strip.
-static func _fits(part: Dictionary) -> bool:
-	var origin: Transform3D = part.pose
-	var distances := [0.0, part.length]
-	if part.radius:
-		var yaw := origin.basis.get_euler().y
-		var step := PI/2
-		var angle := (floorf(yaw/step)+1)*step-yaw
-		while angle*part.radius < part.length:
-			distances.append(angle*part.radius)
-			angle += step
-	for d in distances:
-		var frame := origin * Route.local_pose(d,part.radius)
-		if not _inside(frame.origin + frame.basis.z*2) or not _inside(frame.origin - frame.basis.z*2):
+static func _box_fits(grid: Dictionary, box: Rect2, frame: Transform2D, tolerance := EPS_M) -> bool:
+	var area := frame*box
+	for hole in Boards.gaps(grid,area,tolerance):
+		# World axes already overlap. Test the two local axes too.
+		if box.intersects(frame.inverse()*hole):
 			return false
+	return true
+
+# Clip a convex polygon against one side of a line.
+static func _clip(points: PackedVector2Array, normal: Vector2, distance := 0.0) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	if points.is_empty():
+		return result
+	var prev := points[-1]
+	for point in points:
+		var a := prev.dot(normal)-distance
+		var b := point.dot(normal)-distance
+		if (a<0) != (b<0):
+			result.append(prev.lerp(point,a/(a-b)))
+		if b>=0:
+			result.append(point)
+		prev = point
+	return result
+
+static func _curve_fits(grid: Dictionary, part: Dictionary, frame: Transform2D) -> bool:
+	var r: float = part.radius
+	var centre := frame.origin-frame.y*r
+	var end := frame * Transform2D(-part.length/r,Vector2.ZERO)
+	# The extrema occur at a radial end or a cardinal direction in the sweep.
+	var area := Rect2(frame.origin,Vector2.ZERO)
+	for axis: Vector2 in [frame.y,end.y,Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+		if axis.dot(frame.x)>=-EPS_RAD and axis.dot(end.x)<=EPS_RAD:
+			area = area.expand(centre+axis*(r-2)).expand(centre+axis*(r+2))
+	for hole in Boards.gaps(grid,area,EPS_M):
+		# The clipped cell is convex, so its radial distances form an interval.
+		# Intersect it with the 4 m annular strip, including between sample points.
+		var a := hole.position-centre
+		var b := hole.end-centre
+		var polygon := PackedVector2Array([a,Vector2(b.x,a.y),b,Vector2(a.x,b.y)])
+		polygon = _clip(_clip(polygon,frame.x),-end.x)
+		var nearest := INF
+		var farthest := 0.0
+		for i in polygon.size():
+			var p := polygon[i]
+			var q := polygon[i-1]
+			var closest := Geometry2D.get_closest_point_to_segment(Vector2.ZERO,p,q)
+			nearest = minf(nearest,closest.length())
+			farthest = maxf(farthest,p.length())
+		if nearest<=r+2 and farthest>=r-2:
+			return false
+	return true
+
+static func _ramp_fits(grid: Dictionary, frame: Transform2D, mid: float, side: int) -> bool:
+	var corners := frame * PackedVector2Array([Vector2(mid-6.4,side*1.94),Vector2(mid+6.4,side*1.94),
+		Vector2(mid+3.9,side*5.5),Vector2(mid-3.9,side*5.5)])
+	var area := Rect2(corners[0],Vector2.ZERO)
+	for p in corners:
+		area = area.expand(p)
+	for hole in Boards.gaps(grid,area,EPS_M):
+		var overlap := _clip(corners,Vector2.RIGHT,hole.position.x)
+		overlap = _clip(overlap,Vector2.LEFT,-hole.end.x)
+		overlap = _clip(overlap,Vector2.DOWN,hole.position.y)
+		overlap = _clip(overlap,Vector2.UP,-hole.end.y)
+		if not overlap.is_empty():
+			return false
+	return true
+
+static func _fits(part: Dictionary, grid := Boards.ORIGIN) -> bool:
+	var origin: Transform3D = part.pose
+	var frame := Transform2D(-origin.basis.get_euler().y,Vector2(origin.origin.x,origin.origin.z))
+	if part.radius:
+		return _curve_fits(grid,part,frame)
+	if not _box_fits(grid,Rect2(0,-2,part.length,4),frame):
+		return false
+	var mid: float = part.length/2
 	if part.info.role == "rerailer":
-		for dx in [-3.9,3.9]:
-			for z in [-5.5,5.5]:
-				if not _inside(origin * Vector3(part.length/2+dx,0,z)):
-					return false
-	elif part.info.role == "feeder":
-		for dx in [-0.295,0.295]:
-			if not _inside(origin * Vector3(part.length/2+dx,0,4.625)):
-				return false
+		return _ramp_fits(grid,frame,mid,1) and _ramp_fits(grid,frame,mid,-1)
+	if part.info.role == "feeder":
+		return _box_fits(grid,Rect2(mid-0.92,1.525,1.84,1.05),frame) \
+			and _box_fits(grid,Rect2(mid-0.67,2.495,1.34,0.65),frame) \
+			and _box_fits(grid,Rect2(mid-0.295,3.075,0.59,1.55),frame)
 	return true
 
 static func rail_distance(point: Vector3, part: Dictionary) -> float:
@@ -110,13 +171,11 @@ static func rail_distance(point: Vector3, part: Dictionary) -> float:
 		return absf(Vector2(local.x,local.z+r).length()-r)
 	return minf(local.length(),local.distance_to(Route.local_pose(part.length,r).origin))
 
-static func bench_error(p: Dictionary, parts: Dictionary) -> String:
-	if not _on_board(p):
+static func bench_error(p: Dictionary, parts: Dictionary, grid := Boards.ORIGIN) -> String:
+	if not _on_board(p,grid):
 		return "prop"
-	var c := absf(cos(p.yaw))
-	var s := absf(sin(p.yaw))
-	if absf(p.x) + (c*BENCH_LENGTH+s*BENCH_WIDTH)/2 > 121 \
-			or absf(p.z) + (s*BENCH_LENGTH+c*BENCH_WIDTH)/2 > 66:
+	var size := Vector2(BENCH_LENGTH,BENCH_WIDTH)
+	if not _box_fits(grid,Rect2(-size/2,size),Transform2D(-p.yaw,Vector2(p.x,p.z)),0):
 		return "prop"
 	# Half the bench diagonal plus R24's measured sweep, with a margin.
 	var centre := Vector3(p.x,0,p.z)
@@ -125,14 +184,100 @@ static func bench_error(p: Dictionary, parts: Dictionary) -> String:
 			return "clearance"
 	return ""
 
+# For two oriented footprints, projecting onto the two axes of each box
+# tests all four separating axes. Neighbouring fence ends may touch.
+static func _overlap(a: Rect2, b: Rect2, b_to_a: Transform2D) -> bool:
+	return a.intersects(b_to_a * b) and b.intersects(b_to_a.inverse() * a)
+
+static func _blocks_rail(box: Rect2, frame: Transform2D, part: Dictionary) -> bool:
+	const MARGIN := 2.1 # Half the roadbed, plus 10 cm.
+	var d := rail_distance(Vector3(frame.origin.x,0,frame.origin.y),part)
+	var special: bool = part.info.role in ["rerailer","feeder"]
+	if d > box.size.length()/2 + (5.5 if special else MARGIN):
+		return false
+	var pose_3d: Transform3D = part.pose
+	var rail := Transform2D(-pose_3d.basis.get_euler().y,Vector2(pose_3d.origin.x,pose_3d.origin.z))
+	var local := frame.inverse() * rail
+	var length: float = part.length
+	var r: float = part.radius
+	if not r:
+		if part.info.role == "rerailer" and _overlap(box,Rect2(length/2-3.9,-5.5,7.8,11),local):
+			return true
+		if part.info.role == "feeder" and _overlap(box,Rect2(length/2-0.295,0,0.59,4.625),local):
+			return true
+		return _overlap(box,Rect2(-MARGIN,-MARGIN,length+2*MARGIN,2*MARGIN),local)
+	# Bound each arc by short tangent strips with < 2 cm of chord error.
+	# Working in the prop frame lets long buildings sit parallel to the rails.
+	var steps := ceili((length/r)/(2*acos(1.0-0.02/r)))
+	var half := length/(2*steps)
+	# Cover the outer edge too, where consecutive tangents spread apart.
+	var span := (r+MARGIN)*sin(half/r)
+	var strip := Rect2(-span,-MARGIN-0.02,span*2,2*(MARGIN+0.02))
+	for i in steps:
+		var theta := (2*i+1)*half/r
+		var middle := Transform2D(-theta,Vector2(r*sin(theta),r*(cos(theta)-1)))
+		if _overlap(box,strip,local*middle):
+			return true
+	# Also protect the free ends beyond the physical strip.
+	for tip in [Vector2.ZERO,Vector2(r*sin(length/r),r*(cos(length/r)-1))]:
+		var p: Vector2 = local * tip
+		if p.distance_to(p.clamp(box.position,box.end)) < MARGIN:
+			return true
+	return false
+
+# A compiled network owns its own immutable lookup. Only compilation inserts
+# entries. A preview reads the current network, skipping the item being moved.
+static func prop_error(id: Variant, p: Variant, parts: Dictionary, bins: Dictionary, add := false,
+		grid := Boards.ORIGIN) -> String:
+	if not valid_id(id) or parts.has(id) or not p is Dictionary or p.size() != 4 or not _on_board(p,grid):
+		return "prop"
+	if not p.get("code") is String or not Scenery.SIZES.has(p.code):
+		return "asset"
+	if id == "bench1":
+		# Keep the original bench envelope and permissive legacy rotation.
+		if p.code != BENCH:
+			return "prop"
+		var why := bench_error(p,parts,grid)
+		if why:
+			return why
+	elif absf(p.yaw) > PI+EPS_RAD:
+		return "prop"
+	var size: Vector3 = Scenery.SIZES[p.code]
+	var footprint := Vector2(size.x,size.z)
+	var box := Rect2(-footprint/2,footprint)
+	var frame := Transform2D(-p.yaw,Vector2(p.x,p.z))
+	var bounds := frame * box
+	if not _box_fits(grid,box,frame):
+		return "prop"
+	if id != "bench1":
+		for part in parts.values():
+			if _blocks_rail(box,frame,part):
+				return "clearance"
+	# Only test nearby scenery. Include every cell touched by a rotated asset.
+	var first := Vector2i((bounds.position/16).floor())
+	var last := Vector2i((bounds.end/16).floor())
+	var shape := {"id":id,"box":box.grow(-EPS_M/2),"frame":frame}
+	var inverse := frame.inverse()
+	for x in range(first.x,last.x+1):
+		for y in range(first.y,last.y+1):
+			var cell := Vector2i(x,y)
+			var nearby: Array = bins.get(cell,[])
+			for other in nearby:
+				if other.id != id and _overlap(shape.box,other.box,inverse*other.frame):
+					return "prop_overlap"
+			if add:
+				nearby.append(shape)
+				bins[cell] = nearby
+	return ""
+
 static func valid_id(id: Variant) -> bool:
 	return id is String and not id.is_empty() and id.length() <= 128 and id == id.strip_edges()
 
-static func _part(id: String, p: Variant) -> Dictionary:
+static func _part(id: String, p: Variant, grid := Boards.ORIGIN) -> Dictionary:
 	if not p is Dictionary or p.size() != 4 or not p.get("code") is String \
 			or not Route.DATA.data.pieces.has(p.code):
 		return {"error":"asset"}
-	if not _on_board(p) or absf(p.yaw) > PI+EPS_RAD:
+	if not _on_board(p,grid) or absf(p.yaw) > PI+EPS_RAD:
 		return {"error":"pose"}
 	var info: Dictionary = Route.DATA.data.pieces[p.code]
 	var r: float = info.radius_m if info.kind == "curve" else 0.0
@@ -140,7 +285,7 @@ static func _part(id: String, p: Variant) -> Dictionary:
 	var frame := pose(p)
 	var part := {"id":id, "code":p.code, "info":info, "pose":frame, "radius":r,
 		"length":span, "tip":frame*Route.local_pose(span,r)}
-	return part if _fits(part) else {"error":"bounds"}
+	return part if _fits(part,grid) else {"error":"bounds"}
 
 # The current catalogue is planar and single-gauge. Each port has an outward
 # tangent. Two A or two B ends can mate just as well as an A and a B.
@@ -198,8 +343,11 @@ static func opposite(entry: String) -> String:
 	return "B" if entry == "A" else "A"
 
 static func compile_network(layout: Dictionary, owned: Dictionary, creative := false, facing := {}) -> Dictionary:
-	if layout.size() != 3 or not layout.get("tracks") is Dictionary \
+	if layout.size() != (4 if layout.has("boards") else 3) or not layout.get("tracks") is Dictionary \
 			or not layout.get("links") is Array or not layout.get("props") is Dictionary:
+		return {"error":"layout"}
+	var grid := Boards.cells(layout)
+	if grid.is_empty():
 		return {"error":"layout"}
 	var ids: Array = layout.tracks.keys()
 	if not ids.all(valid_id) or layout.links.size() > ids.size():
@@ -210,7 +358,7 @@ static func compile_network(layout: Dictionary, owned: Dictionary, creative := f
 	var counts := {}
 	var total := 0.0
 	for id in ids:
-		var p := _part(id,layout.tracks[id])
+		var p := _part(id,layout.tracks[id],grid)
 		if p.has("error"):
 			return p
 		parts[id] = p
@@ -221,13 +369,13 @@ static func compile_network(layout: Dictionary, owned: Dictionary, creative := f
 		var problem := _connect(link,parts,mates)
 		if problem:
 			return {"error":problem}
-	for key in layout.props:
-		var prop: Variant = layout.props[key]
-		if not is_same(key,"bench1") or not prop is Dictionary or prop.size() != 4 or not is_same(prop.get("code"),BENCH):
-			return {"error":"prop"}
-		var why := bench_error(prop,parts)
+	var prop_bins := {}
+	for id in layout.props:
+		var why := prop_error(id,layout.props[id],parts,prop_bins,true,grid)
 		if why:
 			return {"error":why}
+		var code: String = layout.props[id].code
+		counts[code] = counts.get(code,0)+1
 	if not creative:
 		for code in owned:
 			if not code is String or not number(owned[code]) or owned[code] < 0 or floorf(owned[code]) != owned[code]:
@@ -264,7 +412,7 @@ static func compile_network(layout: Dictionary, owned: Dictionary, creative := f
 			canonical.entry = p.entry
 		routes.append(route)
 	return {"error":"", "by_id":parts, "mates":mates, "routes":routes, "counts":counts,
-		"length":total, "open_ports":openings}
+		"length":total, "open_ports":openings, "prop_bins":prop_bins, "boards":grid}
 
 static func anchor(route: Route, s: float) -> Dictionary:
 	if route.parts.is_empty() or not is_finite(s):

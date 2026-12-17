@@ -7,7 +7,7 @@
 
 **PP03 采用七个职责边界，共用一份运行中的沙盘。** M1-PC 是开箱模板。第一次铺轨以后，玩家保存的实例、连接和车辆决定下次打开的世界。建造、开车和观赏切换输入工具及视角，沙盘一直存在。
 
-Godot 4.7.2 继续负责场景树、输入、绘制、音频和平台导出。布局、建造规则和运行计算优先用可单独测试的 GDScript 数据对象。主场景组装依赖，持有当前会话和物理时钟。先在单线程的物理步边界提交编辑，避免界面、运行和自动保存各自改写同一份数据。[PP03 验证](../planning/ROADMAP.md#verification)覆盖等长换轨与跨进程读档。[工坊](../play/README.md)已把等长换轨、单一摆件和独立存档接进正式场景。
+Godot 4.7.2 继续负责场景树、输入、绘制、音频和平台导出。布局、建造规则和运行计算优先用可单独测试的 GDScript 数据对象。主场景组装依赖，持有当前会话和物理时钟。先在单线程的物理步边界提交编辑，避免界面、运行和自动保存各自改写同一份数据。[PP03 验证](../planning/ROADMAP.md#verification)覆盖等长换轨与跨进程读档。[工坊](../play/README.md)已把等长换轨、多种景物和独立存档接进正式场景。
 
 | 系统 | 子系统 | 谁能改什么 |
 |---|---|---|
@@ -18,6 +18,32 @@ Godot 4.7.2 继续负责场景树、输入、绘制、音频和平台导出。�
 | Presentation · 表现系统 | Rendering、Audio、Camera、Environment | 把实例和运行快照变成模型、声源、镜头和环境。视距、静音、景深和主题只影响表现。 |
 | Interface · 操作界面 | Home、Controller、Builder、Collection | 主页选择新游戏、加载游戏与收藏。盘内 Parts 复用同一目录，遥控器向选定编组发送意图。 |
 | Persistence · 数据持久化 | Player Profile、Save / Load、Blueprint、Sharing | 分开持久化玩家资料和各个沙盘。沙盘保存同一时刻的布局与运行状态。校验和迁移通过后才切换会话。 |
+
+<a id="baseboards"></a>
+### 桌板与初始布局 · BB01
+
+[Baseboards](../../simulator/scripts/construction/baseboards.gd) 以整数网格定位桌板，格心在世界 XZ 平面上的位置为 `(242 × x, 132 × z)`。原点固定。只允许共边连通的 1–16 块。多板布局使用 `layout.boards` 坐标对数组。枫木多板的内容版本是 `bb01-boards.1`。缺少该字段的旧档隐式使用一块原点板。枫木沙盘收回最后一块扩展后，写入兼容单板的内容版本。
+
+- [Layout](../../simulator/scripts/construction/layout.gd) 对所有待放的实际轮廓检查缺板区域。直线道床、旋转景物、弯轨扇环、复轨器斜面、馈线插口分别校验。接缝上不增加轨道连接。运行路径仍只由真实轨件及其接头决定。
+- [桌板工具](../../simulator/scripts/ui/board_editor.gd) 将俯视图与真实板面投影对齐，调用 Session 的预览、提交和历史接口。先校验连通性，再以候选板形重新编译现有布局，禁止拆除被任何物件使用的板。重铺和清空只替换桌面内容。
+- [工坊](../../simulator/scripts/core/workshop.gd) 在板形变化时更新板体，保留列车沿轨位置。全景按投影后外廓、可用窗口和工具栏位置取景。多板的 `view.fit_all` 允许重开时重新取景，临时俯视编辑器不会改写玩家视角。
+- [枫林环线](../../simulator/assets/maple_loop.json) 只含板形、轨件、连接和景物。新建时按普通布局校验，单独生成机车和盘名。存档持有可编辑副本，后续读档不依赖蓝图。
+
+<a id="ground"></a>
+### 桌板地表 · BB02
+
+- [Session](../../simulator/scripts/construction/session.gd) 单独保存整盘的 `ground`。新建、导入旧盘默认 `maple`。枫木省略该键，按板形和景物决定最低兼容版本。草原 `grass` 与沙漠 `desert` 使用 `bb02-ground.1`，旧读档器会提示版本较新。主档切回枫木时，旧版仍可能因备份含新版内容而只读。玩家收藏和显示设置没有地表字段。
+- [桌板几何](../../simulator/scripts/railway/pc_track.gd) 在顶面顶点编码四个方向的外缘距离，内缝沿用原 UV。共边不生成双木框。侧壁、底面和轮廓窄边保留枫木。[地表材质](../../simulator/shaders/ash.gdshader) 用世界 XZ 取样，按屏幕投影过滤近景纹理。地表切换只更新当前盘的材质参数，不重建网格，不改变拾取平面和轨面高度。
+- [地表色样](../../simulator/scripts/ui/ground_style.gd)供新游戏、桌板、沙盘管理和存档预览共用。工坊更换地表后走普通保存流程，不改变操作历史、手中零件、列车锚点和镜头。地表与初始布局独立，枫林环线可配任意地表。
+
+<a id="display"></a>
+### 设备画面偏好 · H6
+
+[主场景](../../simulator/scripts/core/railway.gd)启动时读取 [display_preferences.gd](../../simulator/scripts/core/display_preferences.gd) 管理的 `user://display_settings.json`。文件损坏时使用默认值。写入先在同目录验证临时文件，再重命名。网页复用已有的浏览器持久化队列。资料与沙盘文件不含设备选项。
+
+- [display_settings.gd](../../simulator/scripts/ui/display_settings.gd) 同时服务主页和工坊。打开时记录实际窗口并暂停原场景。切换主题通过 [dcc_style.gd](../../simulator/scripts/ui/dcc_style.gd) 和控件重绘即时预览。单独换色不调用渲染或窗口切换接口。
+- 窗口模式或尺寸变化时先试用，再按单调时钟倒计时 15 秒。确认后记录实际尺寸。取消、超时或保存失败时还原显示和配色。全屏使用桌面尺寸，保留窗口尺寸供切回使用。
+- 桌面画质由 MSAA、平行光阴影贴图和 3D 超采样控制。精细档最高 125%，额外采样受长边 4096 和总像素预算限制。网页调节 MSAA 和阴影，并独立设置 3D 渲染比例。两端都保持原有 2D 输入坐标与文字绘制分辨率。
 
 <a id="profile"></a>
 ### 玩家资料和沙盘存档 · PP06
@@ -34,6 +60,8 @@ Godot 4.7.2 继续负责场景树、输入、绘制、音频和平台导出。�
 **开箱与读档。** 在 A 中领取免费扩展，B 下次打开即使用更新后的资料。只有套装模式检查本盘剩余量。创意模式的放置不改变玩家资料。旧档缺少某规格或超出当前持有量时提示冲突，保留原档，避免用存档内容覆盖收藏或静默删件。
 
 **兼容 PP05。** 工坊的 [Session](../../simulator/scripts/construction/session.gd) 从 [PlayerProfile](../../simulator/scripts/construction/player_profile.gd) 读取持有量。v3 沙盘只含本盘状态，另保留 v1 和 [v2](../../simulator/scripts/construction/legacy_v2.gd) 专用读取器。导入时先用[旧版回读规则](../../simulator/scripts/core/workshop_save.gd)区分主档与备份，主档和备份代表同一张沙盘。v1 首盒和由其复制而来的工坊进度按领取来源去重。只有确认有效的发放可以进入玩家资料，不能把多个旧档的数量相加。
+
+**UX07 景物实例。** 新景物共用 `layout.props`，每个实例保存稳定 ID、资产码、X/Z 和偏航角。保留旧 `bench1` 的尺寸和限界。枫木单板含新版景物实例时写 `ux07-scenery.1`，旧读档器会将它识别为较新的内容版本。玩家资料和 v3 文件结构不变。预览使用本盘编译出的空间索引，移动时跳过原实例。提交、撤销和回读重新校验边界、轨道间距、景物交叠及套装余量。
 
 **存档发现与迁移。** [BoardLibrary](../../simulator/scripts/core/board_library.gd) 从同目录的 `board_<id>.json`、`network.json` 与各自的 `.bak` 读取目录，按每盘的 `board.stamp` 排序。名称只用于显示与重名检查。缩略图直接取自轨件几何和车辆锚点。遇到版本过新或损坏的盘时，保留其他盘的入口。回退到备份或备份损坏时只读查看，避免自动覆盖。每次保存先校验再写共享资料，最后替换本盘。仅保存时间变化时保留上一份有实际差异的备份。
 
@@ -89,14 +117,14 @@ flowchart TD
 |---|---|
 | [project.godot](../../simulator/project.godot) → [railway.tscn](../../simulator/scenes/railway.tscn) | [场景切换](../../simulator/scripts/core/railway.gd)在启动时只开[主页](../../simulator/scripts/ui/home.gd)。切换沙盘前校验存档。返回时暂停当前场景，确认写入成功后再释放。 |
 | [收藏与车辆仓库](../../simulator/scripts/ui/home_collection.gd) / [线路缩略图](../../simulator/scripts/ui/board_plan.gd) | 查询玩家持有量、33 种轨件与赠车信息，按选中的存档绘制线路。 |
-| [workshop.tscn](../../simulator/scenes/workshop.tscn) | [工坊主场景](../../simulator/scripts/core/workshop.gd)沿用首盒控制和相机，绑定当前列车、布局、轨道显示节点、长椅预览和独立存档。 |
-| [layout.gd](../../simulator/scripts/construction/layout.gd) / [session.gd](../../simulator/scripts/construction/session.gd) | 按 A/B 端口建立开口与闭环线路，校验各件位姿、连接、车钩占用和长椅范围。通过预览、确认、撤销与重做管理编辑。 |
+| [workshop.tscn](../../simulator/scenes/workshop.tscn) | [工坊主场景](../../simulator/scripts/core/workshop.gd)沿用首盒控制和相机，绑定当前列车、布局、轨道显示节点、景物预览和独立存档。 |
+| [layout.gd](../../simulator/scripts/construction/layout.gd) / [session.gd](../../simulator/scripts/construction/session.gd) | 按 A/B 端口建立开口与闭环线路，校验各件位姿、连接、车钩占用和景物范围。通过预览、确认、撤销与重做管理编辑。 |
 | [session.gd](../../simulator/scripts/construction/session.gd) → [workshop.gd](../../simulator/scripts/core/workshop.gd) | 工坊只在 Session.tick 推进沿轨位置和带方向的轮轴里程。线路里程递增方向对着 A 端，倒车按 B 端测距。开放线按中心线计算剩余量 d，限速 √(2ad)，a 取 6 m/s²。跨入制动区时分段积分，触及终点就停车并保存。闭环则在接缝处回绕。制动进度由锚点和方向推导，无需增加 v3 字段。 |
 | [vehicle_placement.gd](../../simulator/scripts/construction/vehicle_placement.gd) / [train_snap.gd](../../simulator/scripts/construction/train_snap.gd) | 在屏幕上搜索 22 个逻辑像素内的直线与弧线。预览以机车中心定位，车钩分别为 +8.302625 m 与 −8.455025 m。翻转会对调两端余量。确认时再校验并将轨件、入口、偏移写入 v3 锚点。开放线和闭环共用锚点，均可恢复行驶状态。 |
-| [rail_builder.gd](../../simulator/scripts/construction/rail_builder.gd) / [track_snap.gd](../../simulator/scripts/construction/track_snap.gd) | 处理自由摆放、拖动、取消和端口吸附。指针选空口，通过刚体变换对齐接入端，另一端重用存档的接头位置及切线校验。 |
+| [build_tool.gd](../../simulator/scripts/construction/build_tool.gd) / [track_snap.gd](../../simulator/scripts/construction/track_snap.gd) | 处理自由摆放、拖动、取消和端口吸附。指针选空口，通过刚体变换对齐接入端，另一端重用存档的接头位置及切线校验。 |
 | [track_clearance.gd](../../simulator/scripts/construction/track_clearance.gd) / [track_preview.gd](../../simulator/scripts/railway/track_preview.gd) | 校验候选件与现有道床的重叠。着色预览使用独立材质，不写入布局。移动保持实例 ID，两端重连一次提交。 |
-| [parts_tray.gd](../../simulator/scripts/ui/parts_tray.gd) | 从 tracks.json 生成可翻页的零件栏和首盒快捷入口，按当前沙盘计算可用量。[工坊操作与约束](../play/README.md) |
-| [workshop_hud.gd](../../simulator/scripts/ui/workshop_hud.gd) / [bench.gd](../../simulator/scripts/railway/bench.gd) | 显示工坊工具、可用数量和锚定到轨道的屏幕标记，按桌面射线预览长椅与朝向。 |
+| [parts_tray.gd](../../simulator/scripts/ui/parts_tray.gd) | 读取 tracks.json 和[景物目录](../../simulator/scripts/construction/scenery_catalog.gd)生成可翻页的底部零件盒和首盒快捷入口，按当前沙盘计算可用量。[工坊操作与约束](../play/README.md) |
+| [workshop_hud.gd](../../simulator/scripts/ui/workshop_hud.gd) / [scenery.gd](../../simulator/scripts/railway/scenery.gd) | 显示工坊工具、可用数量和锚定到轨道的屏幕标记，按桌面射线预览景物与朝向，复用各类景物的网格。 |
 | [workshop_save.gd](../../simulator/scripts/core/workshop_save.gd) | 独立的 `player_profile.json`、`board_<id>.json`、原有 `network.json` 和各自的 `.bak`。读取前校验依赖与实例图，异常时只读保护。 |
 | [offline.py](../../simulator/offline.py) | 对应单线程 Web 模板。打包时把显式存档和引擎的定期同步串行写入同一 IndexedDB。工坊等本批写入完成再显示手动保存结果。 |
 | [starter.tscn](../../simulator/scenes/starter.tscn) | [首盒基类](../../simulator/scripts/core/starter.gd)保留 v1 开盒、预设铺轨、启停、观察和本地收藏。 |

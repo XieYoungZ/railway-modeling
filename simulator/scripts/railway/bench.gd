@@ -2,19 +2,12 @@ extends Node3D
 ## PP05. Prototype metres; origin on the ground, seat front along local +Z.
 ## All placements share a single mesh and material.
 const LENGTH := 2.4
-const DEPTH := 0.9
 const LEG_X := 0.94
 const IRON := Color("174c3a")
 const RIM := Color("27644e")
 const BRASS := Color("ce9954")
 const TIMBER := [Color("ac5e30"), Color("ba7039"), Color("a6552b"), Color("b56531")]
 static var _bench: ArrayMesh
-static var _outline: ArrayMesh
-static var _arrow: ArrayMesh
-static var _positive: StandardMaterial3D
-static var _negative: StandardMaterial3D
-var _footprint: MeshInstance3D
-var _pointer: MeshInstance3D
 
 func _init() -> void:
 	if not _bench:
@@ -24,38 +17,6 @@ func _init() -> void:
 	seat.mesh = _bench
 	add_child(seat)
 
-func _ready() -> void:
-	set_process(_pointer != null and _pointer.visible)
-
-func set_preview(mode: String) -> void:
-	var preview := mode == "valid" or mode == "invalid"
-	if preview and not _footprint:
-		if not _outline:
-			_outline = _border()
-			_arrow = _direction()
-			_positive = _marker_material(Color("16aa69"))
-			_negative = _marker_material(Color("dc3427"))
-			# Keep the warning visible if the preview overlaps another object.
-			_negative.no_depth_test = true
-		_footprint = _marker(_outline)
-		_pointer = _marker(_arrow)
-		_pointer.position.z = DEPTH / 2 + 0.07
-	if _footprint:
-		for item in [_footprint, _pointer]:
-			item.visible = preview
-			item.material_override = _positive if mode == "valid" else _negative
-	set_process(preview)
-	if preview and is_inside_tree():
-		_process(0.0)
-
-func _process(_dt: float) -> void:
-	if not _pointer or not _pointer.visible:
-		return
-	# Keep the direction legible in the overview without scaling the footprint.
-	var camera := get_viewport().get_camera_3d()
-	if camera and camera.projection == Camera3D.PROJECTION_ORTHOGONAL:
-		var world_per_pixel := camera.size / maxf(1.0, get_viewport().get_visible_rect().size.y)
-		_pointer.scale = Vector3.ONE * clampf(world_per_pixel * 30.0, 1.0, 9.0)
 
 static func _build() -> ArrayMesh:
 	var st := SurfaceTool.new()
@@ -170,43 +131,3 @@ static func _triangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> vo
 static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
 	_triangle(st, a, b, c)
 	_triangle(st, a, c, d)
-
-func _marker(mesh: ArrayMesh) -> MeshInstance3D:
-	var item := MeshInstance3D.new()
-	item.mesh = mesh
-	item.position.y = 0.013
-	item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(item)
-	return item
-
-static func _marker_material(color: Color) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.vertex_color_use_as_albedo = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.albedo_color = color
-	return mat
-
-static func _border() -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var outer := []
-	var inner := []
-	for xz in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-		outer.append(Vector3(xz.x * LENGTH / 2, 0, xz.y * DEPTH / 2))
-		inner.append(Vector3(xz.x * (LENGTH / 2 - 0.065), 0, xz.y * (DEPTH / 2 - 0.065)))
-	st.set_color(Color(1, 1, 1, 0.85))
-	for i in 4:
-		_quad(st, outer[i], outer[(i + 1) % 4], inner[(i + 1) % 4], inner[i])
-	st.set_color(Color(1, 1, 1, 0.1))
-	_quad(st, inner[0], inner[1], inner[2], inner[3])
-	return st.commit()
-
-static func _direction() -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_color(Color(1, 1, 1, 0.95))
-	_triangle(st, Vector3(-0.27, 0, 0.14), Vector3(0.27, 0, 0.14), Vector3(0, 0, 0.43))
-	_quad(st, Vector3(-0.092, 0, 0), Vector3(0.092, 0, 0), Vector3(0.092, 0, 0.14), Vector3(-0.092, 0, 0.14))
-	return st.commit()
