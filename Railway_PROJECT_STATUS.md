@@ -1,6 +1,6 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-16 · [沙盘工坊 0.3.0-pp05cd.1](docs/play/README.md)**　当前主线为 `main`，工坊功能提交为 `5fa1417`。已实现自由拼轨、库存、开口续建和闭环试车。下一轮按[十项开发计划](docs/planning/ROADMAP.md#preproduction)推进。历史测试结论集中在[验证摘要](docs/planning/ROADMAP.md#verification)。
+**2026-12-17 · [沙盘工坊 0.3.1-pp05e2.1](docs/play/README.md#driving)**　主线已完成 AU01 和 PP05e 两轮功能及整版验收。RS-1 可自由上轨、双向行驶、自动停稳和手动换向。[验证摘要](docs/planning/ROADMAP.md#verification) · [后续安排](docs/planning/ROADMAP.md#preproduction)
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
@@ -14,7 +14,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 主线 | 0.3.0-pp05cd.1 · 自由铺轨和零件栏 | main，从首盒 fef0ce8 继续。当前入口为沙盘工坊。 |
+| Railway Simulator 主线 | 0.3.1-pp05e2.1 · 简化行车音效、自由上轨、开放线行车 | 入口为沙盘工坊，前一基线为 `a1144a3`。 |
 | Railway Simulator 首盒回退点 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
 | Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
@@ -110,6 +110,24 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
 
+### 第三轮 · 0.3.1 主线验收 Checkpoint · 2026-12-17
+
+- 在 `main` 整合 AU01、PP05e-1 和 PP05e-2，前一基线为 `a1144a3`。仅更新源码、配套资源和文档，试玩包和临时检查留在仓库外。本次不创建 Release。
+- [整版验收](docs/planning/ROADMAP.md#verification)覆盖音效、上轨、尽头停车、换向与恢复。保留提前制动、到端停稳的手感。Windows 实机与 Defender 检测仍待核实。回退旧版请恢复升级前的存档备份。
+- 下一步先与玩家讨论 UI/UX 风格，再用相同场景比较候选方案。设计方向尚未选定，启动入口和存档结构保持不变。[开发顺序](docs/planning/ROADMAP.md#preproduction)
+
+### 第二轮 · PP05e-2 Checkpoint · 2026-12-17
+
+- 已实现单台 RS-1 在独立线路上双向行驶。按行驶端车钩余量提前减速，到端立即保存，保留调速器设定。按 F 换向后由玩家重新发车。闭环连续绕行，断口不跨接。
+- [Session](simulator/scripts/construction/session.gd) 统一推进锚点和有向里程，车辆、轮轴和跟车镜头读取同一位置。音效读取实际速度。制动使用 6 m/s² 的简化保护，按当前余量重算，v3 结构不变。回退到第一轮前请恢复升级前的整个存档目录。
+- [验证摘要](docs/planning/ROADMAP.md#verification)记录了会话、场景、交互及导出结果。
+
+### 第一轮 · AU01 与 PP05e-1 Checkpoint · 2026-12-17
+
+- AU01 已移除逐轴过缝求解与八个接缝音样。四路 PCM 包含柴油机、连续轮轨、减速摩擦和鸣笛。以平滑速度差调节加减速音色，保留距离衰减、声像与静音。
+- PP05e-1 新增 RS-1 车卡与「车辆」页。按鼠标投影选择轨道和车体中心，F 翻转，两端各自按实际车钩偏移判断余量。移动预览保留原锚点，停止后可改放或收回。车头朝向随 v3 入口保存，行车换向独立。正式车辆仓库和编组仍在后续计划内。
+- [玩家操作卡](docs/play/controls.txt)和[验证摘要](docs/planning/ROADMAP.md#verification)已更新。Linux Godot、Web 与 Windows 包内资源回读通过。Windows 实机运行与 Defender 检测待验。回退至 `a1144a3` 前请备份进度，旧版无法读取停在开放线上的车辆。
+
 ### 下载与文档整理 Checkpoint · 2026-12-16
 
 - [首页](README.md)面向玩家，提供完整源码 ZIP、Python 资源准备、Godot 4.7.2 导入和首次发车流程。按用户选择仅更新 main，不发布新版本。旧版 Releases 不包含当前工坊。
@@ -119,7 +137,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ### PP05c / PP05d 与仓库整理 Checkpoint · 2026-12-16
 
 - 以工坊提交 `5fa1417` 为主线内容，原首盒保留在 `v0.2.0-mvp`（`fef0ce8`）。日常迭代在 `main` 继续。用户说“更新 GitHub”时提交并推送本轮相关改动，再核对远端。本次不发版。清理前的历史测试、旧版 Viewer 与恢复位置见[归档索引](docs/ARCHIVE.md)。
-- 新玩家直接进入创意空桌，旧档恢复已有沙盘。首盒为可选的 16 节模板。33 种固定轨件共用真实端口和双单位规格。移动时保留实例 ID，两端重连一次撤销。套装按本盘计算余量，缺件时保留原布局。见[操作卡](docs/play/PP05cd.txt)。
+- 新玩家直接进入创意空桌，旧档恢复已有沙盘。首盒为可选的 16 节模板。33 种固定轨件共用真实端口和双单位规格。移动时保留实例 ID，两端重连一次撤销。套装按本盘计算余量，缺件时保留原布局。见[操作卡](docs/play/controls.txt)。
 - 工坊仍用 Compatibility 和单台 RS-1。v3 的 network.json 保存单张沙盘，player_profile.json 保存共享收藏。兼容原首盒和 v2 工坊，保留原文件。单文件 Web 在浏览器写入完成后才确认手动保存。
 - [验证摘要](docs/planning/ROADMAP.md#verification)保留首盒、渲染、轨道网络、工坊和平台测试结论。删除独立性能测试、采样程序及旧日志后，从暂存源码重新导入 Godot 并导出 Win64 和 Web。包内资源在 Linux 回读。Windows 本版运行与 Defender 检测待确认。
 - 已确认下一阶段采用 [DCC 式独立控车](docs/planning/GDD.md#driving)。先把声音简化到通用轮轨声和加减速变化，再做从仓库拖车上轨、让列车随道岔行驶。当前版本仍有逐轴接缝声。主页、多存档、车辆仓库、整列编组与多车控制为计划项。
@@ -360,7 +378,7 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
 
 ## 8. Known Issues & Failed Approaches ｜ 已知问题
 
-[PP05c / PP05d](docs/play/README.md)提供一台 RS-1，当前会自动选第一条闭环。开口线路可保存，暂不能行车。改动轨件前先停车收车。重叠检查未覆盖复轨侧坡、供电插座和车辆动态限界。尚无道岔、主页与选档界面。v1 首盒不读取 17 节自定义布局。Windows 实机运行、拖动到显示的总延迟及安全状态未测。云端 Chromium 禁止直接打开本地 HTML 文件，单文件使用本机 HTTP 核验。
+[PP05e-2](docs/play/README.md#driving)仅提供一台 RS-1。小半径弯道按中心线估算余量，允许车钩侧向外摆。第一轮程序无法正常读取开放线运行中的主档或备份。改动轨件前请先停车收车。放车按车钩间距检查线路长度，尚无多车碰撞和动态限界检查。当前只有一个工作档。
 
 GD04 仅演示轮对相对运动。FL01 与首盒均使用固定轨道。首盒仅支持 RS-1 配方闭环，复轨和供电为外观件，速度即时切换。R24 单机 R315 已做几何检查，额外穿模细节暂缓。GG1 上轨、任意布局、牵引与多车尚未接入。Web 存档依赖浏览器本地存储，清理数据或更换地址可能无法读取。
 
@@ -394,4 +412,4 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。读取第 2、4、6、8、9 节和[十项计划](docs/planning/ROADMAP.md#preproduction)，核对本地 main 及 origin/main 的实际 HEAD。当前为 [0.3.0-pp05cd.1](docs/play/README.md)，先报告状态，再按指定范围继续。下一项为 AU01，接着是 PP05e-1。执行 GitHub 写操作前核实账号与提交署名为 XieYoungZ。
+> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[十项计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。当前行车基线为 0.3.1-pp05e2.1。先报告状态，再按用户指定范围继续。UI/UX 先讨论风格，比较多种方案，等玩家选择后再实现。GitHub 写操作核实账号与提交署名均为 XieYoungZ。

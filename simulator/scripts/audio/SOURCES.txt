@@ -1,8 +1,8 @@
-Railway Simulator | FL08 | Audio sources
+Railway Simulator | AU01 | Audio sources
 
 All files are 24 kHz, mono, signed 16-bit PCM. No network access is needed.
 
-diesel.wav and horn.wav
+diesel.wav, horn.wav and brake.wav
 Original procedural synthesis for Railway Simulator. These are generic listening
 presets, with no claim of a recording of C&NW 1066. The 247 Hz horn follows
 the project's RS-1 profile in viewer/src/audioProfiles.js.
@@ -16,16 +16,7 @@ https://creativecommons.org/publicdomain/zero/1.0/
 HQ preview 480813.mp3 SHA-256
 819c1c8e3c91a27a71da692f6a3a097a0b1c75754dba2d3d0baaec309f7ffa69
 
-joint_0.wav through joint_7.wav
-The project's D preset uses individual impacts with added synthetic resonance.
-Original public-domain recordings provided by Cassiopeia sweet on Wikimedia
-Commons, 2011-09-22.
-https://commons.wikimedia.org/wiki/File:Rail_Joint_sound_OER_HiSE.ogg
-SHA-256 23ac87e0e557ffc9344b36bd9769d1266f7107eaf4c8c05b210f7ecbd17dc804
-https://commons.wikimedia.org/wiki/File:Rail_Joint_sound_OER_VSE.ogg
-SHA-256 ce746b93fb98445f37ab196cd5e86b030eaf3d2197d9d4992021cdbae852c984
-
-The rolling and joint PCM samples are copied unchanged from the project's
+The rolling PCM sample is copied unchanged from the project's
 viewer/src/railBank.js. Further provenance is in viewer/recordings/README.md.
 To rebuild the WAV files from the full repository with NumPy installed, run
 python3 simulator/scripts/audio/make_samples.py

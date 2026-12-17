@@ -1,5 +1,5 @@
 extends RefCounted
-## One board, one optional R24 on a closed component. History holds layouts;
+## One board, one optional R24. History holds layouts;
 ## driving state, camera and the shared collection are outside edit history.
 const Layout := preload("res://scripts/construction/layout.gd")
 const Clearance := preload("res://scripts/construction/track_clearance.gd")
@@ -9,6 +9,9 @@ const Legacy := preload("res://scripts/construction/legacy_v2.gd")
 const Save := preload("res://scripts/core/starter_save.gd")
 const Route := preload("res://scripts/railway/starter_route.gd")
 const STOCK := Save.STOCK
+# Protective stop for the tabletop controller, independent of traction.
+const BRAKE_MPS2 := 6.0
+const END_EPS_M := 1e-8
 const CONTENT_REVISION := "pp05b-network.1"
 
 var profile: Profile
@@ -146,25 +149,43 @@ func restore(raw: Variant) -> String:
 static func home_m(route: Route) -> float:
 	return route.straight*0.31
 
-static func _bind(network: Dictionary, a: Dictionary) -> bool:
+# Signed R24 coupler offsets measured from the model origin. A reversed
+# locomotive needs the longer B end on the increasing side of the old route.
+static func _fit_error(route: Route, s: float, flipped: bool) -> String:
+	if not is_finite(s):
+		return "end"
+	if route.length < Layout.COUPLER_A_M - Layout.COUPLER_B_M:
+		return "short"
+	if not route.closed:
+		var centre := route.length-s if flipped else s
+		if centre+Layout.COUPLER_B_M < -1e-9 or centre+Layout.COUPLER_A_M > route.length+1e-9:
+			return "end"
+	return ""
+
+static func _bind(network: Dictionary, a: Dictionary, running := false) -> bool:
 	if a.is_empty():
 		network.route = Route.new()
 		network.route.closed = false
-		return true
+		return not running
 	if not Layout.valid_anchor(network,a):
 		return false
-	network.route = network.routes[network.by_id[a.piece].component]
-	return network.route.closed
+	var route: Route = network.routes[network.by_id[a.piece].component]
+	if _fit_error(route,Layout.distance(network,a),false):
+		return false
+	network.route = route
+	return true
 
 func _install(base: Dictionary, t: Dictionary, camera: Dictionary, network: Dictionary, unlimited: bool) -> String:
 	if not _valid_train(t,network) or not _valid_view(camera) or (camera.following and t.anchor.is_empty()) \
-			or not _bind(network,t.anchor):
+			or not _bind(network,t.anchor,t.running):
 		return "state"
 	layout = base.duplicate(true)
 	train = t.duplicate(true)
 	train.direction = int(t.direction)
 	view = camera.duplicate(true)
 	path = network
+	if train.running and at_end():
+		train.running = false
 	creative = unlimited
 	past.clear()
 	future.clear()
@@ -177,32 +198,97 @@ func _install(base: Dictionary, t: Dictionary, camera: Dictionary, network: Dict
 func on_rails() -> bool:
 	return not train.is_empty() and not train.anchor.is_empty()
 
-# Until manual vehicle placement, use the first deterministic closed line.
-# Never allow the starter's wrapping motion to run on an open component.
-func toggle_train() -> String:
+func can_place_train(component: int, s: float, flipped: bool) -> String:
+	if train.is_empty() or component < 0 or component >= path.routes.size():
+		return "target"
 	if train.running:
 		return "moving"
-	var a := {}
-	if not on_rails():
-		for route in path.routes:
-			if route.closed:
-				a = Layout.anchor(route,home_m(route))
-				break
-		if not a:
-			return "open"
+	return _fit_error(path.routes[component],s,flipped)
+
+func place_train(component: int, s: float, flipped: bool) -> String:
+	var error := can_place_train(component,s,flipped)
+	if error:
+		return error
+	var a := Layout.anchor(path.routes[component],s)
+	if flipped:
+		a.entry = Layout.opposite(a.entry)
+	var network := Layout.compile_network(layout,owned,creative,a)
+	if network.error:
+		return network.error
+	if flipped:
+		# The loop seam may move. Mirror within the selected piece and let
+		# anchor() resolve its old entrance to the following piece at zero.
+		var part: Dictionary = network.by_id[a.piece]
+		a = Layout.anchor(network.routes[part.component],part.start+(part.length-a.offset_m))
+	if not _bind(network,a):
+		return "end"
+	path = network
 	train.anchor = a
+	train.direction = 1
+	train.meters = 0.0
+	train.speed = 36.0
+	train.running = false
 	view.following = false
-	_bind(path,a)
+	revision += 1
+	return ""
+
+func collect_train() -> String:
+	if train.running:
+		return "moving"
+	if not on_rails():
+		return "target"
+	train.anchor = {}
+	view.following = false
+	_bind(path,{})
 	revision += 1
 	return ""
 
 func position_m() -> float:
 	return Layout.distance(path,train.anchor) if on_rails() else 0.0
 
+# The compiled route always points towards the locomotive's A end.
+# Measure from the leading coupler, including after a flipped placement.
+func remaining_m() -> float:
+	if not on_rails() or path.route.closed:
+		return INF
+	var s := position_m()
+	if train.direction > 0:
+		return maxf(0.0,path.route.length-Layout.COUPLER_A_M-s)
+	return maxf(0.0,s+Layout.COUPLER_B_M)
+
+func at_end() -> bool:
+	return remaining_m() <= END_EPS_M
+
+func actual_speed_kmh() -> float:
+	if not on_rails() or not train.running:
+		return 0.0
+	var d := remaining_m()
+	if d <= END_EPS_M:
+		return 0.0
+	return minf(train.speed,sqrt(2.0*BRAKE_MPS2*d)*3.6)
+
 func tick(seconds: float) -> void:
 	if not on_rails() or not train.running or not is_finite(seconds) or seconds <= 0:
 		return
-	var delta_m: float = train.direction * train.speed / 3.6 * seconds
+	var speed: float = train.speed / 3.6
+	if speed <= 0:
+		train.running = false
+		return
+	var travel := speed*seconds
+	if not path.route.closed:
+		var d := remaining_m()
+		var cruise := maxf(0.0,d-speed*speed/(2.0*BRAKE_MPS2))
+		if travel > cruise:
+			# Split the step exactly at the start of braking. The remaining
+			# distance determines the safe speed even on a mid-stop reload.
+			var braking_time := seconds-cruise/speed
+			var entry_speed := minf(speed,sqrt(2.0*BRAKE_MPS2*d))
+			var exit_speed := maxf(0.0,entry_speed-BRAKE_MPS2*braking_time)
+			travel = d-exit_speed*exit_speed/(2.0*BRAKE_MPS2)
+		if d-travel <= END_EPS_M:
+			travel = d
+			train.running = false
+	var delta_m: float = train.direction * travel
 	if is_finite(train.meters + delta_m):
 		train.meters += delta_m
 		train.anchor = Layout.anchor(path.route,position_m()+delta_m)
@@ -262,7 +348,10 @@ func _check(candidate: Dictionary) -> Dictionary:
 		var touched: Array = layout.tracks.keys().filter(func(id): return layout.tracks[id] != candidate.tracks.get(id))
 		if Layout.occupied(path,train.anchor,touched):
 			return {"error":"occupied"}
-	if not _bind(network,train.anchor):
+	if not _bind(network,train.anchor,train.running):
+		return {"error":"park"}
+	# History cannot open the loop under a deployed train, even at rest.
+	if path.route.closed and not network.route.closed:
 		return {"error":"park"}
 	return network
 

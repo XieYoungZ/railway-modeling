@@ -24,8 +24,10 @@ func chord(s: float) -> Transform3D:
 	b = route.sample(s - d)
 	return Transform3D(Basis(Vector3.UP, atan2(b.z-a.z, a.x-b.x)), (a+b)*0.5)
 
-func place(s: float) -> void:
-	var d := HALF_SPAN
+func place(s: float, flipped := false) -> void:
+	# During preview the graph is immutable. Swap pivots and face both trucks
+	# along the negative tangent, just as on the committed reversed route.
+	var d := -HALF_SPAN if flipped else HALF_SPAN
 	var a: Transform3D
 	var b: Transform3D
 	for iteration in 3:
@@ -35,5 +37,6 @@ func place(s: float) -> void:
 	var axis := a.origin - b.origin
 	body.position = (a.origin + b.origin) * 0.5
 	body.rotation.y = atan2(-axis.z, axis.x)
-	front.rotation.y = angle_difference(body.rotation.y, a.basis.get_euler().y)
-	back.rotation.y = angle_difference(body.rotation.y, b.basis.get_euler().y)
+	var heading := body.rotation.y + (PI if flipped else 0.0)
+	front.rotation.y = angle_difference(heading, a.basis.get_euler().y)
+	back.rotation.y = angle_difference(heading, b.basis.get_euler().y)

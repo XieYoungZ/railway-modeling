@@ -6,6 +6,8 @@ const Slot := preload("res://scripts/core/workshop_save.gd")
 const WorkshopHUD := preload("res://scripts/ui/workshop_hud.gd")
 const Bench := preload("res://scripts/railway/bench.gd")
 const Builder := preload("res://scripts/construction/rail_builder.gd")
+const Placement := preload("res://scripts/construction/vehicle_placement.gd")
+var placement := Placement.new()
 var builder := Builder.new()
 var part_code: String:
 	get: return builder.code
@@ -36,6 +38,7 @@ func restore() -> void:
 	if OS.has_feature("web"):
 		web_storage = JavaScriptBridge.get_interface("railwayStorage")
 	builder.setup(self)
+	placement.setup(self)
 	add_child(bench)
 	add_child(ghost)
 	for i in route.parts.size():
@@ -125,15 +128,11 @@ func apply_layout() -> void:
 	motion.model.visible = on_rails()
 	fault = check_layout()
 	if on_rails():
-		initial_m = fposmod(session.position_m()-motion.meters,route.length)
-		solver.place(initial_m+motion.meters)
-		sound.setup(route,initial_m)
-		sound.previous = motion.meters
+		solver.place(session.position_m())
 	else:
 		motion.running = false
 		following = false
-		sound.update_sound(0,false,muted,0,motion.meters,0,0)
-		sound.joints.clear()
+		sound.update_sound(0,false,muted,0,0,0)
 	bench.visible = session.layout.props.has("bench1")
 	if bench.visible:
 		place_mesh(bench,session.layout.props.bench1)
@@ -151,17 +150,16 @@ func sync_train() -> void:
 	if not on_rails():
 		return
 	var t := session.train
-	t.anchor = Layout.anchor(route,initial_m+motion.meters)
-	t.meters = motion.meters
+	# The session owns the track anchor and odometer. Only copy controls.
 	t.direction = motion.direction
 	t.running = motion.running
 	t.speed = motion.speed
 
 func save_now() -> bool:
+	sync_train()
 	if restoring or read_only or fault >= 0:
 		dirty = false
 		return false
-	sync_train()
 	session.view = {"focus":[focus.x,focus.y,focus.z],"zoom":zoom,"tilt":tilt,
 		"yaw":yaw,"muted":muted,"n_units":n_units,"following":following}
 	saved = Slot.write_state(save_path,session.snapshot(),session.profile)
@@ -220,20 +218,22 @@ func pick_part(code: String) -> void:
 	builder.pick(code)
 
 func toggle_train() -> void:
+	if not on_rails():
+		placement.begin()
+		return
+	placement.cancel()
 	builder.cancel()
 	sync_train()
-	var error := session.toggle_train()
+	var error := session.collect_train()
 	if error:
 		ui.message(explain(error))
 		return
 	ui.pack.cancel()
-	if on_rails() and tool == "parts":
-		tool = "network"
 	apply_layout()
 	evaluate()
 	refresh()
 	save_now()
-	ui.message("RS-1 已上轨" if on_rails() else "已收车，可拆除任意轨件")
+	ui.message("已收车，可重新铺轨")
 
 func plan_layout(action: String, id := "") -> void:
 	intent = {"action":action}
@@ -284,6 +284,7 @@ func evaluate() -> void:
 	ui.queue_redraw()
 
 func cancel() -> void:
+	placement.cancel()
 	builder.cancel()
 	dragging = false
 	intent = {}
@@ -307,18 +308,64 @@ func set_editor(open: bool) -> void:
 	refresh()
 	changed()
 
-func toggle_run() -> void:
-	if on_rails():
-		super.toggle_run()
+func can_drive() -> bool:
+	if placement.active:
+		ui.message("请先放车或按 Esc 取消")
+	elif not on_rails():
+		ui.message("请先在轨道上放车")
 	else:
-		ui.message("请先在闭环上放车")
+		return true
+	return false
+
+func actual_speed_kmh() -> float:
+	return session.actual_speed_kmh()
+
+func at_end() -> bool:
+	return session.at_end()
+
+func _end_notice() -> void:
+	if editor and tool == "parts" and ui.visible:
+		ui.message("已到尽头，请到「线路」换向发车")
+	else:
+		ui.message("已到尽头，按 F 换向后发车")
+
+func _advance_train(dt: float) -> void:
+	session.tick(dt)
+	motion.meters = session.train.meters
+	motion.running = session.train.running
+	motion.roll()
+	solver.place(session.position_m())
+	if not route.closed:
+		ui.pack.queue_redraw()
+	if not motion.running:
+		edit_delay = 0.0
+		ui.pack.cancel()
+		evaluate()
+		ui.sync()
+		_end_notice()
+
+func toggle_run() -> void:
+	if not can_drive():
+		return
+	if not motion.running and at_end():
+		_end_notice()
+		return
+	super.toggle_run()
 
 func set_speed(target: float) -> void:
-	if on_rails():
+	if not can_drive() or not is_finite(target):
+		return
+	if at_end():
+		motion.speed = clampf(target,0.0,max_speed)
+		ui.sync()
+		_end_notice()
+		changed()
+	else:
 		super.set_speed(target)
+	sync_train()
 
 func reverse() -> void:
-	if on_rails():
+	if can_drive():
 		super.reverse()
 
 func blow_horn() -> void:
@@ -326,7 +373,10 @@ func blow_horn() -> void:
 		super.blow_horn()
 
 func update_audio(dt: float) -> void:
-	if on_rails():
+	if placement.active:
+		# Previewing a new location must not drag the idle sound along with it.
+		sound.update_sound(dt,false,muted,0,0,0)
+	elif on_rails():
 		super.update_audio(dt)
 
 func toggle_follow() -> void:
@@ -373,7 +423,6 @@ func explain(error: String) -> String:
 		"connection","joint": return "两端没有对齐"
 		"park": return "请先停车并收车，再改动线路"
 		"moving": return "请先停车再收车"
-		"open": return "需要至少一条闭环线路"
 		"occupied": return "列车占用，请等车尾驶离"
 		"clearance": return "离长椅太近，请向外移动" if tool == "parts" else "离轨道太近，请向外移动"
 		"prop": return "超出桌面，请移回板内"
@@ -401,6 +450,7 @@ func remove_bench() -> void:
 		after_edit("长椅已收回")
 
 func undo(redo := false) -> void:
+	placement.cancel()
 	sync_train()
 	var result := session.history(redo)
 	if result:
@@ -492,17 +542,20 @@ func update_camera() -> void:
 	camera.position += (camera.basis.x*right + camera.basis.y*(top-bottom))*0.5*camera.size/logical.y
 	if editor and tool == "parts" and ui.visible:
 		builder.camera_changed()
+	if placement.active and placement.pointer.is_finite():
+		placement.point(placement.pointer)
 	ui.queue_redraw()
 
 func reset() -> void:
 	if not on_rails():
 		show_all()
 		return
-	# The odometer can span previous layouts. A reset starts fresh on this
-	# route and must use the same seam offset as a newly placed train.
-	initial_m = Session.home_m(route)
-	sound.setup(route,initial_m)
-	sound.previous = 0.0
+	placement.cancel()
+	# Open lines have no home position. Reset the controller in place.
+	session.train.meters = 0.0
+	initial_m = Session.home_m(route) if route.closed else session.position_m()
+	if route.closed:
+		session.train.anchor = Layout.anchor(route,initial_m)
 	super.reset()
 	evaluate()
 	ui.sync()
@@ -517,12 +570,16 @@ func _notification(what: int) -> void:
 		dragging = false
 		if builder.app:
 			builder.leave_board()
+		placement.cancel()
 
 # Control nodes consume events over the tray. Clear the cursor there as
 # well, including a drag released outside the viewport's work area.
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouse and editor and tool == "parts" and ui.visible and not ui.on_board(event.position):
-		builder.leave_board()
+	if event is InputEventMouse and editor and ui.visible and placement.app:
+		if placement.mouse(event):
+			get_viewport().set_input_as_handled()
+		elif tool == "parts" and not ui.on_board(event.position):
+			builder.leave_board()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -534,6 +591,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			ui.visible = true
 			set_editor(not editor)
 			return
+		if placement.active:
+			match event.keycode:
+				KEY_ESCAPE:
+					placement.cancel()
+					return
+				KEY_F:
+					placement.flip()
+					return
+				KEY_ENTER,KEY_KP_ENTER:
+					placement.commit()
+					return
+				KEY_DELETE:
+					if on_rails():
+						toggle_train()
+					return
 		if event.keycode == KEY_ESCAPE:
 			if editor and ui.visible and tool == "parts" and (builder.move_tool or builder.proposal):
 				builder.set_move(false)
@@ -591,6 +663,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if editor and ui.visible:
 			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+				if placement.active:
+					return
 				if tool == "parts":
 					builder.click(event.position,event.pressed)
 					return

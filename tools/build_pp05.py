@@ -1,4 +1,4 @@
-"""Build and verify Railway_PP05cd_Win64.zip with the unmodified Godot player."""
+"""Build and verify Railway_PP05e2_Win64.zip with the unmodified Godot player."""
 import argparse
 import hashlib
 import os
@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SIM = ROOT / 'simulator'
-NAME = 'Railway_PP05cd'
+NAME = 'Railway_PP05e2'
 ZIP = NAME + '_Win64.zip'
 # templates/windows_release_x86_64.exe from the verified 4.7.2 TPZ (Godot 4.7.2 standard export templates).
 TEMPLATE_SHA = 'd34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562'
@@ -20,16 +20,18 @@ NOTICES = ('assets/Godot-LICENSE.txt', 'assets/OFL.txt', 'scripts/audio/SOURCES.
 # Run outside res:// so the verifier itself never ships in the game.
 PROBE = '''extends SceneTree
 func _initialize() -> void:
-    var ok: bool = ProjectSettings.get_setting("application/config/version") == "0.3.0-pp05cd.1"
+    var ok: bool = ProjectSettings.get_setting("application/config/version") == "0.3.1-pp05e2.1"
     ok = ok and ProjectSettings.get_setting("application/config/name") == "Railway Simulator"
     ok = ok and ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/workshop.tscn"
     ok = ok and not DirAccess.dir_exists_absolute("res://tests")
     for path in ["scenes/workshop.tscn", "scenes/main.tscn", "assets/stock.json",
-            "assets/tracks.json", "assets/Label.otf", "scripts/audio/train_audio.gd"]:
+            "assets/tracks.json", "assets/Label.otf", "scripts/audio/train_audio.gd",
+            "scripts/audio/brake.wav", "scripts/construction/vehicle_placement.gd",
+            "scripts/construction/train_snap.gd", "scripts/ui/rs1_badge.gd"]:
         if not ResourceLoader.exists("res://" + path):
-            push_error("Missing PP05cd resource: " + path)
+            push_error("Missing PP05e2 resource: " + path)
             ok = false
-    print("PP05cd pack verified: ", ok)
+    print("PP05e2 pack verified: ", ok)
     quit(0 if ok else 1)
 '''
 
@@ -71,9 +73,9 @@ def build(template, output):
         raise ValueError('Expected the official Godot 4.7.2 Windows x86_64 release template')
     if not subprocess.check_output(['godot', '--version'], text=True).startswith('4.7.2.stable.official.'):
         raise ValueError('Use Godot 4.7.2 standard')
-    guide = ROOT / 'docs/play/PP05cd.txt'
+    guide = ROOT / 'docs/play/controls.txt'
     if not guide.read_text(encoding='utf-8-sig').strip():
-        raise ValueError('Missing PP05cd instructions')
+        raise ValueError('Missing PP05e2 instructions')
     subprocess.run([sys.executable, 'prepare.py'], cwd=SIM, check=True)
     godot(SIM, '--import')
     output.mkdir(exist_ok=True, parents=True)
@@ -84,7 +86,7 @@ def build(template, output):
         probe = folder / 'verify.gd'
         probe.write_text(PROBE, encoding='utf-8')
         godot(SIM, '--export-pack', 'Windows x64', str(pack))
-        godot(folder, '--main-pack', str(pack), '--script', str(probe), expect='PP05cd pack verified: true')
+        godot(folder, '--main-pack', str(pack), '--script', str(probe), expect='PP05e2 pack verified: true')
         godot(folder, '--main-pack', str(pack), '--script', str(SIM / 'tests/inspect.gd'), expect='PASS GD01-03')
         # A fresh launch may autosave. Isolate it from the builder's real user data.
         env = dict(os.environ, XDG_DATA_HOME=str(folder / 'local'), APPDATA=str(folder / 'local'))

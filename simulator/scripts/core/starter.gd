@@ -57,7 +57,7 @@ func _ready() -> void:
 	hud.setup(self)
 	get_viewport().size_changed.connect(refresh)
 	add_child(sound)
-	sound.setup(route,initial_m)
+	sound.setup()
 	restore()
 	restoring = false
 	update_audio(0.0)
@@ -333,7 +333,7 @@ func update_audio(dt: float) -> void:
 	var distance := offset.distance_to(ear)
 	var pan := clampf(offset.dot(camera.basis.x)*zoom/120.0,-1,1)
 	sound.update_sound(dt,stage==Stage.DRIVE,muted,
-		motion.speed if motion.running else 0.0,motion.meters,distance,pan)
+		actual_speed_kmh(),distance,pan)
 
 func toggle_units() -> void:
 	n_units = not n_units
@@ -344,10 +344,19 @@ func toggle_inventory() -> void:
 	inventory = not inventory
 	refresh()
 
+func actual_speed_kmh() -> float:
+	return motion.speed if motion.running else 0.0
+
+func at_end() -> bool:
+	return false
+
+func _advance_train(dt: float) -> void:
+	motion.tick(dt)
+	solver.place(initial_m + motion.meters)
+
 func _physics_process(dt: float) -> void:
 	if motion.running:
-		motion.tick(dt)
-		solver.place(initial_m + motion.meters)
+		_advance_train(dt)
 		if following:
 			update_camera()
 		hud.queue_redraw()

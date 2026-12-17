@@ -194,6 +194,9 @@ static func _walk(first: Array, parts: Dictionary, mates: Dictionary) -> Route:
 			break
 	return route
 
+static func opposite(entry: String) -> String:
+	return "B" if entry == "A" else "A"
+
 static func compile_network(layout: Dictionary, owned: Dictionary, creative := false, facing := {}) -> Dictionary:
 	if layout.size() != 3 or not layout.get("tracks") is Dictionary \
 			or not layout.get("links") is Array or not layout.get("props") is Dictionary:
@@ -246,12 +249,13 @@ static func compile_network(layout: Dictionary, owned: Dictionary, creative := f
 		if parts[port[0]].has("component"):
 			continue
 		var route := _walk(port,parts,mates)
-		# A changed first ID can reverse the natural order of a ring. Preserve
-		# the live consist's forward axis without making it a topology datum.
-		if route.closed and not facing.is_empty():
+		# An anchor's entry defines the front of the locomotive. Reverse a
+		# line from its other free port, or a loop from the same first piece.
+		if not facing.is_empty():
 			for p in route.parts:
-				if is_same(p.id,facing.get("piece")) and is_same(facing.get("entry"),"B" if p.entry == "A" else "A"):
-					route = _walk([port[0],"B"],parts,mates)
+				if is_same(p.id,facing.get("piece")) and is_same(facing.get("entry"),opposite(p.entry)):
+					var first: Dictionary = route.parts[0] if route.closed else route.parts.back()
+					route = _walk([first.id,opposite(first.entry)],parts,mates)
 					break
 		for p in route.parts:
 			var canonical: Dictionary = parts[p.id]
@@ -263,13 +267,21 @@ static func compile_network(layout: Dictionary, owned: Dictionary, creative := f
 		"length":total, "open_ports":openings}
 
 static func anchor(route: Route, s: float) -> Dictionary:
-	if route.parts.is_empty():
+	if route.parts.is_empty() or not is_finite(s):
 		return {}
 	var d := fposmod(s,route.length) if route.closed else clampf(s,0,route.length)
 	for i in range(route.parts.size()-1,-1,-1):
 		var p := route.parts[i]
 		if d >= p.start:
-			var offset: float = p.length if not route.closed and d == route.length else d-p.start
+			var offset: float = d-p.start
+			# Roundoff at a joint can produce a full-length offset. Store the
+			# next entry at zero, except for the free end of an open line.
+			if offset >= p.length or d == route.length:
+				if i+1 < route.parts.size() or route.closed:
+					p = route.parts[(i+1)%route.parts.size()]
+					offset = 0.0
+				else:
+					offset = p.length
 			return {"piece":p.id,"entry":p.entry,"offset_m":offset}
 	return {}
 

@@ -1,5 +1,6 @@
 extends "res://scripts/ui/starter_hud.gd"
-## PP05c/d. Screen-space construction guides follow the real rail endpoints.
+## Screen-space guides follow the actual rail endpoints and RS-1 couplers.
+const Badge := preload("res://scripts/ui/rs1_badge.gd")
 const WIDTH := 302.0
 const PINE := Color("102f2c")
 const DEEP := Color("123d36")
@@ -38,6 +39,11 @@ func setup(controller: Node) -> void:
 	key("seat","长椅",app.switch_tool.bind("bench"))
 	key("network","线路",app.switch_tool.bind("network"),"收车、拆轨、清空或重铺 M1-PC")
 	key("train","收车",app.toggle_train)
+	key("vehicle","车辆",app.placement.begin,"选择 RS-1 的上轨位置")
+	key("face","翻转车头    F",app.placement.flip)
+	key("drop","确认放车",app.placement.commit,"Enter")
+	key("back","取消",app.placement.cancel,"Esc")
+	key("collect","收回机车",app.toggle_train,"Delete")
 	key("clear","清空",app.plan_layout.bind("clear"))
 	key("example","分段示例",app.plan_layout.bind("example"))
 	key("kit","重铺首盒",app.plan_layout.bind("kit"))
@@ -104,7 +110,7 @@ func sync() -> void:
 	tray.position = Vector2(0,size.y-154)
 	if parts:
 		tray.sync(w)
-	pack.visible = app.on_rails() and not parts
+	pack.visible = app.on_rails() and not parts and not app.placement.active
 	pack.position = Vector2((w-PowerPack.WIDTH)*0.5,size.y-144)
 	pack.queue_redraw()
 	for b in buttons.values():
@@ -123,10 +129,18 @@ func sync() -> void:
 		var selected: bool = not app.intent.is_empty()
 		var has_bench: bool = app.session.layout.props.has("bench1")
 		var x := w+20
-		show_key("parts",x,78,61,"ink" if parts else "soft")
-		show_key("network",x+67,78,61,"ink" if network else "soft")
-		show_key("rails",x+134,78,61,"ink" if rail else "soft")
-		show_key("seat",x+201,78,61,"ink" if app.tool == "bench" else "soft")
+		show_key("parts",x,78,49,"ink" if parts else "soft")
+		show_key("network",x+53,78,49,"ink" if network else "soft")
+		show_key("vehicle",x+106,78,50,"ink" if app.placement.active else "soft")
+		show_key("rails",x+160,78,49,"ink" if rail else "soft")
+		show_key("seat",x+213,78,49,"ink" if app.tool == "bench" else "soft")
+		if app.placement.active:
+			show_key("face",x,360,262,"gold",true,44)
+			show_key("drop",x,416,165,"ink",not app.placement.target.is_empty() and not app.placement.problem,42)
+			show_key("back",x+175,416,87,"soft",true,42)
+			show_key("collect",x,size.y-110,262,"soft",app.on_rails())
+			queue_redraw()
+			return
 		show_key("undo",x,size.y-110,127,"soft",not app.session.past.is_empty())
 		show_key("redo",x+135,size.y-110,127,"soft",not app.session.future.is_empty())
 		if parts:
@@ -134,8 +148,8 @@ func sync() -> void:
 			queue_redraw()
 			return
 		if network:
-			buttons.train.text = "收车" if pack.visible else "放车"
-			var can_toggle: bool = not app.motion.running if pack.visible else loop_count() > 0
+			buttons.train.text = "收车" if app.on_rails() else "放车"
+			var can_toggle: bool = not app.motion.running and app.placed > 0
 			show_key("train",x,363,262,"gold",can_toggle,42)
 			show_key("clear",x,417,60,"soft",app.placed > 0 or has_bench)
 			show_key("example",x+68,417,93)
@@ -250,9 +264,16 @@ func network_panel(x: float) -> void:
 			title = "拆除 " + str(part.get("code","轨件"))
 			detail = "确认后将轨件收回库存"
 		_:
-			if pack.visible:
+			if app.on_rails():
 				title = "列车运行中" if app.motion.running else "列车已停稳"
-				detail = "先停车，再收车并选择轨件" if app.motion.running else "请先收车，再选择轨件拆除"
+				detail = "停车后可以移车或收车" if app.motion.running else "拖动机车移位，收车后可拆轨"
+				if app.at_end():
+					title = "已到线路尽头"
+					detail = "按 F 换向，再按空格发车"
+				elif not app.route.closed:
+					if app.motion.running and app.actual_speed_kmh() < app.motion.speed:
+						title = "正在自动减速"
+					detail = "距尽头 " + distance_label(app.session.remaining_m()) + "   ·   自动停车"
 			elif not app.placed:
 				title = "暂无轨件"
 				detail = "重铺首盒后即可放车"
@@ -269,10 +290,13 @@ func inspector() -> void:
 	draw_rect(Rect2(w,0,WIDTH,size.y),PAPER)
 	var x := w+20
 	var parts: bool = app.tool == "parts"
-	write(Vector2(x,42),"轨道零件" if parts else "自由建造",23,INK)
-	write(Vector2(x,40),"PARTS    /    33" if parts else "WORKSHOP",13,DIM,262,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x,42),"车辆上轨" if app.placement.active else ("轨道零件" if parts else "自由建造"),23,INK)
+	write(Vector2(x,40),"RS-1    /    01" if app.placement.active else ("PARTS    /    33" if parts else "WORKSHOP"),13,DIM,262,HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(x,size.y-124),Vector2(x+262,size.y-124),Color("cbd3c8"))
 	write(Vector2(x,size.y-31),"右键平移    中键旋转    滚轮缩放",14,DIM)
+	if app.placement.active:
+		vehicle_panel(x)
+		return
 	if parts:
 		parts_panel(x)
 		return
@@ -357,7 +381,9 @@ func network_guides() -> void:
 		draw_circle(pos,2.5,PINE,true,-1,true)
 
 func guides() -> void:
-	if app.tool == "parts":
+	if app.placement.active:
+		vehicle_guides()
+	elif app.tool == "parts":
 		parts_guides()
 	elif app.tool == "network":
 		network_guides()
@@ -400,15 +426,11 @@ func _draw() -> void:
 	write(Vector2(35,29),"RAILWAY     /     WORKSHOP",14,PALE)
 	write(Vector2(35,55),"%d 节    ·    总长 " % app.placed+distance_label(app.session.path.length),18,PAPER)
 	if not tray.visible and not pack.visible:
-		rail_icon(w*0.5-189,size.y-93,104,DEEP.lightened(0.17))
-		rail_icon(w*0.5+85,size.y-93,104,DEEP.lightened(0.17))
-		write(Vector2(0,size.y-86),"RS-1  已收车",20,GOLD,w,HORIZONTAL_ALIGNMENT_CENTER)
-		var tip := "在「线路」中点击放车，将机车放回闭环"
-		if not loop_count():
-			tip = "暂无闭环，可撤销拆轨或在「线路」中重铺首盒"
-		if not app.editor:
-			tip = "点击「建造」打开「线路」，铺好闭环后即可放车"
-		write(Vector2(0,size.y-51),tip,16,PALE,w,HORIZONTAL_ALIGNMENT_CENTER)
+		if app.editor:
+			vehicle_dock()
+		else:
+			var tip := "点击「建造」选择车辆，再拖到轨道上"
+			write(Vector2(0,size.y-71),tip,17,PALE,w,HORIZONTAL_ALIGNMENT_CENTER)
 	elif pack.visible and w > 960:
 		write(Vector2(20,size.y-89),"空格    启停",15,GOLD)
 		write(Vector2(20,size.y-59),"F         换向",15,PALE)
@@ -438,7 +460,7 @@ func parts_buttons(x: float) -> void:
 		show_key("take",x+135,446,127,"gold",true,42)
 	else:
 		buttons.train.text = "放车" if parked else "收车"
-		show_key("train",x+135,446,127,"gold",loop_count() > 0 if parked else not app.motion.running,42)
+		show_key("train",x+135,446,127,"gold",app.placed > 0 if parked else not app.motion.running,42)
 
 func parts_panel(x: float) -> void:
 	var b: RefCounted = app.builder
@@ -476,6 +498,9 @@ func parts_panel(x: float) -> void:
 	if app.on_rails():
 		title = "列车运行中" if app.motion.running else "列车已停稳"
 		detail = "按空格停车，再收车铺轨" if app.motion.running else "点击收车后可改动线路"
+		if app.at_end():
+			title = "已到线路尽头"
+			detail = "到「线路」换向，或收车铺轨"
 	elif b.problem:
 		title = "暂时不能放置"
 		detail = app.explain(b.problem)
@@ -536,3 +561,110 @@ func parts_guides() -> void:
 	mid.y = clampf(mid.y-45,78,size.y-189)
 	box(Rect2(mid-Vector2(66,0),Vector2(132,28)),PINE,7)
 	write(Vector2(mid.x-66,mid.y+20),caption,14,color,132,HORIZONTAL_ALIGNMENT_CENTER)
+
+func card_rect() -> Rect2:
+	return Rect2((w-644)*0.5,size.y-132,352,110)
+
+func card_hit(at: Vector2) -> bool:
+	return app.editor and not tray.visible and not pack.visible and card_rect().has_point(at/factor)
+
+func vehicle_dock() -> void:
+	var p: RefCounted = app.placement
+	var card := card_rect()
+	var corner := card.position
+	if p.active:
+		box(card.grow(3),MINT,12)
+	box(card,PAPER,10)
+	box(Rect2(corner+Vector2(10,14),Vector2(5,82)),ACCENT,2)
+	Badge.draw(self,corner+Vector2(25,20),p.flipped)
+	var text := corner+Vector2(222,31)
+	write(text,"C&NW   /   1066",13,DIM)
+	write(text+Vector2(0,28),"ALCO RS-1",19,INK)
+	write(text+Vector2(0,54),distance_label(Layout.COUPLER_A_M-Layout.COUPLER_B_M),14,DIM)
+	var guide := corner+Vector2(383,33)
+	var heading := "拖动机车到轨道"
+	var tip := "也可点击车卡，再点轨道"
+	if not app.placed:
+		heading = "先铺一段轨道"
+		tip = "在「零件」中选一节 S248PC"
+	elif p.active:
+		heading = "选择上轨位置"
+		tip = "对准轨道，点击或松开鼠标"
+	elif app.on_rails():
+		heading = "RS-1 已停放"
+		tip = "拖动车卡或机车，重新选择位置"
+	write(guide,heading,20,GOLD)
+	write(guide+Vector2(0,30),tip,15,PAPER)
+	write(guide+Vector2(0,56),"F   翻转车头     ·     Esc   取消" if p.active else "闭环可绕行    /    尽头自动停车",14,PALE)
+
+func vehicle_panel(x: float) -> void:
+	var p: RefCounted = app.placement
+	var title := "等待吸附"
+	var detail := "移到轨道上预览机车位置"
+	var name := "选择线路"
+	var length := "—"
+	var kind := "共 %d 条" % app.session.path.routes.size()
+	var tint := PALE
+	if not app.placed:
+		title = "桌面上没有轨道"
+		detail = "先从「零件」开始铺轨"
+	elif p.target:
+		var line: RefCounted = app.session.path.routes[p.target.component]
+		name = "线路   %02d" % (p.target.component+1)
+		length = distance_label(line.length)
+		kind = "闭环" if line.closed else "开放线路"
+		tint = MINT if line.closed else ACCENT
+		title = "已吸附，可放车"
+		detail = "车头朝箭头方向，按 F 翻转" if line.closed else "沿箭头行车，到尽头自动停车"
+		if p.problem:
+			title = "无法放车"
+			detail = p.reason()
+	box(Rect2(x,136,262,138),PINE)
+	write(Vector2(x+16,170),name,20,PAPER)
+	write(Vector2(x+14,169),kind,14,tint,232,HORIZONTAL_ALIGNMENT_RIGHT)
+	draw_line(Vector2(x+16,187),Vector2(x+246,187),DEEP,2)
+	write(Vector2(x+16,216),"线路长度",14,PALE)
+	write(Vector2(x+14,216),length,16,PAPER,232,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x+16,250),"车钩间距",14,PALE)
+	write(Vector2(x+14,250),distance_label(Layout.COUPLER_A_M-Layout.COUPLER_B_M),16,PAPER,232,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x,309),title,18,ORANGE if p.problem else INK)
+	write(Vector2(x,336),detail,15,DIM)
+	write(Vector2(x,490),"回车确认    /    Esc 取消",14,DIM,262,HORIZONTAL_ALIGNMENT_CENTER)
+
+func vehicle_guides() -> void:
+	var p: RefCounted = app.placement
+	if not p.target:
+		if p.pointer.is_finite() and on_board(p.pointer):
+			var pos: Vector2 = p.pointer/factor
+			draw_arc(pos,12,0,TAU,24,PINE,4,true)
+			draw_arc(pos,12,0,TAU,24,ACCENT,2,true)
+			draw_circle(pos,2,PINE)
+			if p.dragging:
+				var badge := pos+Vector2(15,-48)
+				badge.x = clampf(badge.x,6,w-110)
+				badge.y = maxf(badge.y,78)
+				box(Rect2(badge,Vector2(104,41)),PAPER,6)
+				write(badge+Vector2(0,26),"RS-1    1066",14,INK,104,HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	var line: RefCounted = app.session.path.routes[p.target.component]
+	var s: float = p.target.s
+	var center: Vector2 = app.camera.unproject_position(line.sample(s))/factor
+	if p.problem:
+		draw_circle(center,13,PINE)
+		for sign_x in [-1,1]:
+			var offset := Vector2(6*sign_x,6)
+			draw_line(center-offset,center+offset,INVALID,3,true)
+		return
+	# Put an arrow beyond the long hood and a stop mark behind the short hood.
+	# Use the rigid body frame, so these agree with the trucks on reversed arcs.
+	var frame: Transform3D = app.motion.model.transform
+	var front: Vector2 = app.camera.unproject_position(frame*Vector3(Layout.COUPLER_A_M,1,0))/factor
+	var rear: Vector2 = app.camera.unproject_position(frame*Vector3(Layout.COUPLER_B_M,1,0))/factor
+	var axis := (front-rear).normalized()
+	var side := axis.orthogonal()
+	for end in [front+axis*7,rear-axis*7]:
+		draw_line(end-side*11,end+side*11,PINE,5,true)
+		draw_line(end-side*10,end+side*10,MINT,2,true)
+	var tip := front+axis*28
+	draw_colored_polygon(PackedVector2Array([tip,tip-axis*16+side*11,tip-axis*16-side*11]),PINE)
+	draw_colored_polygon(PackedVector2Array([tip-axis*4,tip-axis*14+side*7,tip-axis*14-side*7]),ACCENT)

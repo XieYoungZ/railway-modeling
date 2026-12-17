@@ -1,4 +1,4 @@
-# Railway Simulator · 沙盘工坊 · 0.3.0-pp05cd.1
+# Railway Simulator · 沙盘工坊 · 0.3.1-pp05e2.1
 
 这是独立的 Godot 4.7.2 标准版工程。进入 [workshop.tscn](scenes/workshop.tscn)，新玩家从创意模式空桌开始，旧玩家继续已有沙盘。保留首盒预设、RS-1 行车和 GD04 机械展示台。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
@@ -6,9 +6,11 @@
 
 ## 当前版本 · 沙盘工坊
 
-[下载和启动](../README.md) · [玩家指南](../docs/play/README.md) · [随包说明](../docs/play/PP05cd.txt) · [从源码复现和导出](#source) · [回归记录](../docs/planning/ROADMAP.md#verification)
+[下载和启动](../README.md) · [玩家指南](../docs/play/README.md) · [随包说明](../docs/play/controls.txt) · [从源码复现和导出](#source) · [回归记录](../docs/planning/ROADMAP.md#verification)
 
 从 GitHub 下载完整仓库后，先运行 [prepare.py](prepare.py) 准备模型和轨件数据，再在 Godot 导入 [project.godot](project.godot)。按 F5 启动默认工坊。当前源码 ZIP 不附带导出的 Windows 可执行文件。
+
+「车辆」选择 RS-1，拖到开放线或闭环上按空格发车。开放线会根据当前行驶方向减速停在尽头，按 F 换向，再按空格开回去。预览时按 F 翻转，Esc 取消。保存时仍使用 v3 轨件锚点，收车才能拆轨。
 
 「换轨」可领取免费扩展和等长替换。「长椅」可单击或拖动定位，R 旋转，回车确认。旧存档迁移、库存和布局的关系见[存储说明](../docs/development/ARCHITECTURE.md#profile)。
 
@@ -26,7 +28,7 @@
 | 指向旋钮滚动滚轮，或按 ↑ / ↓ | 每次微调 1 km/h。仪表大字显示实际速度，小字显示设定速度。 |
 | 发车、停车或空格 | 停车保留设定，再按一次按原设定发车。若设定为零则从 8 km/h 开始。 |
 | 停车后点前进、倒车或按 F | 换向。行车中锁定方向。复位或 0 回到近侧直道，前进方向停车，设定 36 km/h。 |
-| 鸣笛或 B，静音或 M | 停车时有柴油机怠速。开动后听得到轮轨滚动和按车轴触发的接缝声。移近相机听得更清楚。 |
+| 鸣笛或 B，静音或 M | 停车时有柴油机怠速。行车用连续轮轨声，加速时柴油机声增强，减速时混入制动声。移近相机听得更清楚。 |
 | 保存或 S | 手动写入当前沙盘。下一次打开时，行驶中的列车会自动续跑，停着的车保持停车。 |
 | N 规格、铁路尺寸或 N | 切换标注顺序，保留速度、位置和运行时间。 |
 | 左键拖动、右键拖动、滚轮、双击 | 分别为旋转、平移、缩放、恢复全景。C 跟车，H 隐藏界面，Esc 恢复全景和界面。 |
@@ -127,12 +129,12 @@ godot --headless --script tests/mvp_test.gd
 
 有图形显示时可以把 RAIL_SHOTS 环境变量指向已存在的绝对目录，去掉 --headless 运行检查。scale_test.gd 输出起点、各象限与返回起点五帧。inspect.gd 输出每车五张 PNG。train0 为 RS-1，train1 为 GG1，view0–4 对应界面从左至右。
 
-FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene 设为 `res://scenes/scale_check.tscn`，config/name 设为 `Railway Simulator FL01`。当前导出默认进入 PP05c / PP05d 沙盘工坊。导出 Web 时使用 Godot 4.7.2 标准版的匹配 Web 模板。offline.py 只适配此版本的单线程模板。生成的 HTML 内嵌引擎与 PCK。工坊的网页单文件将浏览器落盘与引擎定期同步排队，保存期间按钮显示「写入中」。手动保存请等到「沙盘已保存」再关页，浏览器禁用本地持久化时请勿依赖重载。
+FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene 设为 `res://scenes/scale_check.tscn`，config/name 设为 `Railway Simulator FL01`。当前导出默认进入 PP05e-2 沙盘工坊。导出 Web 时使用 Godot 4.7.2 标准版的匹配 Web 模板。offline.py 只适配此版本的单线程模板。生成的 HTML 内嵌引擎与 PCK。工坊的网页单文件将浏览器落盘与引擎定期同步排队，保存期间按钮显示「写入中」。手动保存请等到「沙盘已保存」再关页，浏览器禁用本地持久化时请勿依赖重载。
 
 ```sh
 mkdir -p build
 godot --headless --export-release Web build/index.html
-python3 offline.py build build/Railway_PP05cd.html
+python3 offline.py build build/Railway_PP05e2.html
 ```
 
 模型与涂装沿用原项目资产。Godot 遵循 [MIT 许可](assets/Godot-LICENSE.txt)，依赖许可见 [Godot notices](https://godotengine.org/license/)。中文界面使用 Noto Sans CJK SC 的字形子集，见 [SIL OFL](assets/OFL.txt)。扩展界面文案时需同步补充 assets/glyphs.txt 与 Label.otf。
@@ -142,7 +144,7 @@ python3 offline.py build build/Railway_PP05cd.html
 按上文导入工程。安装与 Godot 4.7.2 标准版匹配的 Windows x86_64 导出模板，使用 Python 3.11 或更新版本运行 [打包脚本](../tools/build_pp05.py)。下例从 simulator 目录执行，第一个参数指向官方发布模板。脚本验证哈希、导出入口、运行资源、模板及 ZIP 完整性。Godot 回读检查不覆盖 Windows 真机与安全验收。
 
 ```sh
-python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/pp05cd
+python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/pp05e2
 ```
 
-历史 GD04 使用内嵌资源的单文件 EXE。PP05c / PP05d 需将 Railway_PP05cd.exe 和 Railway_PP05cd.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。
+历史 GD04 使用内嵌资源的单文件 EXE。当前版本需将 Railway_PP05e2.exe 和 Railway_PP05e2.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。

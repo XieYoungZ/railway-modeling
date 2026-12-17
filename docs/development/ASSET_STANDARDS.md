@@ -45,4 +45,4 @@ Godot 工程会得到 `simulator/assets/stock.json` 和两个 GLB，三者均可
 
 [KATO 品番索引](../../assets/tracks/kato_catalog.csv)独立于[线路数据](../../assets/tracks/kato_unitrack.json)。后者记录 33 种固定几何。length_mm 和 radius_mm 是厂商标称尺寸，length_m 和 radius_m 是本项目 1:160 等效值。弧长按角度和半径计算。M1-PC 配方已接入 Godot，详见[规格说明](../reference/TRACK_REFERENCE.md)与[校验](../../tools/test_tracks.py)。轨件计划放在 `assets/tracks/<id>/`，接口包含端点坐标、轨顶高度、出端切线和轨距。长度均为原型米。直轨记录长度，弯轨记录中心线半径和圆心角。基础设施与建筑按 infrastructure、buildings 分组，记录落地原点、占地和连接点。
 
-首盒在 [scripts/audio](../../simulator/scripts/audio/SOURCES.txt) 下保存 24 kHz 单声道 16 位 PCM WAV 和音源说明。通用柴油机和鸣笛由脚本合成，轮轨与接缝沿用 Viewer 的 CC0 和公有领域素材。循环范围写在 Godot 导入配置中。从完整仓库重建音频可使用 [make_samples.py](../../simulator/scripts/audio/make_samples.py)。
+首盒在 [scripts/audio](../../simulator/scripts/audio/SOURCES.txt) 下保存 24 kHz 单声道 16 位 PCM WAV 和音源说明。通用柴油机、制动摩擦和鸣笛由脚本合成，连续轮轨声沿用 Viewer 的 CC0 素材。四路声音独立于轨件数量。循环范围写在 Godot 导入配置中。从完整仓库重建音频可使用 [make_samples.py](../../simulator/scripts/audio/make_samples.py)。

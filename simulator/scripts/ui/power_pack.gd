@@ -175,7 +175,14 @@ func _draw() -> void:
 	if not app:
 		return
 	var run: bool = app.motion.running
-	var actual: float = app.motion.speed if run else 0.0
+	var actual: float = app.actual_speed_kmh()
+	var blocked: bool = app.at_end()
+	var braking: bool = run and actual < app.motion.speed
+	var status := "RS-1   /   1066"
+	if blocked:
+		status = "已到尽头"
+	elif braking:
+		status = "自动减速"
 	var all := Rect2(Vector2.ZERO,size)
 	plate(all,Color("0d2527"),19)
 	plate(Rect2(0,0,WIDTH,HEIGHT-5),Color("436569"),18)
@@ -184,13 +191,17 @@ func _draw() -> void:
 		draw_circle(at,3,Color("819d9b"),true,-1,true)
 		draw_line(at-Vector2(2,0),at+Vector2(2,0),DARK,1)
 	plate(Rect2(21,19,151,95),Color("102729"),10)
-	text_at(Vector2(32,42),"RS-1   /   1066",14,SOFT)
+	text_at(Vector2(32,42),status,14,ORANGE if blocked or braking else SOFT)
 	draw_circle(Vector2(154,36),4.5,GREEN if run else ORANGE,true,-1,true)
 	text_at(Vector2(31,80),"%.1f" % actual,32,GREEN if run else PAPER)
 	text_at(Vector2(118,78),"km/h",14,SOFT)
 	text_at(Vector2(32,102),"设定   %.1f" % app.motion.speed,14,ORANGE)
-	keycap(0,RUN,"停车" if run else "发车",Color("ca5237") if run else ORANGE,PAPER if run else DARK)
-	keycap(1,REVERSE,"前进" if app.motion.direction>0 else "倒车",Color("456365") if run else PAPER,SOFT if run else DARK)
+	if blocked:
+		keycap(0,RUN,"发车",Color("456365"),SOFT)
+		keycap(1,REVERSE,"换向 F",ORANGE,DARK)
+	else:
+		keycap(0,RUN,"停车" if run else "发车",Color("ca5237") if run else ORANGE,PAPER if run else DARK)
+		keycap(1,REVERSE,"前进" if app.motion.direction>0 else "倒车",Color("456365") if run else PAPER,SOFT if run else DARK)
 	dial()
 	keycap(2,HORN,"鸣笛",ORANGE if horn_timer>0 else Color("45686b"),DARK if horn_timer>0 else PAPER)
 	keycap(3,MUTE,"恢复声音" if app.muted else "静音",PAPER if app.muted else Color("45686b"),DARK if app.muted else PAPER)

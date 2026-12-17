@@ -1,4 +1,4 @@
-"""Regenerate FL08 WAVs in a checkout with NumPy. Not used at runtime."""
+"""Regenerate AU01 WAVs in a checkout with NumPy. Not used at runtime."""
 import base64
 from hashlib import sha256
 import json
@@ -77,15 +77,23 @@ def horn():
     return .32 * np.tanh(unit(note)*.97 + .052*air) * attack * release * np.minimum(1., 50*(1.1-t))
 
 
+def brake():
+    # Continuous, lightly metallic shoe friction with a little air hiss.
+    # Circular filters let even gradual braking outlast this one-second loop.
+    noise = rng.normal(size=RATE)
+    friction = band(noise, 1140, 175) + .45 * band(noise, 2260, 105)
+    hiss = band(noise, 3450, 1350)
+    return .135 * unit(np.tanh(.42 * (friction + .85 * hiss)))
+
+
 def main():
     source = BANK.read_bytes()
     assert sha256(source).hexdigest() == 'e879f3a66fcaf5c5c3178816041afc5ad81bf706a55f6c8a507ccce694be3e9e'
     bank = json.loads(source[source.index(b"{"):source.rindex(b"}")+1])
-    for i, hit in enumerate(bank["hits"]):
-        write(f"joint_{i}", base64.b64decode(hit))
     write("rolling", base64.b64decode(bank["roll"]))
     write("diesel", pcm(diesel()))
     write("horn", pcm(horn()))
+    write("brake", pcm(brake()))
 
 
 if __name__ == "__main__":

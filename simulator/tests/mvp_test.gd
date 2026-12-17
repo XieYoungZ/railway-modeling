@@ -77,7 +77,7 @@ func run() -> void:
 		app._physics_process(1.0/60)
 	var stored := Save.read_state(path,app.route,96.5)
 	check(stored.running and stored.meters < -29 and stored.meters > -32,"periodic moving save")
-	check(app.sound.rolling.playing and app.sound.hits_played>0,"movement on joints")
+	check(app.sound.rolling.playing and app.sound.rolling.volume_linear>0 and not app.sound.brake.playing,"steady reverse rolling")
 	click(pack.HORN.get_center())
 	check(app.sound.whistle.playing,"controller horn")
 	click(pack.MUTE.get_center())

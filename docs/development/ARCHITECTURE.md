@@ -50,7 +50,7 @@ flowchart TD
     UI -->|按编组 ID 调速| Sim
     Layout -->|已验证的连接变动| Sim
     Layout -->|变化的实例| View[表现系统]
-    Sim -->|姿态与过缝事件| View
+    Sim -->|姿态与速度| View
     Layout -->|布局快照| Save[数据持久化]
     Sim -->|同一时刻的运行快照| Save
 ```
@@ -66,7 +66,7 @@ flowchart TD
 - **生成与手调。** 围栏、碎石及草地按局部规则生成。移动或隐藏某个细节会留下人工覆盖记录。更新附近布景时优先保留这些选择。
 - **恢复与回退。** 先验证版本和资产，建立实例和连接，再定位车辆、验证占用并恢复视角。旧档迁移使用独立槽位。[多档迁移](#profile)按来源去重。
 - **编辑事务。** 预览只保存意图与布局版本。提交时重算目标轨件的两端连接、库存、板边与占用，任一校验失败便保留原布局。撤销与重做同样复查当前列车和持有量。车辆由轨件 ID、进入端及局部里程定位，布局重排时保留轮转里程。
-- **音效。** 当前工坊仍按轴位触发接缝声。AU01 计划改用通用轮轨循环和加减速音色，行车求解无需为声音逐轴计算接缝。
+- **音效。** AU01 只接收运行速度、在轨与静音状态、听音距离和声像。连续轮轨声叠加柴油机声，利用平滑车速与当前车速的差值控制加速负荷和减速摩擦声。移车预览关闭原机车的播放。
 
 ## 从仓库到运行画面
 
@@ -87,6 +87,8 @@ flowchart TD
 |---|---|
 | [project.godot](../../simulator/project.godot) → [workshop.tscn](../../simulator/scenes/workshop.tscn) | [工坊主场景](../../simulator/scripts/core/workshop.gd)沿用首盒控制和相机，绑定当前列车、布局、轨道显示节点、长椅预览和独立存档。 |
 | [layout.gd](../../simulator/scripts/construction/layout.gd) / [session.gd](../../simulator/scripts/construction/session.gd) | 按 A/B 端口建立开口与闭环线路，校验各件位姿、连接、车钩占用和长椅范围。通过预览、确认、撤销与重做管理编辑。 |
+| [session.gd](../../simulator/scripts/construction/session.gd) → [workshop.gd](../../simulator/scripts/core/workshop.gd) | 工坊只在 Session.tick 推进沿轨位置和带方向的轮轴里程。线路里程递增方向对着 A 端，倒车按 B 端测距。开放线按中心线计算剩余量 d，限速 √(2ad)，a 取 6 m/s²。跨入制动区时分段积分，触及终点就停车并保存。闭环则在接缝处回绕。制动进度由锚点和方向推导，无需增加 v3 字段。 |
+| [vehicle_placement.gd](../../simulator/scripts/construction/vehicle_placement.gd) / [train_snap.gd](../../simulator/scripts/construction/train_snap.gd) | 在屏幕上搜索 22 个逻辑像素内的直线与弧线。预览以机车中心定位，车钩分别为 +8.302625 m 与 −8.455025 m。翻转会对调两端余量。确认时再校验并将轨件、入口、偏移写入 v3 锚点。开放线和闭环共用锚点，均可恢复行驶状态。 |
 | [rail_builder.gd](../../simulator/scripts/construction/rail_builder.gd) / [track_snap.gd](../../simulator/scripts/construction/track_snap.gd) | 处理自由摆放、拖动、取消和端口吸附。指针选空口，通过刚体变换对齐接入端，另一端重用存档的接头位置及切线校验。 |
 | [track_clearance.gd](../../simulator/scripts/construction/track_clearance.gd) / [track_preview.gd](../../simulator/scripts/railway/track_preview.gd) | 校验候选件与现有道床的重叠。着色预览使用独立材质，不写入布局。移动保持实例 ID，两端重连一次提交。 |
 | [parts_tray.gd](../../simulator/scripts/ui/parts_tray.gd) | 从 tracks.json 生成可翻页的零件栏和首盒快捷入口，按当前沙盘计算可用量。[工坊操作与约束](../play/README.md) |
@@ -97,8 +99,8 @@ flowchart TD
 | [starter_route.gd](../../simulator/scripts/railway/starter_route.gd) 与 [pc_track.gd](../../simulator/scripts/railway/pc_track.gd) | 读取配方，建立端口、里程及三维轨件，检查各端口闭合。 |
 | [rs1_path.gd](../../simulator/scripts/vehicles/rs1_path.gd) | 先求每个转向架轮轴间弦，再匹配车架枢轴间距。 |
 | [starter_hud.gd](../../simulator/scripts/ui/starter_hud.gd) | 绘制封面、配方引导和收藏册，处理双标注。 |
-| [power_pack.gd](../../simulator/scripts/ui/power_pack.gd) | 270° 旋钮、微调、速度、启停与换向。状态由首盒主场景提供，重绘不下发指令。 |
-| [train_audio.gd](../../simulator/scripts/audio/train_audio.gd) | 从有符号里程、四个轴位和各轨段起点计算接缝声。正交机位用独立听音点随焦点、朝向与缩放移动。 |
+| [power_pack.gd](../../simulator/scripts/ui/power_pack.gd) | 270° 旋钮、微调、速度、启停与换向。旋钮保留设定速度，表盘和声音读取实际速度，重绘不下发指令。 |
+| [train_audio.gd](../../simulator/scripts/audio/train_audio.gd) | 固定使用柴油机、轮轨、制动和喇叭四路。正交机位下的听音点跟随焦点、朝向与缩放移动，混音不再读取轨道接缝或轴位。 |
 | [starter_save.gd](../../simulator/scripts/core/starter_save.gd) | 校验本地单存档和首盒轨件顺序，兼容旧收藏。按存档恢复拼装后，利用里程重新求姿态和轮相。 |
 | [scenes/main.tscn](../../simulator/scenes/main.tscn) | F1 从首盒进入 GD04 展示台。 |
 | [scripts/core/main.gd](../../simulator/scripts/core/main.gd) | 组装场景，切换模型，处理光照、相机和输入。 |
