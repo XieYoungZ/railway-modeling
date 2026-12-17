@@ -19,7 +19,7 @@ func shot(key: String) -> void:
 	verify(root.get_texture().get_image().save_png(output.path_join(key+".png"))==OK,"save")
 
 func run() -> void:
-	var app = load("res://main.tscn").instantiate()
+	var app = load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	app.set_physics_process(false)
 	var m = app.motion

@@ -1,0 +1,357 @@
+item,code,categories,name_ja,m1_qty,length_mm,length_m,max_length_mm,max_length_m,radius_mm,radius_m,inner_radius_mm,inner_radius_m,angle_deg,note,sources
+10-001,,车辆入门套装,Nゲージスターターセット N700S新幹線「のぞみ」,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-002,,车辆入门套装,Nゲージスターターセット E5系新幹線 「はやぶさ」,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-003,,车辆入门套装,Nゲージスターターセット 315系3000番台,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-004,,车辆入门套装,Nゲージスターターセット E235系山手線,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-006,,车辆入门套装,スターターセット E7系 北陸新幹線 「かがやき」,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-011,,车辆入门套装,Nゲージスターターセット 223系2000番台 <新快速>,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-019,,车辆入门套装,Nゲージスターターセット E233系 3000番台 東海道線・上野東京ライン,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-024,,车辆入门套装,スターターセット 阪急電鉄9300系,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-026,,车辆入门套装,Nゲージスターターセット683系4000番台「サンダーバード」,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-028,,车辆入门套装,Nゲージスターターセット E353系「あずさ・かいじ」,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-032,,车辆入门套装,スターターセット D51 SL列車,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set
+10-504-1_old,,小型铁路,チビ凸セット いなかの街の貨物列車,,,,,,,,,,,,https://unitrack.katomodels.com/products/pocket_line
+10-504-2_,,小型铁路,チビ凸セット いなかの街の貨物列車(青),,,,,,,,,,,,https://unitrack.katomodels.com/products/pocket_line
+10-504-3,,小型铁路,チビ凸セット いなかの街の貨物列車(黒),,,,,,,,,,,,https://unitrack.katomodels.com/products/pocket_line
+11-109,,小型铁路,チビ凸用動力ユニット,,,,,,,,,,,,https://unitrack.katomodels.com/products/pocket_line
+11-110,,小型铁路,チビ客車用動力ユニット,,,,,,,,,,,,https://unitrack.katomodels.com/products/pocket_line
+14-503-3,,小型铁路,チビ電 ぼくの街の路面電車 パト電,,,,,,,,,,,,https://unitrack.katomodels.com/products/pocket_line
+14-804-1,,有轨电车车辆,広島電鉄1000形 <グリーンムーバーLEX>,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-804-5,,有轨电车车辆,広島電鉄1001<広電バス> 【特別企画品】,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-804-6,,有轨电车车辆,広島電鉄1002<フラワートレイン> 【特別企画品】,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-805-1,,有轨电车车辆,マイトラム BLUE,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-805-2,,有轨电车车辆,マイトラム RED,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-806-1,,有轨电车车辆,マイトラムClassic BLUE,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-806-2,,有轨电车车辆,マイトラムClassic GREEN,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-806-3,,有轨电车车辆,マイトラムClassic RED,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+14-806-4,,有轨电车车辆,マイトラムClassic YELLOW,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/tram_vehicle
+20-000,S248,直轨,直線線路 248mm,,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-000-L,,直轨,直線線路248mm(10本入),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-004,,双线,複線直線線路 248mm,,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-006,,双线,複線スラブ軌道直線線路248mm,,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-007,S248PC,直轨,PC直線線路248mm<S248PC> (4本入),4,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-010,S186,直轨,直線線路 186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-012,,双线,複線直線線路 186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-014,,双线,複線スラブ軌道直線線路186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-015,,直轨,アッシュピット線路 186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-016,,直轨,開放ピット線路 186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-017,S186PC,直轨,PC直線線路186mm (4本入) <S186PC>,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-020,S124,直轨,直線線路 124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-023,,双线,複線直線線路 124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-025,,双线,複線スラブ軌道直線線路124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-026,S124C,直轨,リレーラー線路124mm(2本入),1,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-028,S124PC,直轨,PC直線線路124mm<S124PC> (4本入),1,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-030,S64,直轨,直線線路 64mm,,64,10.24,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-038,S64PC,直轨,PC直線線路64mm (4本入) <S64PC>,,64,10.24,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-040,S62,直轨,直線線路 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-041,S62F,控制供电 / 直轨,フィーダー線路 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/straight_line
+20-042,,双线,複線直線線路 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-043,,控制供电 / 双线,複線フィーダー線路セット,,62,9.92,,,,,,,,双线供电套件,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/double_track_line
+20-044,,双线,複線スラブ軌道直線線路62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-045,,直轨,ジョイント線路 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-046,,车挡,車止め線路A 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-047,,车挡,車止め線路B 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-048,,车挡,車止め線路C 50mm,,50,8.0,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-049,,控制供电 / 双线,複線スラブ軌道フィーダー線路S,,62,9.92,,,,,,,,双线供电套件,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/double_track_line
+20-050,,直轨,スライド線路 78mm,,78,12.48,108,17.28,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-051,,双线,複線間隔変換線路310mm左,,310,49.6,,,,,,,,中心距 33 → 66 mm,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-052,,双线,複線間隔変換線路310mm右,,310,49.6,,,,,,,,中心距 33 → 66 mm,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-054,S62PC,直轨,PC直線線路62mm<S62PC> (4本入),1,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-055,S62FPC,直轨,PCフィーダー線路62mm<S62FPC> (1本入),1,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-058,,直轨,PCスライド線路 78～108mm,,78,12.48,108,17.28,,,,,,,https://unitrack.katomodels.com/products/line_single/straight_line
+20-060,,车挡,車止め線路D35mm,,35,5.6,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-063,,车挡,車止め線路A66mm(標識灯点灯),,66,10.56,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-064,,车挡,車止め線路C66mm(標識灯点灯仕様),,66,10.56,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-066,,车挡,PC車止め線路A 62mm (2本入)<S62B-APC>,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-067,,车挡,PC車止め線路B 62mm (2本入) <S62B-BPC>,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/car_stop
+20-091,,直轨,端数線路セット,,,,,,,,,,,多种短轨组合,https://unitrack.katomodels.com/products/line_single/straight_line
+20-092,,直轨,端数線路セットB,,,,,,,,,,,多种短轨组合,https://unitrack.katomodels.com/products/line_single/straight_line
+20-100,R249-45,弯轨,曲線線路 R249-45,,,,,,249,39.84,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-101,R249-15,弯轨,曲線線路 R249-15,,,,,,249,39.84,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-110,R282-45,弯轨,曲線線路 R282-45,,,,,,282,45.12,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-111,R282-15,弯轨,曲線線路 R282-15,,,,,,282,45.12,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-114,R282-45PC,弯轨,PC曲線線路R282-45°(4本入) <R282-45PC>,,,,,,282,45.12,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-120,R315-45,弯轨,曲線線路 R315-45,,,,,,315,50.4,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-121,R315-15,弯轨,曲線線路 R315-15,,,,,,315,50.4,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-124,R315-45PC,弯轨,PC曲線線路R315-45 °<R315-45PC>(4本入),8,,,,,315,50.4,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-130,R348-30,弯轨,曲線線路 R348-30,,,,,,348,55.68,,,30,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-132,R348-45,弯轨,曲線線路 R348-45,,,,,,348,55.68,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-135,R348-45PC,弯轨,PC曲線線路R348-45°(4本入)<R348-45PC>,,,,,,348,55.68,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-140,R381-30,弯轨,曲線線路 R381-30,,,,,,381,60.96,,,30,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-150,R718-15,弯轨,曲線線路 R718-15,,,,,,718,114.88,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-152,R718-15PC,弯轨,PC曲線線路R718-15°(4本入) <R718-15PC>,,,,,,718,114.88,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-160,R481-15,弯轨,曲線線路 R481-15,,,,,,481,76.96,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-170,R216-45,弯轨,曲線線路 R216-45,,,,,,216,34.56,,,45,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-171,R216-15,弯轨,曲線線路 R216-15,,,,,,216,34.56,,,15,,https://unitrack.katomodels.com/products/line_single/curve_line
+20-172,R183-45,紧凑型 / 弯轨 / 小型铁路,コンパクト曲線線路 R183mm,,,,,,183,29.28,,,45,,https://unitrack.katomodels.com/products/line_single/compact https://unitrack.katomodels.com/products/line_single/curve_line https://unitrack.katomodels.com/products/pocket_line
+20-174,R150-45,紧凑型 / 弯轨 / 小型铁路,コンパクト曲線線路 R150mm,,,,,,150,24.0,,,45,,https://unitrack.katomodels.com/products/line_single/compact https://unitrack.katomodels.com/products/line_single/curve_line https://unitrack.katomodels.com/products/pocket_line
+20-176,R117-45,紧凑型 / 弯轨 / 小型铁路,コンパクト曲線線路 R117mm,,,,,,117,18.72,,,45,,https://unitrack.katomodels.com/products/line_single/compact https://unitrack.katomodels.com/products/line_single/curve_line https://unitrack.katomodels.com/products/pocket_line
+20-181,,双线,複線曲線線路R414/381mm45°,,,,,,414,66.24,381,60.96,45,双线曲轨,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-182,,双线,複線アプローチ線路セットR414/381mm(左・右),,,,,,414,66.24,381,60.96,22.5,超高过渡,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-183,,双线,複線曲線線路R315/282mm45°,,,,,,315,50.4,282,45.12,45,双线曲轨,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-184,,双线,複線アプローチ線路セットR315/282mm(左・右),,,,,,315,50.4,282,45.12,22.5,超高过渡,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-185,,双线,複線曲線線路R480/447mm45°,,,,,,480,76.8,447,71.52,45,双线曲轨,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-186,,双线,複線アプローチ線路セットR480/447mm(左・右),,,,,,480,76.8,447,71.52,22.5,超高过渡,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-187,,双线,スラブ曲線R414/38-45,,,,,,414,66.24,381,60.96,45,双线曲轨，内侧半径按详情 R381,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-188,,双线,スラブアプローチR414/381,,,,,,414,66.24,381,60.96,22.5,超高过渡,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-202,EP718-15L,道岔与交叉,電動ポイント6番(左),,186,29.76,,,718,114.88,,,15,左分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-203,EP718-15R,道岔与交叉,電動ポイント6番(右),,186,29.76,,,718,114.88,,,15,右分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-210,WX310,道岔与交叉,複線両渡りポイント,,310,49.6,,,,,,,,双渡线,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-214,EP718-15LPC,道岔与交叉,合成まくらぎ電動ポイント6番 (左) <EP718-15LPC>,,186,29.76,,,718,114.88,,,15,左分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-215,EP718-15RPC,道岔与交叉,合成まくらぎ電動ポイント6番 (右) <EP718-15RPC>,,186,29.76,,,718,114.88,,,15,右分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-220,EP481-15L,道岔与交叉,電動ポイント4番(左),,124,19.84,,,481,76.96,,,15,左分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-221,EP481-15R,道岔与交叉,電動ポイント4番(右),,124,19.84,,,481,76.96,,,15,右分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-222,EP481-15Y,道岔与交叉,電動Y字ポイント2番,,,,,,481,76.96,,,15,Y 形双分支,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-230,SX248L,道岔与交叉,複線片渡りポイント4番左,,248,39.68,,,,,,,,单渡线,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-231,SX248R,道岔与交叉,複線片渡りポイント4番右,,248,39.68,,,,,,,,单渡线,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-240,EP150-45L,紧凑型 / 小型铁路,電動ポイントR150mm 左,,124,19.84,,,150,24.0,,,45,左分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/compact https://unitrack.katomodels.com/products/pocket_line
+20-241,EP150-45R,紧凑型 / 小型铁路,電動ポイントR150mm 右,,124,19.84,,,150,24.0,,,45,右分岔，长度取直股,https://unitrack.katomodels.com/products/line_single/compact https://unitrack.katomodels.com/products/pocket_line
+20-283,,转盘,Nユニトラック電動ターンテーブル,,,,,,,,,,10,放射线间隔角,https://unitrack.katomodels.com/products/line_single/turntable
+20-284,,转盘,ターンテーブル隣接線路フィーダー,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/turntable
+20-285,,转盘,ターンテーブル拡張線路セット(直線),,140,22.4,,,,,,,,相邻直轨 S140D,https://unitrack.katomodels.com/products/line_single/turntable
+20-286,,转盘,ターンテーブル拡張線路セット(曲線),,,,,,,,,,,含 R381-10、S62 及相邻曲轨,https://unitrack.katomodels.com/products/line_single/turntable
+20-287,,转盘,電動ターンテーブル延長コード,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/turntable
+20-300,X15L,道岔与交叉,交差線路15゜(左),,186,29.76,,,,,,,15,平交，无活动尖轨,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-301,X15R,道岔与交叉,交差線路15゜(右),,186,29.76,,,,,,,15,平交，无活动尖轨,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-320,X90,道岔与交叉,交差線路90°(補助線路付),,33,5.28,,,,,,,90,平交，无活动尖轨,https://unitrack.katomodels.com/products/line_single/branch_cross
+20-400,,高架,単線高架線路 直線 248mm,,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-401,,高架,複線高架直線線路 248mm,,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-403,,高架,PC単線高架直線線路248mm(2本入),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-410,,高架,単線高架線路 直線 186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-411,,高架,複線高架直線線路 186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-413,,高架,PC単線高架直線線路186mm(2本入),,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-420,,高架,単線高架線路 直線 124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-421,,信号,信号機用高架橋 124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/traffic_light
+20-422,,高架,複線高架直線線路 124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-424,,高架,PC単線高架直線線路124mm(2本入),,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-428,,铁桥,単線トラス鉄橋(ライトグリーン),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-429,,铁桥,単線トラス鉄橋(赤茶),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-430,,铁桥,単線トラス鉄橋(朱),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-431,,铁桥,単線トラス鉄橋(緑),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-432,,铁桥,単線トラス鉄橋(灰),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-436,,铁桥,複線トラス鉄橋(ライトブルー),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-439,,铁桥,複線トラス鉄橋(ライトグリーン),,248,39.68,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-440,,高架,単線高架線路 直線 62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-441,,高架,PC単線高架直線線路62mm(2本入),,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-449,,铁桥,単線プレートガーダー鉄橋(ライトグリーン),,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-450,,铁桥,単線プレートガーダー鉄橋(朱),,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-451,,铁桥,単線プレートガーダー鉄橋(緑),,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-452,,铁桥,単線プレートガーダー鉄橋(灰),,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-455,,铁桥,複線プレートガーダー鉄橋Lブルー,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-456,,铁桥,複線プレートガーダー鉄橋LG,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-457,,铁桥,複線プレートガーダー鉄橋グレー,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-459,,铁桥,単線デッキガーダー鉄橋(ライトグリーン),,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-460,,铁桥,単線デッキガーダー鉄橋124 朱,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-461,,铁桥,単線デッキガーダー鉄橋124 緑,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-462,,铁桥,単線デッキガーダー鉄橋124 灰,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-465,,铁桥,単線デッキガーダー曲線鉄橋 朱,,,,,,448,71.68,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-466,,铁桥,単線デッキガーダー曲線鉄橋 緑,,,,,,448,71.68,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-467,,铁桥,単線デッキガーダー曲線鉄橋 灰,,,,,,448,71.68,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-468,,铁桥,単線デッキガーダー曲線鉄橋R448-15°(ライトグリーン),,,,,,448,71.68,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-470,,铁桥,単線デッキガーダー曲線鉄橋 R481-15°(朱),,,,,,481,76.96,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-471,,铁桥,単線デッキガーダー曲線鉄橋 R481-15°(緑),,,,,,481,76.96,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-472,,铁桥,単線デッキガーダー曲線鉄橋 R481-15°(灰),,,,,,481,76.96,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-473,,铁桥,単線デッキガーダー曲線鉄橋R481-15°(ライトグリーン),,,,,,481,76.96,,,15,,https://unitrack.katomodels.com/products/line_single/iron_bridge
+20-505,,高架,単線高架線路 曲線R249-45,,,,,,249,39.84,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-510,,高架,単線高架線路 曲線R282-45,,,,,,282,45.12,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-511,,高架,PC単線高架曲線線路R282-45°(2本入),,,,,,282,45.12,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-520,,高架,単線高架線路 曲線R315-45,,,,,,315,50.4,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-521,,高架,PC単線高架曲線線路R315-45°(2本入),,,,,,315,50.4,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-530,,高架,単線高架線路 曲線R348-45,,,,,,348,55.68,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-531,,高架,単線高架線路 曲線R348-30,,,,,,348,55.68,,,30,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-532,,高架,PC単線高架曲線線路R348-45°(2本入),,,,,,348,55.68,,,45,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-540,,高架,単線高架線路 曲線R381-30,,,,,,381,60.96,,,30,,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-544,,高架,複線高架曲線414/381-45,,,,,,414,66.24,381,60.96,45,双线曲轨,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-545,,高架,複線高架アプローチ線路R414,,,,,,414,66.24,381,60.96,22.5,超高过渡,https://unitrack.katomodels.com/products/line_single/elevated_line
+20-606,,信号,3灯式自動信号機SX 64mm(補助線路付),,64,10.24,,,,,,,,,https://unitrack.katomodels.com/products/line_single/traffic_light
+20-652,,自动道口,自動踏切S基本セット,,124,19.84,,,,,,,,道口主件,https://unitrack.katomodels.com/products/line_single/automatic_crossing
+20-653,,自动道口,自動踏切S複線化セット,,124,19.84,,,,,,,,道口主件,https://unitrack.katomodels.com/products/line_single/automatic_crossing
+20-654,,自动道口 / 信号,センサー線路用延長ケーブル,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/automatic_crossing https://unitrack.katomodels.com/products/line_single/traffic_light
+20-852,,基本套装,(N)エンドレス基本セット マスター1(パワーパック付),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/m1_m2_set
+20-853,,基本套装,(N)M2 待避線付エンドレス基本セット マスター2,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/m1_m2_set
+20-854,M1-PC,基本套装,エンドレス線路基本セットマスター1-PC,,,,,,,,,,,首盒，含 16 节轨道,https://unitrack.katomodels.com/products/line_set/m1_m2_set
+20-855,,基本套装,待避線付エンドレス線路基本セット マスター2-PC,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/m1_m2_set
+20-860,,扩展套装,V1 島式ホーム用待避線電動ポイントセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-861,,扩展套装,V2 立体交差線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-862,,扩展套装,V3 車庫用引込線電動ポイントセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-863,,扩展套装,V4対向式ホーム用行違い線電動ポイントセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-864,,扩展套装,V5 内側複線用エンドレスセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-865,,扩展套装,V6 外側複線用エンドレスセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-870,,扩展套装,V11 複線線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-871,,扩展套装,V12 複線線路立体交差セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-872,,扩展套装,V13 複線高架線路基本セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-873,,扩展套装,V14 内側複線線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-875,,双线,複線駅構内延長線路,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/double_track_line
+20-876,,扩展套装,V16 外側複線線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-877,,扩展套装,V17 複線スラブ軌道線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-881,,扩展套装,V1-PC 島式ホーム用待避線電動ポイントセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-882,,扩展套装,V2-PC 立体交差線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-883,,扩展套装,V3-PC 車庫用引込線電動ポイントセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series
+20-885,V5-PC,扩展套装,V5-PC 内側複線用エンドレスセット,,,,,,,,,,,,https://www.katomodels.com/product/n/v_pc
+20-886,V6-PC,扩展套装,V6-PC 外側複線用エンドレスセット,,,,,,,,,,,,https://www.katomodels.com/product/n/v_pc
+20-890,,小型铁路套装 / 扩展套装 / 小型铁路,CV1 ﾕﾆﾄﾗｯｸｺﾝﾊﾟｸﾄ ｴﾝﾄﾞﾚｽ基本ｾｯﾄ,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/pocket_line https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/pocket_line
+20-891,,小型铁路套装 / 扩展套装 / 小型铁路,CV2 ﾕﾆﾄﾗｯｸｺﾝﾊﾟｸﾄ 交換線電動ﾎﾟｲﾝﾄｾｯﾄ,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/pocket_line https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/pocket_line
+20-892,,小型铁路套装 / 扩展套装 / 小型铁路,CV3 交差線路入エンドレスS,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/pocket_line https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/pocket_line
+21-000,,软轨,フレキシブルレール,,808,129.28,,,,,,,,软轨原长,https://unitrack.katomodels.com/products/line_single/flexible_line
+21-001,,软轨,PCフレキシブル線路808mm,,808,129.28,,,,,,,,软轨原长,https://unitrack.katomodels.com/products/line_single/flexible_line
+21-011,,软轨,アンカプラーレール,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/flexible_line
+22-017,,控制供电,パワーパックハイパーDX,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+22-018BK,,控制供电,パワーパック スタンダードSX (ACアダプター別売),,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+22-019,,控制供电,スマートコントローラー(ACアダプター別売),,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+22-053,,控制供电,EC-1 ワンハンドル運転台形コントローラー,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+22-081,,控制供电 / 道岔与交叉,どこでも電源コネクター,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/branch_cross
+22-082,,控制供电,N用ACアダプター,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+22-083,,控制供电,HO用ACアダプター,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+23-000,,DX站台,ホームDX照明キット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-001,,地方车站,ローカル線の小形駅 照明キット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-015-1,,高架,勾配橋脚基本セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+23-016-1,,高架,勾配橋脚補助セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+23-017-1,,高架,橋脚NO5 (5ケ入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+23-019,,高架,複線橋脚 No.5,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+23-047,,高架 / 铁桥,単線鉄橋用橋脚No.5 50mm,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line https://unitrack.katomodels.com/products/line_single/iron_bridge
+23-057-1,,接触网,複線アーチ架線柱,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-058-1,,接触网,単線ラーメン架線柱(12本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-059-1,,接触网,単線架線柱(16本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-060-1,,接触网,複線架線柱(8本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-061,,接触网,複線ワイド架線柱,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-062,,接触网,複線ワイドアーチ架線柱,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-063,,接触网,複線ワイドラーメン架線柱,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-064,,接触网,4線式ワイド架線柱,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-065-1,,接触网,単線スチール架線柱,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-066-1,,接触网,単線ワイド架線柱 (灰・20本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-066-2,,接触网,単線ワイド架線柱 (銀・20本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-067-1,,接触网,複線ワイド鋼管ビーム架線柱 (灰・12本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-067-2,,接触网,複線ワイド鋼管ビーム架線柱 (銀・12本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/wiring_post
+23-068,,高架,円錐台形橋脚かさ上げキット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line
+23-069,,高架 / 铁桥,単線鉄橋用円錐台形橋脚NO5,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/elevated_line https://unitrack.katomodels.com/products/line_single/iron_bridge
+23-122,,DX站台,近郊形橋上駅舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-123,,DX站台,近郊形橋上駅舎 拡張セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-125,,高架站,高架駅セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/elevated_station
+23-129,,车站站台,氷河特急用ホームセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-130,,地方车站,ローカルホームセット **,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-131,,地方车站,ローカルホーム延長セット **,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-132,,地方车站,ローカルホームアクセサリー **,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-133,,地方车站,ローカル線の対向式ホーム(2本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-134,,地方车站,ローカル線の対向式ホーム(屋根付),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-135,,地方车站,ローカル線の対向式ホームエンド(2本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-136,,地方车站,ローカル線の駅構内パーツセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-140,,有轨电车单品,路面電車用プラットホームセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+23-141,,有轨电车单品,LRT用低床式ホームセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+23-142,,货运站,貨物駅プレート基本セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-143,,货运站,貨物駅プレート延長セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-150,,DX站台,近郊形ホームDX 島式A,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-151,,DX站台,近郊形ホームDX 島式B,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-152,,DX站台,近郊形ホームDX 島式エンドB,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-153,,DX站台,近郊形ホームDX 対向式A,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-154,,DX站台,近郊形ホームDX 対向式B,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-160,,DX站台,近郊形ホームDX 島式セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-161,,DX站台,近郊形ホームDX 対向式セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-163,,DX站台,ホームドア 4ドア用(6両分×2組入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-164,,DX站台,近郊形ホーム店舗,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-165,,DX站台,近郊形ホーム待合室・エレベーター,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-166,,DX站台,近郊形ホームアクセサリー,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home_dx
+23-170,,车站站台,島式ホームセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-171,,车站站台,島式ホームA,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-172,,车站站台,島式ホームB(階段付),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-173,,车站站台,島式ホームC(屋根なし 2本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-174,,车站站台,島式ホームエンドA(2本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-175,,车站站台,島式ホームエンドB(左右各1本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-176,,车站站台,島式ホームエンドC(左右各1本入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-177,,车站站台,対向式ホームセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-178,,车站站台,対向式ホームA,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-179,,车站站台,対向式ホームB,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-180,,车站站台,対向式ホームエンド,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-200,,车站站台,橋上駅舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-210,,车站站台,地上駅舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-211C,,车站站台,近郊形地上駅舎(オレンジ屋根),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-211D,,车站站台,近郊形地上駅舎(モノトーン),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-220,,地方车站,ローカル地上駅舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-221,,地方车站,ローカル貨物ホームセット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-223,,机务设施,コンクリート防護柵,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-224,,地方车站,ローカル跨線橋,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-225,,机务设施,木造機関庫,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-226,,机务设施,構内建物セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-227,,机务设施,側溝(4枚入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-228,,机务设施,スポート・変圧柱(各1枚),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-229,,机务设施,給炭・給水セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-231,,高架站,高架駅店舗,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/elevated_station
+23-232,,高架站,高架駅延長プレート,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/elevated_station
+23-233,,机务设施,機関区施設セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-234,,车站站台,近郊形跨線橋,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-235,,机务设施,鉄道官舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-240,,转盘 / 机务设施,扇形機関庫,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/turntable https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-241,,地方车站,ローカル線の小形駅舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/local_station_home
+23-245A,,车站站台,アルプスの氷河特急 スイスの駅舎,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-245B,,车站站台,高原の駅舎 ヨーロピアン,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/station_home
+23-300,,机务设施,電車庫,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-310,,机务设施,詰所,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-315,,机务设施,信号所・駅事務所,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-320,,机务设施,昇降台(階段片側),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-321,,机务设施,昇降台(階段両側),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-330,,机务设施,手歯止め(黄色・4個入),,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/railway_facility
+23-350-A,,货运站,2段積みコンテナ19D(新塗装・4個口)6組入,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-350-B,,货运站,2段積みコンテナ19D(旧塗装・4個口)6組入,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-514,,货运站,TCMフォークリフト FD115 JR貨物色,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-515,,货运站,TCMフォークリフト FD115 一般色,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-516,,货运站,TCMトップリフター FD300 JR貨物色,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-517,,货运站,TCMトップリフター FD300 一般色,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-640,,货运站,海上コンテナ積載用トレーラー2台入,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+23-641,,货运站,鉄道コンテナ積載用トラック 2台入,,,,,,,,,,,,https://unitrack.katomodels.com/products/station_yard/cargo_station
+24-010,,软轨,コルク道床 900mm,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/flexible_line
+24-015,,软轨,釘 13mm,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/flexible_line
+24-023,,维护,ユニクリーナー,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/maintenance_supplies
+24-024,,维护,線路クリーニングキット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/maintenance_supplies
+24-805,,软轨,ターミナルジョイント青白,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/flexible_line
+24-810,,软轨,レールジョイント,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/flexible_line
+24-811,,软轨,絶縁ジョイント,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/flexible_line
+24-815,,配件,ユニジョイナー,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-816,,配件,絶縁ジョイナー,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-817,,配件 / 高架,Sジョイナー,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory https://unitrack.katomodels.com/products/line_single/elevated_line
+24-818,,控制供电 / 配件 / DX站台,ターミナル・ユニジョイナー,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/accessory https://unitrack.katomodels.com/products/station_yard/station_home_dx
+24-819,,配件,ユニジョイナー(茶),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-820,,配件,片ジョイナー(茶),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-825,,控制供电 / 配件 / 软轨,延長コード(DC)青白,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/accessory https://unitrack.katomodels.com/products/line_single/flexible_line
+24-828,,控制供电 / 配件,複線高架線路フィーダー,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/accessory
+24-829BK,,配件 / 信号 / DX站台,アクセサリーアダプター(黒),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory https://unitrack.katomodels.com/products/line_single/traffic_light https://unitrack.katomodels.com/products/station_yard/station_home_dx
+24-833,,配件,3分岐コネクター(30cm),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-834,,控制供电 / 配件,延長コード DC用(2m),,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/accessory
+24-840BK,,控制供电 / 道岔与交叉,ポイントスイッチ,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/line_single/branch_cross
+24-841,,配件,ポイント延長コード,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-842,,控制供电,ポイントアダプター,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment
+24-842BK,,配件,ポイントアダプター(黒),,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-843,,配件,アダプターコード,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory
+24-848,,信号,停止信号ボタン,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/traffic_light
+24-850BK,,配件 / 转盘,給電スイッチ,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory https://unitrack.katomodels.com/products/line_single/turntable
+24-851BK,,配件 / 转盘,逆転スイッチ,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_single/accessory https://unitrack.katomodels.com/products/line_single/turntable
+40-014,,有轨电车单品,ユニトラム直線軌道プレート186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-014-E,,有轨电车单品,ユニトラムE 直線軌道プレート186mm,,186,29.76,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-024,,有轨电车单品,ユニトラム直線軌道プレート124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-024-E,,有轨电车单品,ユニトラムE 直線軌道プレート124mm,,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-025,,有轨电车单品,ユニトラム併専境界線路124mm(2本入),,124,19.84,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-033,,有轨电车单品,ユニトラム直線軌道プレート62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-033-E,,有轨电车单品,ユニトラムE 直線軌道プレート62mm,,62,9.92,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-103,,有轨电车单品,ユニトラム曲線軌道プレート交差点・左,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-103-E,,有轨电车单品,ユニトラムE 曲線軌道プレート交差点・左,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-104,,有轨电车单品,ユニトラム曲線軌道プレート交差点・右,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-104-E,,有轨电车单品,ユニトラムE 曲線軌道プレート交差点・右,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-212,,有轨电车单品,ユニトラム 電動ポイント軌道プレート R180mm・左,,,,,,180,28.8,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-213,,有轨电车单品,ユニトラム 電動ポイント軌道プレート R180mm・右,,,,,,180,28.8,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-301,,有轨电车单品,ユニトラム90°交差点軌道プレート62mm,,62,9.92,,,,,,,90,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-301-E,,有轨电车单品,ユニトラムE 90°交差点軌道プレート62mm,,62,9.92,,,,,,,90,,https://unitrack.katomodels.com/products/streetcar/system_single
+40-811,,扩展套装 / 有轨电车套装,TV1 ユニトラム基本セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-812,,扩展套装 / 有轨电车套装,TV2 ユニトラム路面軌道拡張セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-813,,扩展套装 / 有轨电车套装,TV3 ユニトラム直線拡張セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-814,,扩展套装 / 有轨电车套装,TV4 ユニトラム鉄道乗入れ線路セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-815,,扩展套装 / 有轨电车套装,TV5 ユニトラム直線拡張セット,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-822,,扩展套装 / 有轨电车套装,ユニトラム 拡張セット 街並,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-823,,扩展套装 / 有轨电车套装,ユニトラム 拡張セット 街角,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/v_line_set_series https://unitrack.katomodels.com/products/streetcar/line_set
+40-902,,车辆入门套装 / 有轨电车入门,ユニトラムスターターセット 広島電鉄1000形,,,,,,,,,,,,https://unitrack.katomodels.com/products/line_set/starter_set https://unitrack.katomodels.com/products/streetcar/introduction_set
+41-010-E,,有轨电车单品,ユニトラムE 直線道路プレート186mm,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+41-020-E,,有轨电车单品,ユニトラムE 直線道路プレート124mm,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+41-101,,有轨电车单品,ユニトラム道路プレート交差点内側,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+41-101-E,,有轨电车单品,ユニトラムE 中央道路186mm(2枚入),,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+41-102-E,,有轨电车单品,ユニトラムE 道路プレート交差点角地,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+41-103-E,,有轨电车单品,ユニトラムE 道路プレート交差点内側,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+43-731,,有轨电车单品,ユニトラム センターポール,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+43-733,,有轨电车单品,新形電停,,,,,,,,,,,,https://unitrack.katomodels.com/products/streetcar/system_single
+44-847,,控制供电 / 有轨电车单品,N)ユニトラム フィーダー,,,,,,,,,,,,https://unitrack.katomodels.com/products/control_equipment https://unitrack.katomodels.com/products/streetcar/system_single

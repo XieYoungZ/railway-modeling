@@ -1,8 +1,17 @@
-# Railway Modeling ｜ Cloud 与本地工作区
+# Railway ｜ 数字 N Gauge 铁路沙盘
 
-从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。私有仓库 `XieYoungZ/railway-modeling` 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
+从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
 
-**Railway Simulator · 主游戏**　[游戏设计](simulator/GDD.md) · [Roadmap](simulator/ROADMAP.md) · [Godot 原型](simulator/README.md)。下一版 v0.2 计划做一盒桌面 N Gauge 入门套装，先让一台 RS-1 在固定的正圆轨道上运行。Viewer 继续用于建模检查，Studio 暂缓新增功能。
+## 从这里开始
+
+| 想做什么 | 入口 | 当前状态 |
+|---|---|---|
+| 运行 Railway Simulator | [Godot 工程和操作](simulator/README.md) | 主游戏 `v0.2.0-mvp`。M1-PC 免费开箱、16 节拼轨、RS-1 遥控行车、跟车、音效和存档，另有[规格目录](docs/TRACK_REFERENCE.md)。 |
+| 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 首盒已验收，v0.3 将逐步引入货车和编组。 |
+| 检查模型 | [Railway Viewer](viewer/v097/README.md) | v0.9.7，保留 Three.js 检视和机械检查。 |
+| 拍摄模型 | [Railway Studio](studio/rs04/README.md) | v0.4.0，保留摄影及 Blender 工作流，暂停新功能。 |
+
+## 建模与工具版本
 
 **Viewer v0.9.7 + Studio v0.4.0**　[联动版单文件](viewer/out/RailwayViewer_v0.9.7.html) · [速度配置、复现和验证](viewer/v097/README.md)。内置 R24、P253 与 RX-00。速度滑杆、车辆信息、暂停恢复和历史速度按车型限速。
 
@@ -22,7 +31,7 @@
 
 | 内容 | 要打开的文件或目录 | 使用说明 |
 |---|---|---|
-| 项目进度 | [Railway_PROJECT_STATUS.md](Railway_PROJECT_STATUS.md) | 根目录这份是迁移当日的独立主文档。优先读第 4 节最新记录。第 5 节中默认 GG1 的旧说明已由三车版本替代。 |
+| 项目进度 | [Railway_PROJECT_STATUS.md](Railway_PROJECT_STATUS.md) | 根目录这份是持续更新的主文档。优先读第 4 节最新记录。第 5 节中默认 GG1 的旧说明已由三车版本替代。 |
 | 交互预览 | [Viewer v0.9.7](viewer/out/RailwayViewer_v0.9.7.html) · [旧版 R12 摄影棚](studio/rs04/RailwayStudio_v0.4.0.html) | Edge 或 Chrome，需 WebGL 2。首次启动默认 RS-1，之后记住车型。无需服务器、GitHub 或 Blender。 |
 | Viewer 开发 | [viewer/README.md](viewer/README.md) | 对应 RailwayViewer_v0.9.4_Source.zip。src/ 为源码，out/ 存放构建所需三份 GLB 和单文件成品，qa094/ 含 R13 与 R14 记录。 |
 | RS-1 #1066 | [models/CNW1066_P1/Model/](models/CNW1066_P1/Model/) | 正式母版 P1，编辑源 CNW1066_R12.blend，48,904 三角面。含 GLB、图集、材质和脚本。R13、R14 是验收步骤。Phase 2 未启动。 |
@@ -41,6 +50,6 @@
 - 初次解压可让 Codex 运行 tools/verify_migration.py（Python 3.8 以上标准库，只读）。MIGRATION.sha256 仅对首次快照有效，开始开发后出现已修改文件属于预期。原母版内部有各自的校验清单。保留原 ZIP 方便找回初始版本。
 - 原始迁移包未包含完整对话、全部历史草稿、登录状态、Git 历史或本机配置。GitHub 初始迁移基线为 `dadd907`。本地副本不会自动同步 Library。
 
-## 本次打包验证
+## 初始迁移包验证记录
 
 Linux 工作区中，Blender 4.3.2 关闭自动执行后重开三台车、R04 车钩和 Studio，均读到物体且未发现未打包的文件型图片。两台正式母版和 Viewer 原有清单校验通过。Node.js 24 在副本重建 HTML 与发布版逐字节一致。三台车的 GLB 分别与 viewer/out 文件和 HTML 内嵌数据匹配。轨道采样 69,156 次。Chromium 131 软件渲染通过 test094.py 与 route094.py，覆盖车型切换、导入、运动及刷新。未在用户的 Windows、Edge、显卡或桌面 Codex 上验收，未测试实机听感。

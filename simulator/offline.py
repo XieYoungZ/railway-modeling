@@ -34,7 +34,7 @@ for suffix in ['.audio.worklet.js', '.audio.position.worklet.js']:
 for image in ['index.png','index.icon.png','index.apple-touch-icon.png']:
     html = html.replace('"'+image+'"', '"data:image/png;base64,'+encode((root/image).read_bytes())+'"')
 html = html.replace('lang="en"', 'lang="zh-CN"').replace('<progress id="status-progress">',
-    '<div style="font:600 22px system-ui;color:#193b36">Railway Simulator　·　机车图鉴</div><progress style="accent-color:#21423c" id="status-progress">')
+    '<div style="font:600 22px system-ui;color:#193b36">Railway Simulator　·　微缩铁路沙盘</div><progress style="accent-color:#21423c" id="status-progress">')
 html = html.replace('<script src="index.js"></script>', '<script>'+loader+engine+'\n</script>')
 licenses = '\n'.join((assets/name).read_text() for name in ('Godot-LICENSE.txt','OFL.txt'))
 html = html.replace('</head>','<script type="text/plain" id="licenses">'+licenses+'</script></head>')

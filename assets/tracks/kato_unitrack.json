@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "collection": "KATO UNITRACK N • fixed single track selection",
+  "sources": {
+    "standard": "https://unitrack.katomodels.com/what_is_uni_track",
+    "system": "https://unitrack.katomodels.com/pdf/N_TheUnitrackSystem2024.pdf",
+    "straight": "https://unitrack.katomodels.com/products/line_single/straight_line",
+    "curve": "https://unitrack.katomodels.com/products/line_single/curve_line",
+    "pc": "https://www.katomodels.com/product/n/unitrack_pc_tie2",
+    "m1": "https://www.katomodels.com/product/n/unitrack_pc_m1",
+    "extensions": "https://www.katomodels.com/product/n/v_pc"
+  },
+  "reference_scale_denominator": 160,
+  "model_gauge_mm": 9,
+  "prototype_gauge_m": 1.435,
+  "parallel_centres_mm": 33,
+  "pieces": {
+    "S248PC": {
+      "item": "20-007",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 248,
+      "length_m": 39.68
+    },
+    "S186PC": {
+      "item": "20-017",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 186,
+      "length_m": 29.76
+    },
+    "S124PC": {
+      "item": "20-028",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 124,
+      "length_m": 19.84
+    },
+    "S62PC": {
+      "item": "20-054",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 62,
+      "length_m": 9.92
+    },
+    "S62FPC": {
+      "item": "20-055",
+      "kind": "straight",
+      "role": "feeder",
+      "length_mm": 62,
+      "length_m": 9.92
+    },
+    "S124C": {
+      "item": "20-026",
+      "kind": "straight",
+      "role": "rerailer",
+      "length_mm": 124,
+      "length_m": 19.84
+    },
+    "S64PC": {
+      "item": "20-038",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 64,
+      "length_m": 10.24
+    },
+    "R315-45PC": {
+      "item": "20-124",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 315,
+      "radius_m": 50.4,
+      "angle_deg": 45
+    },
+    "R282-45PC": {
+      "item": "20-114",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 282,
+      "radius_m": 45.12,
+      "angle_deg": 45
+    },
+    "R348-45PC": {
+      "item": "20-135",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 348,
+      "radius_m": 55.68,
+      "angle_deg": 45
+    },
+    "R718-15PC": {
+      "item": "20-152",
+      "kind": "curve",
+      "role": "auxiliary",
+      "radius_mm": 718,
+      "radius_m": 114.88,
+      "angle_deg": 15
+    },
+    "S248": {
+      "item": "20-000",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 248,
+      "length_m": 39.68
+    },
+    "S186": {
+      "item": "20-010",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 186,
+      "length_m": 29.76
+    },
+    "S124": {
+      "item": "20-020",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 124,
+      "length_m": 19.84
+    },
+    "S62": {
+      "item": "20-040",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 62,
+      "length_m": 9.92
+    },
+    "S62F": {
+      "item": "20-041",
+      "kind": "straight",
+      "role": "feeder",
+      "length_mm": 62,
+      "length_m": 9.92
+    },
+    "S64": {
+      "item": "20-030",
+      "kind": "straight",
+      "role": "standard",
+      "length_mm": 64,
+      "length_m": 10.24
+    },
+    "R216-45": {
+      "item": "20-170",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 216,
+      "radius_m": 34.56,
+      "angle_deg": 45
+    },
+    "R249-45": {
+      "item": "20-100",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 249,
+      "radius_m": 39.84,
+      "angle_deg": 45
+    },
+    "R282-45": {
+      "item": "20-110",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 282,
+      "radius_m": 45.12,
+      "angle_deg": 45
+    },
+    "R315-45": {
+      "item": "20-120",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 315,
+      "radius_m": 50.4,
+      "angle_deg": 45
+    },
+    "R348-45": {
+      "item": "20-132",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 348,
+      "radius_m": 55.68,
+      "angle_deg": 45
+    },
+    "R348-30": {
+      "item": "20-130",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 348,
+      "radius_m": 55.68,
+      "angle_deg": 30
+    },
+    "R381-30": {
+      "item": "20-140",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 381,
+      "radius_m": 60.96,
+      "angle_deg": 30
+    },
+    "R216-15": {
+      "item": "20-171",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 216,
+      "radius_m": 34.56,
+      "angle_deg": 15
+    },
+    "R249-15": {
+      "item": "20-101",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 249,
+      "radius_m": 39.84,
+      "angle_deg": 15
+    },
+    "R282-15": {
+      "item": "20-111",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 282,
+      "radius_m": 45.12,
+      "angle_deg": 15
+    },
+    "R315-15": {
+      "item": "20-121",
+      "kind": "curve",
+      "role": "standard",
+      "radius_mm": 315,
+      "radius_m": 50.4,
+      "angle_deg": 15
+    },
+    "R718-15": {
+      "item": "20-150",
+      "kind": "curve",
+      "role": "auxiliary",
+      "radius_mm": 718,
+      "radius_m": 114.88,
+      "angle_deg": 15
+    },
+    "R481-15": {
+      "item": "20-160",
+      "kind": "curve",
+      "role": "auxiliary",
+      "radius_mm": 481,
+      "radius_m": 76.96,
+      "angle_deg": 15
+    },
+    "R183-45": {
+      "item": "20-172",
+      "kind": "curve",
+      "role": "compact",
+      "radius_mm": 183,
+      "radius_m": 29.28,
+      "angle_deg": 45
+    },
+    "R150-45": {
+      "item": "20-174",
+      "kind": "curve",
+      "role": "compact",
+      "radius_mm": 150,
+      "radius_m": 24.0,
+      "angle_deg": 45
+    },
+    "R117-45": {
+      "item": "20-176",
+      "kind": "curve",
+      "role": "compact",
+      "radius_mm": 117,
+      "radius_m": 18.72,
+      "angle_deg": 45
+    }
+  },
+  "ovals": {
+    "M1-PC": {
+      "item": "20-854",
+      "far_left_to_right": [
+        "S248PC",
+        "S248PC",
+        "S124PC",
+        "S62PC"
+      ],
+      "near_left_to_right": [
+        "S248PC",
+        "S248PC",
+        "S124C",
+        "S62FPC"
+      ],
+      "curve": "R315-45PC",
+      "pieces_per_end": 4
+    },
+    "V5-PC": {
+      "item": "20-885",
+      "far_left_to_right": [
+        "S248PC",
+        "S248PC",
+        "S124PC",
+        "S62PC"
+      ],
+      "near_left_to_right": [
+        "S248PC",
+        "S248PC",
+        "S124C",
+        "S62FPC"
+      ],
+      "curve": "R282-45PC",
+      "pieces_per_end": 4
+    },
+    "V6-PC": {
+      "item": "20-886",
+      "far_left_to_right": [
+        "S248PC",
+        "S248PC",
+        "S124PC",
+        "S62PC"
+      ],
+      "near_left_to_right": [
+        "S248PC",
+        "S248PC",
+        "S124C",
+        "S62FPC"
+      ],
+      "curve": "R348-45PC",
+      "pieces_per_end": 4
+    }
+  }
+}
