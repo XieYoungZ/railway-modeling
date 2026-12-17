@@ -1,16 +1,16 @@
 # KATO UNITRACK · N 规格与铁路等效尺寸
 
-[游戏设计](GDD.md#starter-oval) · [开发路线图](ROADMAP.md#first-layout) · [轨件数据](../assets/tracks/kato_unitrack.json)
+[游戏设计](../planning/GDD.md#starter-oval) · [开发路线图](../planning/ROADMAP.md#first-layout) · [轨件数据](../../assets/tracks/kato_unitrack.json)
 
 ## 目录范围与使用方法
 
-截至 2026-12-16，[品番索引 CSV](../assets/tracks/kato_catalog.csv)覆盖 KATO 日本 UNITRACK 网站的[线轨单品](https://unitrack.katomodels.com/products/line_single)、[套装](https://unitrack.katomodels.com/products/line_set)、[控制设备](https://unitrack.katomodels.com/products/control_equipment)、[站场](https://unitrack.katomodels.com/products/station_yard)、[街车](https://unitrack.katomodels.com/products/streetcar)与[小型铁路](https://unitrack.katomodels.com/products/pocket_line)六个栏目。保留品番、日文短名、中文分类、数值及来源链接，不转载商品图、说明书和商标图案。
+截至 2026-12-16，[品番索引 CSV](../../assets/tracks/kato_catalog.csv)覆盖 KATO 日本 UNITRACK 网站的[线轨单品](https://unitrack.katomodels.com/products/line_single)、[套装](https://unitrack.katomodels.com/products/line_set)、[控制设备](https://unitrack.katomodels.com/products/control_equipment)、[站场](https://unitrack.katomodels.com/products/station_yard)、[街车](https://unitrack.katomodels.com/products/streetcar)与[小型铁路](https://unitrack.katomodels.com/products/pocket_line)六个栏目。保留品番、日文短名、中文分类、数值及来源链接，不转载商品图、说明书和商标图案。
 
 | 层级 | 范围 | 使用方式 |
 |---|---|---|
 | 目录 | 31 个商品页，399 次列出，按品番合并为 354 项。单品栏目含 193 项。另从 [V 系列产品页](https://www.katomodels.com/product/n/v_pc)补 20-885、20-886，共 356 项 | 含轨件、车辆、套装、站台与配件。未单独普查 HO、海外专供与历年停产品。跨栏目保留多个来源。 |
 | 已摘录参数 | 149 项至少有长度、半径或角度之一 | 空值表示未确认或不适用。尺寸按单件或套件主件记录，不代表具备建模所需全部尺寸。 |
-| 线路数据 | [33 种固定规格](../assets/tracks/kato_unitrack.json)，13 种直轨、20 种曲轨和三份环线配方 | 游戏只打包此几何表。收录半径不等于车辆已获准运行。 |
+| 线路数据 | [33 种固定规格](../../assets/tracks/kato_unitrack.json)，13 种直轨、20 种曲轨和三份环线配方 | 游戏只打包此几何表。收录半径不等于车辆已获准运行。 |
 | 已接入首盒 | 6 种、16 节，含复轨和供电外观 | 仅 M1-PC 可逐节铺或一键拼装。开盒记录本地保存，RS-1 由游戏另配。 |
 
 可用 `python3 tools/track_catalog.py KATO.html` 从 CSV 生成离线搜索页。按品番查找、按类别筛选、对照两种标注，点击品番跳转官方页面。修改 CSV 后运行 `python3 -m unittest discover -s tools` 核对品番、双线间距、毫米与米、开箱数量和三份环线配方。新品或分类变化时同步修订快照计数。

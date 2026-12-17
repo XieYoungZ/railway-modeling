@@ -2,6 +2,8 @@
 
 公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 的 `main` 是日常开发和继续工作的默认分支。已发布版本通过原有 Tag 回退。Cloud 工作区保留本轮修改，只有推送成功的 Git 记录才会出现在 GitHub。以下为项目约定，GitHub 端的分支保护、定时备份和自动发布需单独配置。
 
+[维护入口](docs/development/README.md) · [项目规划](docs/planning/README.md) · [玩家指南](docs/play/README.md)
+
 ## 开始与交接
 
 1. 读 [AGENTS.md](AGENTS.md)、[根状态文档](Railway_PROJECT_STATUS.md) 第 2、4、6、8、9 节及 [Railway Modeling Skill](.agents/skills/railway-modeling/SKILL.md)。核对当前任务、车型、版本和允许的操作。

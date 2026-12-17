@@ -2,17 +2,17 @@
 
 这是独立的 Godot 4.7.2 标准版工程。进入 [workshop.tscn](scenes/workshop.tscn)，新玩家从创意模式空桌开始，旧玩家继续已有沙盘。保留首盒预设、RS-1 行车和 GD04 机械展示台。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
-[工程结构](../docs/ARCHITECTURE.md) · [游戏设计](../docs/GDD.md) · [Roadmap](../docs/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
+[工程结构](../docs/development/ARCHITECTURE.md) · [游戏设计](../docs/planning/GDD.md) · [Roadmap](../docs/planning/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
 
-## PP05c / PP05d · 自由铺轨与零件栏
+## 当前版本 · 沙盘工坊
 
-Windows 请完整解压后打开 Railway_PP05cd.exe，保留同名 PCK。[随包说明](../docs/PP05cd.txt) · [拼第一圈](../docs/PP05cd.md) · [回归记录](../docs/ROADMAP.md#verification)
+[下载和启动](../README.md) · [玩家指南](../docs/play/README.md) · [随包说明](../docs/play/PP05cd.txt) · [从源码复现和导出](#source) · [回归记录](../docs/planning/ROADMAP.md#verification)
 
-1. 已有车时先按空格停车再点「收车」。建造时切到「零件」，从首盒、直轨、弯轨、特殊分类中选件。右栏并列铁路尺寸、N 规格和库存。创意模式不限量，套装按玩家持有数减去本盘已用数。
-2. 点击空处铺第一节，沿黄圈续接。R / Shift+R 旋转，F 换弯向或端口，T 开关吸附。G 进入移动，点选再落位或拖动，选起后按 Delete 收回。Esc 取消，Ctrl+Z 撤销，Ctrl+Y 重做。
-3. 用两组「两节 S248PC 接四节 R315-45PC」拼出一圈。最后一节金色预览表示可以闭合。点击放置后点「放车」，空格启停，C 跟车。「线路」可重铺完整 M1-PC、试铺分段示例或清空。确认后会替换本盘并自动保存。
-4. 「换轨」可领取免费扩展和等长替换。「长椅」可单击或拖动定位，R 旋转，回车确认。Tab 切换建造和观赏，S 保存。右键平移，滚轮缩放。建造时中键旋转，观赏时左键旋转。
-5. player_profile.json 保存收藏，network.json 保存沙盘，.bak 为各自上次不同的有效快照。首次启动可复制 workshop.json 或完整的 starter.cfg，保留旧文件。Web 与桌面分别存储。当前只有一个工作档，尚无主页与存档选择器。
+从 GitHub 下载完整仓库后，先运行 [prepare.py](prepare.py) 准备模型和轨件数据，再在 Godot 导入 [project.godot](project.godot)。按 F5 启动默认工坊。当前源码 ZIP 不附带导出的 Windows 可执行文件。
+
+「换轨」可领取免费扩展和等长替换。「长椅」可单击或拖动定位，R 旋转，回车确认。旧存档迁移、库存和布局的关系见[存储说明](../docs/development/ARCHITECTURE.md#profile)。
+
+以下操作按历史场景分别列出。首次从源码启动会进入上面的工坊。
 
 ## 原版首盒操作 · v0.2.0-mvp
 
@@ -31,7 +31,7 @@ Windows 请完整解压后打开 Railway_PP05cd.exe，保留同名 PCK。[随包
 | N 规格、铁路尺寸或 N | 切换标注顺序，保留速度、位置和运行时间。 |
 | 左键拖动、右键拖动、滚轮、双击 | 分别为旋转、平移、缩放、恢复全景。C 跟车，H 隐藏界面，Esc 恢复全景和界面。 |
 | 收藏册 → 重新拼装 | 停车并收回轨件，覆盖本次拼装进度。重新查看或拼装不会重复领取。 |
-| F1 | 进入旧机械展示台。从展示台按 M 返回（本分支为工坊，v0.2 为首盒），按 F1 进入 FL01。 |
+| F1 | 进入旧机械展示台。从展示台按 M 返回（当前主线为工坊，v0.2 为首盒），按 F1 进入 FL01。 |
 
 **本地单存档。** 开箱、铺轨、启停、松开旋钮等操作会保存，行车中每 3 个模拟秒自动保存。记录拼装阶段、已放轨件和连接、机车位置、方向、设定速度、启停、单位、镜头和静音。旧版仅有开箱记录时，首次恢复为完整环线和停好的 RS-1。
 
@@ -39,9 +39,9 @@ Windows 请完整解压后打开 Railway_PP05cd.exe，保留同名 PCK。[随包
 
 当前支持一台 RS-1 和 M1-PC 引导拼装，速度即时响应。演示机车单独提供。复轨和供电件是有区别的外观件。尚未开放自由编辑、购买、牵引物理或多车调度。
 
-[首盒实测](../docs/ROADMAP.md#verification)涵盖断口、闭合、轨迹、双向轮相、收藏和复位。两个直道各 109.12 m，R50.40 m，36 km/h 驶完 534.91254 m 用时 53.49125 模拟秒。首盒回归直接读取两端车钩节点。[FL06 单机限界检查](../docs/FL06.md)记录车体、侧梯、转向架、车钩实体与桌边余量。
+[首盒实测](../docs/planning/ROADMAP.md#verification)涵盖断口、闭合、轨迹、双向轮相、收藏和复位。两个直道各 109.12 m，R50.40 m，36 km/h 驶完 534.91254 m 用时 53.49125 模拟秒。首盒回归直接读取两端车钩节点。[FL06 单机限界检查](../docs/reference/FL06.md)记录车体、侧梯、转向架、车钩实体与桌边余量。
 
-[MVP 验证记录](../docs/ROADMAP.md#verification)涵盖旋钮、音效、保存和恢复。通用音效的素材与许可见[音源说明](scripts/audio/SOURCES.txt)。
+[MVP 验证记录](../docs/planning/ROADMAP.md#verification)涵盖旋钮、音效、保存和恢复。通用音效的素材与许可见[音源说明](scripts/audio/SOURCES.txt)。
 
 <a id="fl01"></a>
 ## FL01 · 1:160 比例测试
@@ -64,7 +64,7 @@ Windows 请完整解压后打开 Railway_PP05cd.exe，保留同名 PCK。[随包
 | 模型轨距 | 两轨顶内侧面间距约 9.0000 mm |
 | 36 km/h | 原型 10 m/s，模型 62.5 mm/s，预计每圈 31.667254 秒 |
 
-[自动测试](tests/scale_test.gd)对照车钩、轨顶网格、四个象限和起点过线时刻。30、60、120 Hz 正反向各三圈，详见[记录](../docs/ROADMAP.md#verification)。本轮仅验证固定测量圆上的比例与速度。正式底板、模块拼轨和小半径外摆检查见[路线图](../docs/ROADMAP.md#first-layout)。
+[自动测试](tests/scale_test.gd)对照车钩、轨顶网格、四个象限和起点过线时刻。30、60、120 Hz 正反向各三圈，详见[记录](../docs/planning/ROADMAP.md#verification)。本轮仅验证固定测量圆上的比例与速度。正式底板、模块拼轨和小半径外摆检查见[路线图](../docs/planning/ROADMAP.md#first-layout)。
 
 ## GD04 原型操作
 
@@ -104,9 +104,10 @@ Windows 请完整解压后打开 Railway_PP05cd.exe，保留同名 PCK。[随包
 - 采用 Compatibility 渲染。GLB 中 RS-1 的 Glass • smoke blue 未写入底色，默认显示纯白。运行时仅对这块玻璃使用烟蓝色 #233a43 近似，未改写 GLB。光照、地面、道砟为展示近似，未做历史色彩标定或移植 Viewer 做旧层。
 - 机械展示入口为 scenes/main.tscn，当前项目入口为 scenes/workshop.tscn，预设首盒为 scenes/starter.tscn。scripts/ 下的 core、construction、ui、railway、vehicles 分别负责主场景和机位、可编辑布局、界面、轨件和摆件、车辆机械运动。道砟与地面材质放在 shaders/。按键提示适用于桌面，窄屏建议横向查看。
 
+<a id="source"></a>
 ## 从仓库复现
 
-从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/ASSET_STANDARDS.md)，对照仓库根目录的 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json，同时复制首盒所用的 tracks.json。完整工程包自带生成物，可直接导入。
+从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/development/ASSET_STANDARDS.md)，对照仓库根目录的 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json，同时复制首盒所用的 tracks.json。完整工程包自带生成物，可直接导入。
 
 ```sh
 python3 prepare.py
@@ -120,7 +121,7 @@ godot --headless --script tests/save_test.gd
 godot --headless --script tests/mvp_test.gd
 ```
 
-[路线图中的验证摘要](../docs/ROADMAP.md#verification)记录了等长换轨、分段网络、自由拼装、库存和旧档恢复的测试范围及结果。仓库只保留日常复用的检查和打包所需的资源验证。导出包不含 tests 目录。
+[路线图中的验证摘要](../docs/planning/ROADMAP.md#verification)记录了等长换轨、分段网络、自由拼装、库存和旧档恢复的测试范围及结果。仓库只保留日常复用的检查和打包所需的资源验证。导出包不含 tests 目录。
 
 要直接启动比例测试，可运行 `godot --scene res://scenes/scale_check.tscn`。
 

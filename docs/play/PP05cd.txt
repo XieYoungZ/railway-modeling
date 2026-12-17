@@ -1,6 +1,10 @@
 Railway Simulator   /   自由铺轨与零件栏   /   0.3.0-pp05cd.1
 
-Windows 请先完整解压，保留同目录的 Railway_PP05cd.exe 和 Railway_PP05cd.pck。
+从 GitHub 下载的源码 ZIP 请先完整解压，在根目录运行 python3 simulator/prepare.py
+（Windows 可用 py -3 simulator/prepare.py）。用 Godot 4.7.2 标准版导入
+simulator/project.godot，等待导入完成后按 F5。
+
+如使用单独导出的 Windows 包，请完整解压，将 Railway_PP05cd.exe 和 Railway_PP05cd.pck 放在同一目录。
 双击 Railway_PP05cd.exe。此测试包未签名。如有安全警报，请停止运行、
 保留防护并记录检测名称，请勿加白或恢复已隔离的文件。
 
@@ -16,7 +20,7 @@ Windows 请先完整解压，保留同目录的 Railway_PP05cd.exe 和 Railway_P
 2. 选 R315-45PC，沿新出现的黄圈连续接 4 节。弯轨应转向桌内，按 F 可换弯向。
 3. 接 2 节 S248PC，再沿相同方向接 4 节 R315-45PC。最后一节预览变为金色，
    点击就闭环了。点「放车」，按空格启停，C 跟车。
-4. 也可以在「线路」选择「重铺首盒」获得完整的 16 节 M1-PC 示例。
+4. 也可以在「线路」选择「重铺首盒」→「确认重铺」，获得完整的 16 节 M1-PC 示例。
    重铺和分段示例都会替换本盘，需二次确认。
 
 零件栏

@@ -71,7 +71,7 @@ def build(template, output):
         raise ValueError('Expected the official Godot 4.7.2 Windows x86_64 release template')
     if not subprocess.check_output(['godot', '--version'], text=True).startswith('4.7.2.stable.official.'):
         raise ValueError('Use Godot 4.7.2 standard')
-    guide = ROOT / 'docs/PP05cd.txt'
+    guide = ROOT / 'docs/play/PP05cd.txt'
     if not guide.read_text(encoding='utf-8-sig').strip():
         raise ValueError('Missing PP05cd instructions')
     subprocess.run([sys.executable, 'prepare.py'], cwd=SIM, check=True)

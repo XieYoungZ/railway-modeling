@@ -1,10 +1,10 @@
 # 统一资产规范 · v1
 
-[文档索引](README.md) · [RS-1 R24](../assets/rolling_stock/locomotives/cnw_1066/vehicle.json) · [GG1 P253](../assets/rolling_stock/locomotives/prr_4935/vehicle.json)
+[文档索引](../README.md) · [RS-1 R24](../../assets/rolling_stock/locomotives/cnw_1066/vehicle.json) · [GG1 P253](../../assets/rolling_stock/locomotives/prr_4935/vehicle.json)
 
 ## 资产如何进入游戏
 
-共享目录 `assets/` 管理元数据和[模型校验清单](../assets/models.sha256)。原始 GLB 各保留在现有来源目录。RS-1 来自 work 下的 R24 候选，GG1 来自 models 下的 P253 母版。每次准备工程先检查源文件哈希和机械节点。同名文件被替换时中止，防止开发中的修改悄悄进入游戏。
+共享目录 `assets/` 管理元数据和[模型校验清单](../../assets/models.sha256)。原始 GLB 各保留在现有来源目录。RS-1 来自 work 下的 R24 候选，GG1 来自 models 下的 P253 母版。每次准备工程先检查源文件哈希和机械节点。同名文件被替换时中止，防止开发中的修改悄悄进入游戏。
 
 从仓库根目录执行。第一条只读，第二条写入本地 Godot 资源，第三条使用临时目录验证异常输入和重复执行。
 
@@ -30,7 +30,7 @@ Godot 工程会得到 `simulator/assets/stock.json` 和两个 GLB，三者均可
 | gauge_mm | 原型钢轨内距，当前两车均为 1435。现有字段以原型毫米记载，载入游戏时换为 1.435 m。9 mm 为目录标称轨距，FL01 测量场景直接使用该值。 |
 | coupler_span_m、coupler_height_m | 车钩点之间的纵向跨度及轨顶以上高度，单位为原型米。用导入后的世界坐标复测。 |
 | wheelsets | 可独立旋转的轮轴节点名列表，每个名称在 GLB 中恰好一次。 |
-| max_speed_kmh | 正的原型速度上限，双向适用。[数据依据](../viewer/v097/README.md)中 RS-1 采用通用齿比，尚未确认 #1066 专属齿比。 |
+| max_speed_kmh | 正的原型速度上限，双向适用。[数据依据](../../viewer/v097/README.md)中 RS-1 采用通用齿比，尚未确认 #1066 专属齿比。 |
 
 模型采用原型米，+X 朝 A 端，+Y 向上，轨顶 Y 为零。保留 Coupling_Point_A、Coupling_Point_B、FrameA、FrameB 和原车各运动节点。不得为适配桌面半径缩放或移动冻结母版中的部件。缺少的重量、功率和牵引曲线留空待证，不能用零值代表未知。
 
@@ -43,6 +43,6 @@ Godot 工程会得到 `simulator/assets/stock.json` 和两个 GLB，三者均可
 
 ## 其他资产的约定
 
-[KATO 品番索引](../assets/tracks/kato_catalog.csv)独立于[线路数据](../assets/tracks/kato_unitrack.json)。后者记录 33 种固定几何。length_mm 和 radius_mm 是厂商标称尺寸，length_m 和 radius_m 是本项目 1:160 等效值。弧长按角度和半径计算。M1-PC 配方已接入 Godot，详见[规格说明](TRACK_REFERENCE.md)与[校验](../tools/test_tracks.py)。轨件计划放在 `assets/tracks/<id>/`，接口包含端点坐标、轨顶高度、出端切线和轨距。长度均为原型米。直轨记录长度，弯轨记录中心线半径和圆心角。基础设施与建筑按 infrastructure、buildings 分组，记录落地原点、占地和连接点。
+[KATO 品番索引](../../assets/tracks/kato_catalog.csv)独立于[线路数据](../../assets/tracks/kato_unitrack.json)。后者记录 33 种固定几何。length_mm 和 radius_mm 是厂商标称尺寸，length_m 和 radius_m 是本项目 1:160 等效值。弧长按角度和半径计算。M1-PC 配方已接入 Godot，详见[规格说明](../reference/TRACK_REFERENCE.md)与[校验](../../tools/test_tracks.py)。轨件计划放在 `assets/tracks/<id>/`，接口包含端点坐标、轨顶高度、出端切线和轨距。长度均为原型米。直轨记录长度，弯轨记录中心线半径和圆心角。基础设施与建筑按 infrastructure、buildings 分组，记录落地原点、占地和连接点。
 
-首盒在 [scripts/audio](../simulator/scripts/audio/SOURCES.txt) 下保存 24 kHz 单声道 16 位 PCM WAV 和音源说明。通用柴油机和鸣笛由脚本合成，轮轨与接缝沿用 Viewer 的 CC0 和公有领域素材。循环范围写在 Godot 导入配置中。从完整仓库重建音频可使用 [make_samples.py](../simulator/scripts/audio/make_samples.py)。
+首盒在 [scripts/audio](../../simulator/scripts/audio/SOURCES.txt) 下保存 24 kHz 单声道 16 位 PCM WAV 和音源说明。通用柴油机和鸣笛由脚本合成，轮轨与接缝沿用 Viewer 的 CC0 和公有领域素材。循环范围写在 Godot 导入配置中。从完整仓库重建音频可使用 [make_samples.py](../../simulator/scripts/audio/make_samples.py)。

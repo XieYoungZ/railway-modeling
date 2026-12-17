@@ -55,4 +55,4 @@ git archive v0.2.0-mvp viewer studio/rs02 | tar -x -C backups/viewer-095
 
 ## Simulator 测试与旧说明
 
-当前的操作与构建见[工坊](PP05cd.md)和[工程说明](../simulator/README.md)，验证结论见[路线图](ROADMAP.md#verification)。早期采样、摄影场景、基准程序、测试日志和配套工具可在[清理前的开发分支提交](https://github.com/XieYoungZ/railway-modeling/tree/49b4f518037feb613f70581b08e9337ec6370df3)查阅。该提交对应 PP02b.1，实机四组通过的是修正窗口尺寸问题后的 PP02b.2。
+当前的操作与构建见[工坊](play/README.md)和[工程说明](../simulator/README.md)，验证结论见[路线图](planning/ROADMAP.md#verification)。早期采样、摄影场景、基准程序、测试日志和配套工具可在[清理前的开发分支提交](https://github.com/XieYoungZ/railway-modeling/tree/49b4f518037feb613f70581b08e9337ec6370df3)查阅。该提交对应 PP02b.1，实机四组通过的是修正窗口尺寸问题后的 PP02b.2。
