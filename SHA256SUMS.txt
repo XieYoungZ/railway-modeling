@@ -1,0 +1,2 @@
+cebaac7f86ec9550ca787a47ea2bdce68b48a9ae258251f83035bf43bd56d836  RailwaySimulator-0.4.0-alpha.1-Win64.zip
+bd3a8ac9526a2ec536fc7bd6a04362a9918b9bfa6a2e2fafad935a550002be5c  RailwaySimulator-0.4.0-alpha.1.html
