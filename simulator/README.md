@@ -1,10 +1,22 @@
-# Railway Simulator · M1-PC 单线基本套装 · v0.2.0-mvp
+# Railway Simulator · 沙盘工坊 · 0.3.0-pp05cd.1
 
-这是独立的 Godot 4.7.2 标准版工程。默认进入 M1-PC，RS-1 在桌面环线上行驶。GD04 另可演示两台机车的轮对、转向架和 GG1 双弓。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
+这是独立的 Godot 4.7.2 标准版工程。进入 [workshop.tscn](scenes/workshop.tscn)，新玩家从创意模式空桌开始，旧玩家继续已有沙盘。保留首盒预设、RS-1 行车和 GD04 机械展示台。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
 [工程结构](../docs/ARCHITECTURE.md) · [游戏设计](../docs/GDD.md) · [Roadmap](../docs/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
 
-## 首盒操作
+## PP05c / PP05d · 自由铺轨与零件栏
+
+Windows 请完整解压后打开 Railway_PP05cd.exe，保留同名 PCK。[随包说明](../docs/PP05cd.txt) · [拼第一圈](../docs/PP05cd.md) · [回归记录](../docs/ROADMAP.md#verification)
+
+1. 已有车时先按空格停车再点「收车」。建造时切到「零件」，从首盒、直轨、弯轨、特殊分类中选件。右栏并列铁路尺寸、N 规格和库存。创意模式不限量，套装按玩家持有数减去本盘已用数。
+2. 点击空处铺第一节，沿黄圈续接。R / Shift+R 旋转，F 换弯向或端口，T 开关吸附。G 进入移动，点选再落位或拖动，选起后按 Delete 收回。Esc 取消，Ctrl+Z 撤销，Ctrl+Y 重做。
+3. 用两组「两节 S248PC 接四节 R315-45PC」拼出一圈。最后一节金色预览表示可以闭合。点击放置后点「放车」，空格启停，C 跟车。「线路」可重铺完整 M1-PC、试铺分段示例或清空。确认后会替换本盘并自动保存。
+4. 「换轨」可领取免费扩展和等长替换。「长椅」可单击或拖动定位，R 旋转，回车确认。Tab 切换建造和观赏，S 保存。右键平移，滚轮缩放。建造时中键旋转，观赏时左键旋转。
+5. player_profile.json 保存收藏，network.json 保存沙盘，.bak 为各自上次不同的有效快照。首次启动可复制 workshop.json 或完整的 starter.cfg，保留旧文件。Web 与桌面分别存储。当前只有一个工作档，尚无主页与存档选择器。
+
+## 原版首盒操作 · v0.2.0-mvp
+
+以下开箱和拼装适用于 [starter.tscn](scenes/starter.tscn)。
 
 第一次玩，点「免费开箱」和「一键铺完」，再按空格。RS-1 会以 36 km/h 发车，按 C 跟车，按 B 鸣笛。想自己拼轨，可在收藏册查看 6 种轨件的数量、品番、铁路等效尺寸与 N 规格，按「铺下一节」后依次点击桌面高亮轨段。16 节闭环通过检查后 RS-1 自动上轨。
 
@@ -19,7 +31,7 @@
 | N 规格、铁路尺寸或 N | 切换标注顺序，保留速度、位置和运行时间。 |
 | 左键拖动、右键拖动、滚轮、双击 | 分别为旋转、平移、缩放、恢复全景。C 跟车，H 隐藏界面，Esc 恢复全景和界面。 |
 | 收藏册 → 重新拼装 | 停车并收回轨件，覆盖本次拼装进度。重新查看或拼装不会重复领取。 |
-| F1 | 进入旧机械展示台。从展示台按 M 回到首盒，按 F1 进入 FL01。 |
+| F1 | 进入旧机械展示台。从展示台按 M 返回（本分支为工坊，v0.2 为首盒），按 F1 进入 FL01。 |
 
 **本地单存档。** 开箱、铺轨、启停、松开旋钮等操作会保存，行车中每 3 个模拟秒自动保存。记录拼装阶段、已放轨件和连接、机车位置、方向、设定速度、启停、单位、镜头和静音。旧版仅有开箱记录时，首次恢复为完整环线和停好的 RS-1。
 
@@ -27,9 +39,9 @@
 
 当前支持一台 RS-1 和 M1-PC 引导拼装，速度即时响应。演示机车单独提供。复轨和供电件是有区别的外观件。尚未开放自由编辑、购买、牵引物理或多车调度。
 
-[首盒实测](tests/m1.log)涵盖断口、闭合、轨迹、双向轮相、收藏和复位。两个直道各 109.12 m，R50.40 m，36 km/h 驶完 534.91254 m 用时 53.49125 模拟秒。首盒回归直接读取两端车钩节点。[FL06 单机限界检查](../docs/FL06.md)补充车体、侧梯、转向架、车钩实体与桌边余量的复测方式。
+[首盒实测](../docs/ROADMAP.md#verification)涵盖断口、闭合、轨迹、双向轮相、收藏和复位。两个直道各 109.12 m，R50.40 m，36 km/h 驶完 534.91254 m 用时 53.49125 模拟秒。首盒回归直接读取两端车钩节点。[FL06 单机限界检查](../docs/FL06.md)记录车体、侧梯、转向架、车钩实体与桌边余量。
 
-[MVP 验证记录](tests/mvp.log)涵盖旋钮、音效、保存和恢复。通用音效的素材与许可见[音源说明](scripts/audio/SOURCES.txt)。
+[MVP 验证记录](../docs/ROADMAP.md#verification)涵盖旋钮、音效、保存和恢复。通用音效的素材与许可见[音源说明](scripts/audio/SOURCES.txt)。
 
 <a id="fl01"></a>
 ## FL01 · 1:160 比例测试
@@ -52,7 +64,7 @@
 | 模型轨距 | 两轨顶内侧面间距约 9.0000 mm |
 | 36 km/h | 原型 10 m/s，模型 62.5 mm/s，预计每圈 31.667254 秒 |
 
-[自动测试](tests/scale_test.gd)对照车钩、轨顶网格、四个象限和起点过线时刻。30、60、120 Hz 正反向各三圈，详见[记录](tests/fl01-scale.log)。本轮仅验证固定测量圆上的比例与速度。正式底板、模块拼轨和小半径外摆检查见[路线图](../docs/ROADMAP.md#first-layout)。
+[自动测试](tests/scale_test.gd)对照车钩、轨顶网格、四个象限和起点过线时刻。30、60、120 Hz 正反向各三圈，详见[记录](../docs/ROADMAP.md#verification)。本轮仅验证固定测量圆上的比例与速度。正式底板、模块拼轨和小半径外摆检查见[路线图](../docs/ROADMAP.md#first-layout)。
 
 ## GD04 原型操作
 
@@ -90,7 +102,7 @@
 - 轴向沿用 GLB 的 +X 朝 A 端、+Y 向上。轨顶 0 m，两股轨头各宽 70 mm，内距 1,435 mm，直线展示轨长 54 m。轨枕、垫板和道钉使用 MultiMesh，模型采用原始面数，关闭自动 LOD 与几何压缩。
 - CNW1066 R24 保留 167,124 三角面、404 个网格实例和 22 种材质。PRR4935 P253 保留 164,342 三角面、639 个网格实例和 31 种材质。原始彩色图集均为 4,096 × 2,048。两端车钩高 0.88 m。相机依照各车的实际车钩坐标对焦。
 - 采用 Compatibility 渲染。GLB 中 RS-1 的 Glass • smoke blue 未写入底色，默认显示纯白。运行时仅对这块玻璃使用烟蓝色 #233a43 近似，未改写 GLB。光照、地面、道砟为展示近似，未做历史色彩标定或移植 Viewer 做旧层。
-- 机械展示入口为 scenes/main.tscn，项目入口为 scenes/starter.tscn。scripts/ 下的 core、ui、railway、vehicles 分别负责主场景和机位、界面、展示轨道、车辆机械运动。道砟与地面材质放在 shaders/。按键提示适用于桌面，窄屏建议横向查看。
+- 机械展示入口为 scenes/main.tscn，当前项目入口为 scenes/workshop.tscn，预设首盒为 scenes/starter.tscn。scripts/ 下的 core、construction、ui、railway、vehicles 分别负责主场景和机位、可编辑布局、界面、轨件和摆件、车辆机械运动。道砟与地面材质放在 shaders/。按键提示适用于桌面，窄屏建议横向查看。
 
 ## 从仓库复现
 
@@ -108,28 +120,28 @@ godot --headless --script tests/save_test.gd
 godot --headless --script tests/mvp_test.gd
 ```
 
+[路线图中的验证摘要](../docs/ROADMAP.md#verification)记录了等长换轨、分段网络、自由拼装、库存和旧档恢复的测试范围及结果。仓库只保留日常复用的检查和打包所需的资源验证。导出包不含 tests 目录。
+
 要直接启动比例测试，可运行 `godot --scene res://scenes/scale_check.tscn`。
 
 有图形显示时可以把 RAIL_SHOTS 环境变量指向已存在的绝对目录，去掉 --headless 运行检查。scale_test.gd 输出起点、各象限与返回起点五帧。inspect.gd 输出每车五张 PNG。train0 为 RS-1，train1 为 GG1，view0–4 对应界面从左至右。
 
-FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene 设为 `res://scenes/scale_check.tscn`，config/name 设为 `Railway Simulator FL01`。当前从仓库导出默认进入 M1-PC。导出 Web 时使用 Godot 4.7.2 标准版的匹配 Web 模板。offline.py 只适配此版本的单线程模板。生成的 HTML 内嵌引擎与 PCK，不依赖托管服务。
+FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene 设为 `res://scenes/scale_check.tscn`，config/name 设为 `Railway Simulator FL01`。当前导出默认进入 PP05c / PP05d 沙盘工坊。导出 Web 时使用 Godot 4.7.2 标准版的匹配 Web 模板。offline.py 只适配此版本的单线程模板。生成的 HTML 内嵌引擎与 PCK。工坊的网页单文件将浏览器落盘与引擎定期同步排队，保存期间按钮显示「写入中」。手动保存请等到「沙盘已保存」再关页，浏览器禁用本地持久化时请勿依赖重载。
 
 ```sh
 mkdir -p build
 godot --headless --export-release Web build/index.html
-python3 offline.py build build/RailwaySimulator_MVP.html
+python3 offline.py build build/Railway_PP05cd.html
 ```
 
 模型与涂装沿用原项目资产。Godot 遵循 [MIT 许可](assets/Godot-LICENSE.txt)，依赖许可见 [Godot notices](https://godotengine.org/license/)。中文界面使用 Noto Sans CJK SC 的字形子集，见 [SIL OFL](assets/OFL.txt)。扩展界面文案时需同步补充 assets/glyphs.txt 与 Label.otf。
 
-## Windows x64 单文件版
+## Windows x64 · 独立 EXE 与 PCK
 
-历史构建 RailwaySimulator_GD04_Win64.zip 内的 RailwaySimulator_GD04.exe 已包含两台车、引擎和工程数据。此原型未签名，需要支持 OpenGL 3.3 的图形驱动。
-
-复现时安装 Godot 4.7.2 官方 Windows x86_64 导出模板，先按上文导入工程，再使用 Windows x64 预设导出。以下最后一条只在 Godot 中检查 EXE 内嵌包，Windows 实机启动需单独验收。
+按上文导入工程。安装与 Godot 4.7.2 标准版匹配的 Windows x86_64 导出模板，使用 Python 3.11 或更新版本运行 [打包脚本](../tools/build_pp05.py)。下例从 simulator 目录执行，第一个参数指向官方发布模板。脚本验证哈希、导出入口、运行资源、模板及 ZIP 完整性。Godot 回读检查不覆盖 Windows 真机与安全验收。
 
 ```sh
-mkdir -p build
-godot --headless --export-release "Windows x64" build/RailwaySimulator_M1.exe
-godot --headless --main-pack "$PWD/build/RailwaySimulator_M1.exe" --script "$PWD/tests/inspect.gd"
+python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/pp05cd
 ```
+
+历史 GD04 使用内嵌资源的单文件 EXE。PP05c / PP05d 需将 Railway_PP05cd.exe 和 Railway_PP05cd.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。

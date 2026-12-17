@@ -23,7 +23,7 @@ var track := Track.new()
 var motion := Motion.new()
 var solver: RS1
 var camera := Camera3D.new()
-var hud := PanelUI.new()
+var hud: PanelUI
 var zoom := 1.0
 var yaw := -0.13
 var tilt := 0.82
@@ -40,6 +40,8 @@ var edit_delay := 0.0
 var initial_m := 0.0
 
 func _ready() -> void:
+	if not hud:
+		hud = PanelUI.new()
 	route.build()
 	add_child(track)
 	track.build(route)
@@ -393,7 +395,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				inventory = false
 				overview()
 				save_now()
-			KEY_F1: get_tree().change_scene_to_file("res://scenes/main.tscn")
+			KEY_F1:
+				get_tree().change_scene_to_file("res://scenes/main.tscn")
+				return
 		refresh()
 	if stage != Stage.DRIVE:
 		return

@@ -14,6 +14,8 @@
 
 ## 历史说明
 
+旧版试听导出及 G14 重复工程已移到[历史版本索引](../docs/ARCHIVE.md)。下文保留试听顺序和文件名，原件可从旧版源码包按需取回。当前版本见 [Viewer v0.9.7](v097/README.md)。
+
 # Railway Viewer v0.9.3
 
 2026-12-14 · UI04–06 已完成。新增 SVG 图标、线路示意、专业设置悬停及键盘焦点提示、15 张 WebP 实景缩略图。缩略图由 v0.9.1 的 GG1、RX-00 实际渲染，固定示例不随外部模型变化。 UI07–09 已完成本轮交互回归。按 I 或右上角沉浸按钮隐藏界面，Esc、I 或移到右侧后点恢复。触屏轻点再点恢复。分组复位只影响对应设置，历史参数、模型和音色保持原协议。内置 PRR GG1 #4935 Phase 2.5.3 Master 和 RX-00。直接在支持 WebGL 2 的浏览器打开 out/RailwayViewer_v0.9.3.html。模型、纹理及脚本在单一文件内，离线可用。
@@ -52,7 +54,7 @@ GG1_Environments_082.wav 来自 render_rooms.py，按上述顺序每段 6 秒，
 - 拉到 72 km/h，在相同速度下交替点「牵引」「滑行」。负载只影响声音。自动模式加速加强牵引，减速转滑行，约 1.5 秒后回到巡航。空间音效随视角和距离变化。
 - 新增动力音量。RX-00 保留双音，通用静态 GLB 无动力控制。GG1 采用 A-200 风格原创合成和电力声，车铃为合成，接缝使用真实声音片段。
 - render_drive.py 可生成 GG1_Audio_082.wav，使用同一音频图离线渲染，关闭空间声，依次演示待机、两次鸣笛、加速、9.5 秒切滑行、11.9 秒恢复牵引、减速停车。时间为压缩演示，不代表实际加速度。
-- G14/ 内含 P253 工程、研究记录和构建脚本。out/ 是离线 HTML 和匹配的 GLB。检查结果见 QA.txt。测试使用 Python Playwright，设置 CHROME 环境变量后运行 verify_audio.py、verify_drive.py、verify_variant.py。试听用 render_drive.py 生成。
+- G14/ 保留研究记录和构建脚本。P253 工程见[母版目录](../models/GG1_P253/release/)。out/ 是离线 HTML 和匹配的 GLB。检查结果见 QA.txt。测试使用 Python Playwright，设置 CHROME 环境变量后运行 verify_audio.py、verify_drive.py、verify_variant.py。试听用 render_drive.py 生成。
 
 ## 体验线路
 

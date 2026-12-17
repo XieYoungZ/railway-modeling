@@ -7,12 +7,14 @@ var units := Units.new(DATA.data.reference_scale_denominator)
 var parts: Array[Dictionary] = []
 var counts := {}
 var length := 0.0
+var closed := true
 var straight := 0.0
 var radius := 0.0
 var gauge: float = DATA.data.prototype_gauge_m
 
 func build(kit := "M1-PC") -> void:
 	parts.clear()
+	closed = true
 	counts.clear()
 	length = 0.0
 	straight = 0.0
@@ -47,11 +49,13 @@ static func local_pose(distance: float, r: float) -> Transform3D:
 
 # Index of the first missing or misaligned entrance, including the final seam.
 func broken_joint(placed: Array) -> int:
-	if placed.is_empty():
+	if placed.is_empty() or placed.size() > parts.size():
 		return 0
 	for i in placed.size():
 		var p: Dictionary = parts[i]
 		var exit_pose: Transform3D = placed[i] * local_pose(p.length, p.radius)
+		if i == parts.size()-1 and not closed:
+			return -1
 		var next := (i + 1) % parts.size()
 		if next >= placed.size():
 			return next
@@ -61,7 +65,9 @@ func broken_joint(placed: Array) -> int:
 	return -1
 
 func sample(s: float) -> Vector3:
-	var d := fposmod(s, length)
+	if parts.is_empty():
+		return Vector3.ZERO
+	var d := fposmod(s, length) if closed else clampf(s, 0, length)
 	for i in range(parts.size() - 1, -1, -1):
 		var part := parts[i]
 		if d >= part.start:

@@ -5,6 +5,11 @@
 | 想了解什么 | 维护位置 |
 |---|---|
 | 数字 N Gauge 怎么玩、首盒套装的尺寸 | [游戏设计](GDD.md) |
+| 启动主页、新建与加载、Parts 跨档使用规则 | [主页与收藏](GDD.md#home) · [数据归属](ARCHITECTURE.md#profile) |
+| Rolling Line、VRMNX、Tiny Glade 的建造机制与首盒试验 | [PP01 研究](PP01.md) |
+| 从空桌拼一圈、选零件、看库存、移动接轨 | [PP05c / PP05d 自由铺轨](PP05cd.md) · [随包说明](PP05cd.txt) |
+| 手工闭环、旧档恢复、建造验证与 RTX 3070 四组对照 | [验证摘要](ROADMAP.md#verification) |
+| 玩家操作、道岔与编组 | [DCC 控制设计](GDD.md#driving) |
 | 版本范围、任务顺序和验收方法 | [Roadmap](ROADMAP.md) |
 | 当前可以运行什么、如何导入和测试 | [Simulator 工程说明](../simulator/README.md) |
 | 目录分工、启动场景与运行依赖 | [工程结构](ARCHITECTURE.md) |

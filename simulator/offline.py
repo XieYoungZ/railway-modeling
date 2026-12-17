@@ -27,6 +27,32 @@ async function embeddedFile(name) {
 }
 """
 engine = engine.replace('return fetch(file).then(', 'return embeddedFile(file).then(')
+# The single-file player uses the same IndexedDB mount as Godot. Serialize
+# our explicit post-save flush with frame-driven engine syncs. No parallel
+# FS.syncfs calls, and the game can distinguish a completed write from a
+# successful write to the in-memory filesystem.
+hook = 'Module["initFS"]=GodotFS.init;'
+assert engine.count(hook) == 1
+engine = engine.replace(hook, hook + """
+const syncDisk = GodotFS.sync;
+let diskQueue = Promise.resolve();
+GodotFS.sync = () => (diskQueue = diskQueue.then(syncDisk, syncDisk));
+globalThis.railwayStorage = {
+    pending: false,
+    failed: false,
+    flush() {
+        const write = GodotFS.sync();
+        this.latest = write;
+        this.pending = true;
+        const done = error => {
+            if (this.latest !== write) return;
+            this.failed = !!error;
+            this.pending = false;
+        };
+        write.then(done, done);
+    }
+};
+""")
 for suffix in ['.audio.worklet.js', '.audio.position.worklet.js']:
     token = '`' + '${loadPath}' + suffix + '`'
     assert token in engine
