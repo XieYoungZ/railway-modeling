@@ -32,6 +32,7 @@ def prepare(root=ROOT):
         if not dest.exists():
             shutil.copyfile(source, dest)
         print('OK', dest.name)
+    shutil.copyfile(root.parent / "assets/tracks/kato_unitrack.json", local / "tracks.json")
     (local / 'stock.json').write_text(json.dumps(entries, indent=2) + '\n', encoding='utf-8')
 
 

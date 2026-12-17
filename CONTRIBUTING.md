@@ -1,6 +1,6 @@
 # Railway Modeling · GitHub 开发、备份与发布
 
-私有仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 的 `main` 保存已验收的集成版本。Cloud 工作区保留本轮修改，只有推送成功的 Git 记录才会出现在 GitHub。以下为项目约定，GitHub 端的分支保护、定时备份和自动发布需单独配置。
+公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 的 `main` 保存已验收的集成版本。Cloud 工作区保留本轮修改，只有推送成功的 Git 记录才会出现在 GitHub。以下为项目约定，GitHub 端的分支保护、定时备份和自动发布需单独配置。
 
 ## 开始与交接
 
@@ -36,8 +36,8 @@ python tools/verify_viewer.py --browser
 
 ## 发布与回退
 
-1. Simulator、Viewer、模型、Studio、Skill 分开版本化。保留已有 v0.1.0-alpha.1，后续 Tag 采用 `simulator/vX.Y.Z`、`viewer/vX.Y.Z`、`model/<车型>/<母版号>`、`studio/vX.Y.Z`、`skill/vX.Y`。在 Release 说明中写明实际组合，例如 RS-1 P1 对应 R12，R13、R14 是验收步骤。
-2. 在已验收的精确 Commit 上创建 annotated tag。先建私有仓库的 Draft Release，附变更、已知限制、兼容矩阵、回退 Tag 或 SHA。按组件提供离线 HTML、GLB、可编辑工程包、源码与授权说明、QA 摘要及 `SHA256SUMS`。清单只涵盖交付资产，不含清单自身。
+1. Simulator、Viewer、模型、Studio、Skill 分开版本化。保留早期的 `v0.1.0-alpha.1` 和首盒里程碑 `v0.2.0-mvp`，后续 Tag 采用 `simulator/vX.Y.Z`、`viewer/vX.Y.Z`、`model/<车型>/<母版号>`、`studio/vX.Y.Z`、`skill/vX.Y`。在 Release 说明中写明实际组合，例如 RS-1 P1 对应 R12，R13、R14 是验收步骤。
+2. 在已验收的精确 Commit 上创建 annotated tag。需要发布时先建 Draft Release，附变更、已知限制、兼容矩阵、回退 Tag 或 SHA。按组件提供离线 HTML、GLB、可编辑工程包、源码与授权说明、QA 摘要及 `SHA256SUMS`。清单只涵盖交付资产，不含清单自身。
 3. 在空目录核验附件校验和及解压内容，再发布。发布后核对 Tag 指向和下载件。已发版本发现问题时保留原 Tag，发布修正版。需要回退时从已知良好的 Tag 或 SHA 在独立分支恢复匹配的模型与 Viewer，复测后通过 PR 合并，避免改写共享历史。
 
 ## 备份与恢复

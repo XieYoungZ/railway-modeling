@@ -181,6 +181,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.keycode:
 			KEY_1, KEY_2: select_train(e.keycode - KEY_1)
+			KEY_F1: scale_check()
+			KEY_M: get_tree().change_scene_to_file("res://scenes/starter.tscn")
 			KEY_R: view(0)
 			KEY_SPACE: hud.toggle_running()
 			KEY_F: hud.reverse_direction()
@@ -226,3 +228,6 @@ func reset_motion() -> void:
 	motion.reset()
 	stage.set_curve(0,0)
 	view(0)
+
+func scale_check() -> void:
+	get_tree().change_scene_to_file("res://scenes/scale_check.tscn")

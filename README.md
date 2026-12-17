@@ -1,13 +1,13 @@
 # Railway ｜ 数字 N Gauge 铁路沙盘
 
-从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。私有仓库 `XieYoungZ/railway-modeling` 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
+从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
 
 ## 从这里开始
 
 | 想做什么 | 入口 | 当前状态 |
 |---|---|---|
-| 运行 Railway Simulator | [Godot 工程和操作](simulator/README.md) | 主游戏。GD04 机械演示已合入，v0.2 计划让 RS-1 在桌面正圆轨道上行驶。 |
-| 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 先交付预拼套装，后续增加编组和拼轨。 |
+| 运行 Railway Simulator | [Godot 工程和操作](simulator/README.md) | 主游戏 `v0.2.0-mvp`。M1-PC 免费开箱、16 节拼轨、RS-1 遥控行车、跟车、音效和存档，另有[规格目录](docs/TRACK_REFERENCE.md)。 |
+| 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 首盒已验收，v0.3 将逐步引入货车和编组。 |
 | 检查模型 | [Railway Viewer](viewer/v097/README.md) | v0.9.7，保留 Three.js 检视和机械检查。 |
 | 拍摄模型 | [Railway Studio](studio/rs04/README.md) | v0.4.0，保留摄影及 Blender 工作流，暂停新功能。 |
 

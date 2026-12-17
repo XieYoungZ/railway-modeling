@@ -2,8 +2,8 @@ config_version=5
 
 [application]
 config/name="Railway Simulator"
-config/version="0.1.0-gd04"
-run/main_scene="res://scenes/main.tscn"
+config/version="0.2.0-mvp"
+run/main_scene="res://scenes/starter.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.91,0.9,0.86,1)
 boot_splash/show_image=false

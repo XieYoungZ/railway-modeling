@@ -1,5 +1,6 @@
 extends RefCounted
 ## Rigid constant-radius exhibit. Units are m, s, rad, except for the km/h dial.
+const LayoutScale := preload("res://scripts/core/layout_scale.gd")
 const RADIUS := 180.0
 const PANTO_LENGTH := 1.46
 var model: Node3D
@@ -45,7 +46,7 @@ func reset() -> void:
 
 func tick(dt: float) -> void:
 	if running:
-		meters += dt * direction * speed / 3.6
+		meters += LayoutScale.distance_m(direction * speed, dt)
 		roll()
 	if kind == 1:
 		for i in 2:
@@ -66,15 +67,22 @@ func pose_arm(i: int, value: float) -> void:
 		pick("Upper"+end+side).rotation.z = -2.0 * sign_side * angle
 	pick("Shoe"+end).position.y = 2 * PANTO_LENGTH * sin(angle)
 
+# The reference point travels on the centreline. With a rigid B-B chassis,
+# its origin is displaced inward by the sagitta of the two nested chords.
+func align_rs1(side: int, radius_m: float) -> void:
+	const HALF_AXLE_BASE := 1.4224
+	const HALF_PIVOT_SPAN := 4.7244
+	assert(kind == 0 and radius_m > Vector2(HALF_AXLE_BASE, HALF_PIVOT_SPAN).length())
+	var radial := sqrt(radius_m * radius_m - HALF_AXLE_BASE * HALF_AXLE_BASE)
+	model.position.z = side * (sqrt(radial * radial - HALF_PIVOT_SPAN * HALF_PIVOT_SPAN) - radius_m)
+	for end in ["A","B"]:
+		var frame := pick("Frame"+end)
+		frame.rotation.y = side * asin(frame.position.x / radial)
+
 func steer(side: int) -> void:
 	curve = side
 	if kind == 0:
-		# Each B-B pivot sits midway along a two-axle chord.
-		var radial := sqrt(RADIUS*RADIUS - 1.4224*1.4224)
-		model.position.z = side * (sqrt(radial*radial - 4.7244*4.7244) - RADIUS)
-		for end in ["A","B"]:
-			var frame := pick("Frame"+end)
-			frame.rotation.y = side * asin(frame.position.x / radial)
+		align_rs1(side, RADIUS)
 	else:
 		# Balance the middle driver and the two outer drivers around the rail arc.
 		var half_base := 2.0828

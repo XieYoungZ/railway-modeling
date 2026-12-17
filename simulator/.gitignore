@@ -2,3 +2,4 @@
 assets/*.glb
 build/
 assets/stock.json
+assets/tracks.json

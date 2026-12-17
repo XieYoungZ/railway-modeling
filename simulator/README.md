@@ -1,10 +1,58 @@
-# Railway Simulator · v0.1.0 GD04
+# Railway Simulator · M1-PC 单线基本套装 · v0.2.0-mvp
 
-这是独立的 Godot 4.7.2 标准版工程。当前演示两台机车的轮对、转向架和 GG1 双弓。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
+这是独立的 Godot 4.7.2 标准版工程。默认进入 M1-PC，RS-1 在桌面环线上行驶。GD04 另可演示两台机车的轮对、转向架和 GG1 双弓。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
 [工程结构](../docs/ARCHITECTURE.md) · [游戏设计](../docs/GDD.md) · [Roadmap](../docs/ROADMAP.md) · [项目状态](../Railway_PROJECT_STATUS.md)
 
-**下一版 v0.2 First Layout** 计划让一台 RS-1 沿预拼的正圆弯轨在桌面上实际移动。当前 GD04 仍是机械展示台，机车留在原处，枕木后移，地面保持静止。详见[首圈目标与验收](../docs/ROADMAP.md#first-layout)。
+## 首盒操作
+
+第一次玩，点「免费开箱」和「一键铺完」，再按空格。RS-1 会以 36 km/h 发车，按 C 跟车，按 B 鸣笛。想自己拼轨，可在收藏册查看 6 种轨件的数量、品番、铁路等效尺寸与 N 规格，按「铺下一节」后依次点击桌面高亮轨段。16 节闭环通过检查后 RS-1 自动上轨。
+
+| 操作 | 效果 |
+|---|---|
+| 拖动旋钮 | 设定 0–96.5 km/h，调到正值直接发车，归零停车。也可从旋钮中心向上或向右拖动提速。 |
+| 指向旋钮滚动滚轮，或按 ↑ / ↓ | 每次微调 1 km/h。仪表大字显示实际速度，小字显示设定速度。 |
+| 发车、停车或空格 | 停车保留设定，再按一次按原设定发车。若设定为零则从 8 km/h 开始。 |
+| 停车后点前进、倒车或按 F | 换向。行车中锁定方向。复位或 0 回到近侧直道，前进方向停车，设定 36 km/h。 |
+| 鸣笛或 B，静音或 M | 停车时有柴油机怠速。开动后听得到轮轨滚动和按车轴触发的接缝声。移近相机听得更清楚。 |
+| 保存或 S | 手动写入当前沙盘。下一次打开时，行驶中的列车会自动续跑，停着的车保持停车。 |
+| N 规格、铁路尺寸或 N | 切换标注顺序，保留速度、位置和运行时间。 |
+| 左键拖动、右键拖动、滚轮、双击 | 分别为旋转、平移、缩放、恢复全景。C 跟车，H 隐藏界面，Esc 恢复全景和界面。 |
+| 收藏册 → 重新拼装 | 停车并收回轨件，覆盖本次拼装进度。重新查看或拼装不会重复领取。 |
+| F1 | 进入旧机械展示台。从展示台按 M 回到首盒，按 F1 进入 FL01。 |
+
+**本地单存档。** 开箱、铺轨、启停、松开旋钮等操作会保存，行车中每 3 个模拟秒自动保存。记录拼装阶段、已放轨件和连接、机车位置、方向、设定速度、启停、单位、镜头和静音。旧版仅有开箱记录时，首次恢复为完整环线和停好的 RS-1。
+
+原生版使用 `user://starter.cfg`。Web 版依赖浏览器本地存储，建议使用同一浏览器和地址，保存后稍等再关闭。禁用存储、清除数据、移动文件或换浏览器都可能读不到原存档。浏览器可能需要先点击页面才会播放声音。
+
+当前支持一台 RS-1 和 M1-PC 引导拼装，速度即时响应。演示机车单独提供。复轨和供电件是有区别的外观件。尚未开放自由编辑、购买、牵引物理或多车调度。
+
+[首盒实测](tests/m1.log)涵盖断口、闭合、轨迹、双向轮相、收藏和复位。两个直道各 109.12 m，R50.40 m，36 km/h 驶完 534.91254 m 用时 53.49125 模拟秒。首盒回归直接读取两端车钩节点。[FL06 单机限界检查](../docs/FL06.md)补充车体、侧梯、转向架、车钩实体与桌边余量的复测方式。
+
+[MVP 验证记录](tests/mvp.log)涵盖旋钮、音效、保存和恢复。通用音效的素材与许可见[音源说明](scripts/audio/SOURCES.txt)。
+
+<a id="fl01"></a>
+## FL01 · 1:160 比例测试
+
+从首盒按 F1 进入机械展示。在 RS-1 展示界面点击右上角「比例测试」，或按 F1。点击「开始」后，RS-1 会在固定的 R315 mm 测量圆上行驶。橙色圆点是起点，背景网格每格 50 mm。点击右上角「机械展示」可返回 GD04。两个场景切换时各自复位。
+
+| 操作 | 效果 |
+|---|---|
+| 开始 / 暂停或空格 | 启停。停车时模型速度归零，保留设定档位及其预计圈时。 |
+| 点击 km/h 按钮 | 循环切换 8、18、36、60、96.5 km/h。初始 36 km/h。 |
+| 前进 / 倒车或 F | 改变行驶方向，保留位置与车头朝向。里程为有符号位移。 |
+| 复位或 0 | 回到起点，停车，恢复 36 km/h 前进档。 |
+
+中心显示桌面速度、设定档位的理论圈时、中心线参考点 X/Z 和里程。下表对应 1:160 的候选圆，数据以模拟时间为准。性能不足时，实际等待时间可能变长。
+
+| 验证项 | 实测或计算 |
+|---|---|
+| RS-1 两车钩点距离 | 原型 16.75765 m，场景测得 104.7353 mm |
+| 测量圆 | 半径 315 mm，周长 1979.2034 mm，等效原型 316.6725 m |
+| 模型轨距 | 两轨顶内侧面间距约 9.0000 mm |
+| 36 km/h | 原型 10 m/s，模型 62.5 mm/s，预计每圈 31.667254 秒 |
+
+[自动测试](tests/scale_test.gd)对照车钩、轨顶网格、四个象限和起点过线时刻。30、60、120 Hz 正反向各三圈，详见[记录](tests/fl01-scale.log)。本轮仅验证固定测量圆上的比例与速度。正式底板、模块拼轨和小半径外摆检查见[路线图](../docs/ROADMAP.md#first-layout)。
 
 ## GD04 原型操作
 
@@ -42,27 +90,34 @@
 - 轴向沿用 GLB 的 +X 朝 A 端、+Y 向上。轨顶 0 m，两股轨头各宽 70 mm，内距 1,435 mm，直线展示轨长 54 m。轨枕、垫板和道钉使用 MultiMesh，模型采用原始面数，关闭自动 LOD 与几何压缩。
 - CNW1066 R24 保留 167,124 三角面、404 个网格实例和 22 种材质。PRR4935 P253 保留 164,342 三角面、639 个网格实例和 31 种材质。原始彩色图集均为 4,096 × 2,048。两端车钩高 0.88 m。相机依照各车的实际车钩坐标对焦。
 - 采用 Compatibility 渲染。GLB 中 RS-1 的 Glass • smoke blue 未写入底色，默认显示纯白。运行时仅对这块玻璃使用烟蓝色 #233a43 近似，未改写 GLB。光照、地面、道砟为展示近似，未做历史色彩标定或移植 Viewer 做旧层。
-- 入口为 scenes/main.tscn。scripts/ 下的 core、ui、railway、vehicles 分别负责主场景和机位、界面、展示轨道、车辆机械运动。道砟与地面材质放在 shaders/。按键提示适用于桌面，窄屏建议横向查看。
+- 机械展示入口为 scenes/main.tscn，项目入口为 scenes/starter.tscn。scripts/ 下的 core、ui、railway、vehicles 分别负责主场景和机位、界面、展示轨道、车辆机械运动。道砟与地面材质放在 shaders/。按键提示适用于桌面，窄屏建议横向查看。
 
 ## 从仓库复现
 
-从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/ASSET_STANDARDS.md)，对照仓库根目录的 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json。完整工程包自带生成物，可直接导入。
+从仓库检出或更新资产后，在 simulator 目录运行下列命令。prepare.py 使用 Python 3 标准库读取[共享车辆清单](../docs/ASSET_STANDARDS.md)，对照仓库根目录的 assets/models.sha256 校验原模型，再准备两份 GLB 和运行时 stock.json，同时复制首盒所用的 tracks.json。完整工程包自带生成物，可直接导入。
 
 ```sh
 python3 prepare.py
 godot --headless --import
 godot --headless --script tests/inspect.gd
 godot --headless --script tests/motion_test.gd
+godot --headless --script tests/scale_test.gd
+godot --headless --script tests/starter_test.gd
+godot --headless --script tests/audio_test.gd
+godot --headless --script tests/save_test.gd
+godot --headless --script tests/mvp_test.gd
 ```
 
-有图形显示时可以把 RAIL_SHOTS 环境变量指向已存在的绝对目录，去掉 --headless 运行同一检查，会输出每车五张 PNG。train0 为 RS-1，train1 为 GG1，view0–4 对应界面从左至右。
+要直接启动比例测试，可运行 `godot --scene res://scenes/scale_check.tscn`。
 
-导出 Web 时使用 Godot 4.7.2 标准版的匹配 Web 模板。offline.py 只适配此版本的单线程模板。生成的 HTML 内嵌引擎与 PCK，不依赖托管服务。
+有图形显示时可以把 RAIL_SHOTS 环境变量指向已存在的绝对目录，去掉 --headless 运行检查。scale_test.gd 输出起点、各象限与返回起点五帧。inspect.gd 输出每车五张 PNG。train0 为 RS-1，train1 为 GG1，view0–4 对应界面从左至右。
+
+FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene 设为 `res://scenes/scale_check.tscn`，config/name 设为 `Railway Simulator FL01`。当前从仓库导出默认进入 M1-PC。导出 Web 时使用 Godot 4.7.2 标准版的匹配 Web 模板。offline.py 只适配此版本的单线程模板。生成的 HTML 内嵌引擎与 PCK，不依赖托管服务。
 
 ```sh
 mkdir -p build
 godot --headless --export-release Web build/index.html
-python3 offline.py build build/RailwaySimulator_GD04.html
+python3 offline.py build build/RailwaySimulator_MVP.html
 ```
 
 模型与涂装沿用原项目资产。Godot 遵循 [MIT 许可](assets/Godot-LICENSE.txt)，依赖许可见 [Godot notices](https://godotengine.org/license/)。中文界面使用 Noto Sans CJK SC 的字形子集，见 [SIL OFL](assets/OFL.txt)。扩展界面文案时需同步补充 assets/glyphs.txt 与 Label.otf。
@@ -75,6 +130,6 @@ python3 offline.py build build/RailwaySimulator_GD04.html
 
 ```sh
 mkdir -p build
-godot --headless --export-release "Windows x64" build/RailwaySimulator_GD04.exe
-godot --headless --main-pack "$PWD/build/RailwaySimulator_GD04.exe" --script "$PWD/tests/inspect.gd"
+godot --headless --export-release "Windows x64" build/RailwaySimulator_M1.exe
+godot --headless --main-pack "$PWD/build/RailwaySimulator_M1.exe" --script "$PWD/tests/inspect.gd"
 ```

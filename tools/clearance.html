@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS-1 · M1-PC 弯道限界实测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193c35;background:#f5f3eb;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:auto;padding:26px 0 38px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3.4vw,34px);margin-top:6px}h2{font-size:18px}
+header{color:#fffaf1;background:#153e35;padding:25px 30px;border-radius:16px}
+header p{color:#d2e5dc;margin-top:7px}small{letter-spacing:2px;color:#f7cc85}
+header b{color:#ffd184}
+section{border-radius:14px;background:white;padding:20px 26px;border:1px solid #e4e1d6;margin-top:15px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;padding:6px 13px;color:#28594f;border-radius:7px;background:#f4f7f5;border:1px solid #d7e0dc}
+button.active{color:white;background:#166452;border-color:#166452}
+button:hover{border-color:#11604e}
+svg{display:block;width:100%;margin:8px 0 0;cursor:crosshair}
+svg text{font:14px system-ui;fill:#566f66}input{width:100%;margin:0;accent-color:#11604e;cursor:pointer}
+#stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:12px}
+#stats span{flex:auto;color:#60766e}#stats b{color:#143d34;display:block;font-size:20px}
+aside,footer{color:#526b60;font-size:14px;margin-top:10px}footer{padding:0 8px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0 0}
+td,th{text-align:right;padding:7px 1px;border-bottom:1px solid #ecebe3}
+th{font-size:13px;color:#5b746b}
+td:first-child,th:first-child{text-align:left}
+td.high{color:#b64115;font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:99px}
+@media(max-width:800px){.grid{display:block}section,header{padding:14px}svg text{font-size:20px}body{font-size:14px}}
+</style>
+<main>
+<header><small>RAILWAY &nbsp; / &nbsp; FL06 &nbsp; · &nbsp; C&amp;NW 1066 R24</small>
+<h1>M1-PC 上的 RS-1 过弯时，哪里最突出？</h1>
+<p>全圈外侧由侧梯决定，距中心线 <b id="maxout"></b>。内侧由驾驶室窗框决定，距中心线 <b id="maxin"></b>。</p></header>
+<section>
+<div class="row"><h2>右侧半圆与两端直道</h2><button id="unit">切换 N 规格</button></div>
+<aside>各色线条对应下表部件，显示其外侧边缘距轨道中心线的距离。两架的曲线大部分重叠。拖动滑块或点击图表，查看同一时刻的内侧占用与转向架角度。</aside>
+<svg id="graph" viewBox="0 0 1000 224" role="img" aria-label="各部件外侧占用随入弯里程的变化"></svg>
+<div style="margin:0 2% 0 6%"><input type="range" min="0" value="0" id="position" aria-label="机车参考点相对入弯位置"></div>
+<div class="row"><nav id="positions"></nav><span id="station"></span></div>
+<div id="stats"></div>
+</section>
+<div class="grid"><section><h2>全圈最大占用</h2>
+<table><thead><tr><th>部件</th><th>直线半宽</th><th>弯外侧方向</th><th>弯内侧方向</th></tr></thead><tbody id="bygroup"></tbody></table>
+<aside>按轨道中心线分别取两侧峰值，可能出现在不同位置。车钩总成包括钩头、钩身及冲击座。</aside>
+</section><section><h2>车钩与活动部件</h2>
+<table><thead><tr><th>测量项目</th><th>A 端</th><th>B 端</th></tr></thead><tbody id="parts"></tbody></table>
+<aside>连接点是实际模型节点。间隙为转向架在 ±5.4° 范围内相对固定件的保守下界，轮对覆盖全部滚转角。支承面单独核对。</aside>
+<aside id="margin"></aside>
+</section></div>
+<footer id="scope"></footer></main>
+<script type="application/json" id="capture">__FL06__</script>
+<script>
+const $=id=>document.getElementById(id)
+const D=JSON.parse($('capture').textContent), rows=D.trace, keys=D.trace_groups, parts=D.groups
+const display={body:'车身与窗框',chassis:'底架与护栏',stairs:'侧梯',pilot:'端梁与排障器',coupler:'车钩总成',truck_A:'A 转向架',truck_B:'B 转向架'}
+const colors={body:'#106451',stairs:'#c3481b',coupler:'#416bb0',truck_A:'#93733c',truck_B:'#94869b',chassis:'#92926c',pilot:'#77848f'}
+let model=false
+const unit=x=>model?(x*6.25).toFixed(3)+' mm':x.toFixed(3)+' m'
+const angle=x=>(Math.abs(x)*180/Math.PI).toFixed(2)+'°'
+const arc=Math.PI*D.radius_m, min=rows[0][0],max=rows.at(-1)[0]
+const X=s=>60+920*(s-min)/(max-min),Y=d=>192-82*d
+const btns=[['直道',-10],['入弯',0],['弯中',arc/2],['出弯',arc],['回直道',arc+10]]
+const pos=$('position')
+pos.max=rows.length-1
+function go(s){
+ let i=0
+ for(let j=1;j<rows.length;j++)if(Math.abs(rows[j][0]-s)<Math.abs(rows[i][0]-s))i=j
+ pos.value=i
+ update()
+}
+for(const [label,s] of btns){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>go(s)
+ $('positions').append(b)
+}
+function graph(){
+ let g='<rect x="'+X(0)+'" y="20" width="'+(X(arc)-X(0))+'" height="172" fill="#f1f6f1"/>'
+ for(let y of [0,.5,1,1.5,2]){
+  g+='<path stroke="#d8e0da" d="M60 '+Y(y)+'H980"/><text x="48" y="'+(Y(y)+5)+'" text-anchor="end">'+(model?Number((y*6.25).toFixed(2)):y)+'</text>'
+ }
+ g+='<text x="28" y="17">'+(model?'mm':'m')+'</text>'
+ for(let [s,txt] of [[0,'入弯'],[arc/2,model?'R315 mm · 180°':'R50.40 m · 180°'],[arc,'出弯']]){
+  g+='<text x="'+X(s)+'" y="215" text-anchor="middle">'+txt+'</text>'
+ }
+ for(const [key,color] of Object.entries(colors)){
+  const col=3+keys.indexOf(key)*2
+  const points=rows.map(r=>X(r[0]).toFixed(2)+','+Y(r[col]).toFixed(2)).join(' ')
+  g+='<polyline points="'+points+'" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" fill="none"/>'
+ }
+ $('graph').innerHTML=g+'<g id="pointer"></g>'
+}
+function update(){
+ const r=rows[+pos.value],x=X(r[0])
+ const c=keys.map((k,i)=>[k,r[3+i*2],r[4+i*2]])
+ let mark='<path stroke="#183d35" stroke-dasharray="5 4" d="M'+x+' 22V192"/>'
+ for(let [k,d] of c)if(colors[k])mark+='<circle cx="'+x+'" cy="'+Y(d)+'" r="4.5" stroke="white" fill="'+colors[k]+'"/>'
+ $('pointer').innerHTML=mark
+ $('station').textContent='相对入弯点 '+unit(r[0])
+ const outer=c.reduce((a,b)=>a[1]>b[1]?a:b),inner=c.reduce((a,b)=>a[2]>b[2]?a:b)
+ const stats=[['外侧 · '+display[outer[0]],unit(outer[1])],['内侧 · '+display[inner[0]],unit(inner[2])],['A 架偏转',angle(r[1])],['B 架偏转',angle(r[2])]]
+ $('stats').innerHTML=stats.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')
+ Array.from($('positions').children).forEach((b,i)=>b.classList.toggle('active',Math.abs(btns[i][1]-r[0])<.15))
+}
+function render(){
+ $('unit').textContent=model?'切换铁路尺寸':'切换 N 规格'
+ $('maxout').textContent=unit(parts.stairs.outside.m)
+ $('maxin').textContent=unit(parts.body.inside.m)
+ $('bygroup').innerHTML=keys.map(k=>{
+  const a=parts[k]
+  const label='<i class="dot" style="background:'+(colors[k]||'#e4e8e3')+'"></i>'+display[k]
+  return '<tr><td>'+label+'</td><td>'+unit(a.half_width_m)+'</td><td class="'+(k==='stairs'?'high':'')+'">'+unit(a.outside.m)+'</td><td class="'+(k==='body'?'high':'')+'">'+unit(a.inside.m)+'</td></tr>'
+ }).join('')
+ const checks=[['连接点距原点',e=>Math.abs(D.pins[e].local_x_m)],['连接点外移',e=>D.pins[e].outside_m],['侧梯间隙',e=>D.gaps[e].stairs.lower_bound_m],['底架间隙',e=>D.gaps[e].chassis.lower_bound_m],['车钩总成间隙',e=>D.gaps[e].coupler.lower_bound_m]]
+ $('parts').innerHTML=checks.map(([label,get])=>'<tr><td>'+label+'</td><td>'+unit(get('A'))+'</td><td>'+unit(get('B'))+'</td></tr>').join('')
+ const margin=Math.min(...Object.values(parts).map(a=>Math.min(a.edge_x_m,a.edge_z_m)))
+ $('margin').textContent='车体在桌面上的投影距最近桌边约 '+unit(margin)+'。'
+ $('scope').textContent='Godot '+D.godot+' · '+D.meshes+' 个网格实例 · '+D.triangles.toLocaleString()+' 个三角面 · 正反向共 '+D.poses.toLocaleString()+' 次姿态采样。图表抽取右侧半圈及相邻直道，表格使用全圈数据。仅适用当前 M1-PC 单机，1:160 换算。不涵盖重联车钩摆动、其他车型或真实轮轨接触。'
+ graph()
+ update()
+}
+$('unit').onclick=()=>{model=!model;render()}
+pos.oninput=update
+$('graph').onclick=e=>{
+ const rect=$('graph').getBoundingClientRect()
+ go(min+((e.clientX-rect.left)/rect.width*1000-60)/920*(max-min))
+}
+render()
+go(0)
+</script></html>

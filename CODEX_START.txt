@@ -2,7 +2,7 @@
 
 先读根目录 AGENTS.md、README.md 和 Railway_PROJECT_STATUS.md（重点第 2、4、6、8、9 节），再读 .agents/skills/railway-modeling/SKILL.md。子目录同名状态文件是历史快照。
 
-主游戏 Railway Simulator 请先核对 docs/ROADMAP.md、docs/GDD.md 和 simulator/README.md，检查 Godot 版本和模型文件。区分已实现的 GD04 展示台与规划中的正圆沙盘。
+主游戏 Railway Simulator 请先核对 docs/ROADMAP.md、docs/GDD.md 和 simulator/README.md，检查 Godot 版本和模型文件。默认 M1-PC MVP 支持开箱、拼轨、RS-1 旋钮调速、通用音效和存档恢复。GD04 展示台、FL01 测量圆保留作回归。
 
 核对 RS-1 C&NW 1066 R24 与冻结母版 P1（R12）、GG1 #4935 P253、RX-00、Viewer v0.9.7 和内置 Studio v0.4.0。只读核验 viewer/v097/MANIFEST.sha256 及 work/CNW1066_R24/SHA256SUMS。缺少 Python 时用现有工具检查关键文件，不要安装软件。
 

@@ -12,6 +12,7 @@ var hint := Label.new()
 var brand := Label.new()
 var mark := TextureRect.new()
 var light := Button.new()
+var calibration := Button.new()
 var stock := HBoxContainer.new()
 var views := HBoxContainer.new()
 var compact := false
@@ -69,6 +70,9 @@ func setup(controller: Node) -> void:
 		var button := Button.new()
 		pantos.add_child(button)
 		init_button(button,"",toggle_arm.bind(i))
+	add_child(calibration)
+	init_button(calibration, "比例测试", app.scale_check)
+	highlight(calibration, false)
 	add_child(light)
 	init_button(light, "暖阳", func(): app.set_light(not app.warm))
 
@@ -129,6 +133,7 @@ func sync() -> void:
 	for btn in panel.get_children():
 		highlight(btn,btn==play or (btn==direction and app.motion.direction<0) or (btn==route and app.motion.curve!=0))
 	pantos.visible = not rs
+	calibration.visible = rs
 	for btn in pantos.get_children():
 		var i := btn.get_index()
 		var raised: bool = app.motion.targets[i] > 0
@@ -183,6 +188,9 @@ func layout(screen: Vector2) -> void:
 		btn.custom_minimum_size = Vector2(76,40)
 	pantos.reset_size()
 	pantos.position = Vector2(s.x-margin-pantos.size.x,margin+52)
+	calibration.size = Vector2(84, 40)
+	calibration.position = Vector2(s.x-margin-84, margin+52)
+	calibration.visible = app.current == 0
 	panel.reset_size()
 	views.reset_size()
 	if low and s.x>930:
