@@ -1,4 +1,4 @@
-# Railway Simulator · 沙盘工坊 · 0.3.1-pp05e2.1
+# Railway Simulator · 沙盘工坊 · 0.3.2-ui02.1
 
 这是独立的 Godot 4.7.2 标准版工程。进入 [workshop.tscn](scenes/workshop.tscn)，新玩家从创意模式空桌开始，旧玩家继续已有沙盘。保留首盒预设、RS-1 行车和 GD04 机械展示台。编组和牵引物理尚未接入。Viewer v0.9.7 与 Studio v0.4.0 仍可独立使用。
 
@@ -10,7 +10,7 @@
 
 从 GitHub 下载完整仓库后，先运行 [prepare.py](prepare.py) 准备模型和轨件数据，再在 Godot 导入 [project.godot](project.godot)。按 F5 启动默认工坊。当前源码 ZIP 不附带导出的 Windows 可执行文件。
 
-「车辆」选择 RS-1，拖到开放线或闭环上按空格发车。开放线会根据当前行驶方向减速停在尽头，按 F 换向，再按空格开回去。预览时按 F 翻转，Esc 取消。保存时仍使用 v3 轨件锚点，收车才能拆轨。
+空桌左下的「首盒试车」可一次铺好 M1-PC、放好 RS-1 并打开跟车视角。点手柄的「发车」即可运行。也可从「车辆」选择 RS-1，拖到开放线或闭环上按空格发车。开放线会根据当前行驶方向减速停在尽头，按 F 换向，再按空格开回去。预览时按 F 翻转，Esc 取消。保存时仍使用 v3 轨件锚点，收车才能拆轨。
 
 「换轨」可领取免费扩展和等长替换。「长椅」可单击或拖动定位，R 旋转，回车确认。旧存档迁移、库存和布局的关系见[存储说明](../docs/development/ARCHITECTURE.md#profile)。
 
@@ -134,7 +134,7 @@ FL01 独立体验版在临时构建副本内将 project.godot 的 run/main_scene
 ```sh
 mkdir -p build
 godot --headless --export-release Web build/index.html
-python3 offline.py build build/Railway_PP05e2.html
+python3 offline.py build build/Railway_UI02.html
 ```
 
 模型与涂装沿用原项目资产。Godot 遵循 [MIT 许可](assets/Godot-LICENSE.txt)，依赖许可见 [Godot notices](https://godotengine.org/license/)。中文界面使用 Noto Sans CJK SC 的字形子集，见 [SIL OFL](assets/OFL.txt)。扩展界面文案时需同步补充 assets/glyphs.txt 与 Label.otf。
@@ -144,7 +144,7 @@ python3 offline.py build build/Railway_PP05e2.html
 按上文导入工程。安装与 Godot 4.7.2 标准版匹配的 Windows x86_64 导出模板，使用 Python 3.11 或更新版本运行 [打包脚本](../tools/build_pp05.py)。下例从 simulator 目录执行，第一个参数指向官方发布模板。脚本验证哈希、导出入口、运行资源、模板及 ZIP 完整性。Godot 回读检查不覆盖 Windows 真机与安全验收。
 
 ```sh
-python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/pp05e2
+python3 ../tools/build_pp05.py /path/to/windows_release_x86_64.exe build/ui02
 ```
 
-历史 GD04 使用内嵌资源的单文件 EXE。当前版本需将 Railway_PP05e2.exe 和 Railway_PP05e2.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。
+历史 GD04 使用内嵌资源的单文件 EXE。当前版本需将 Railway_UI02.exe 和 Railway_UI02.pck 放在同一个文件夹。预览包未签名，出现系统安全告警时停止运行，保留防护。

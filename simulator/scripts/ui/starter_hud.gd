@@ -15,7 +15,7 @@ var sidebar_width := 0.0
 var signature := ""
 var panel: Panel
 var factor := 1.0
-var pack := PowerPack.new()
+var pack: Control
 var rebuild := HBoxContainer.new()
 var notice := ""
 var notice_until := 0
@@ -43,6 +43,8 @@ func setup(controller: Node) -> void:
 	add_child(panel)
 	panel.add_child(rebuild)
 	action(rebuild,"重新拼装",app.show_tray,true)
+	if pack == null:
+		pack = PowerPack.new()
 	add_child(pack)
 	pack.setup(app)
 	set_process(false)

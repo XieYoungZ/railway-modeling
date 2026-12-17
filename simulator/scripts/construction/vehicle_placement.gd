@@ -113,7 +113,7 @@ func commit() -> void:
 	app.following = false
 	app.apply_layout()
 	cancel()
-	app.refresh()
+	app.ui.open_handset()
 	app.save_now()
 	app.ui.message("按 F 换向后发车" if app.at_end() else "RS-1 已上轨，按空格发车")
 

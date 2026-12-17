@@ -2,25 +2,34 @@ extends "res://scripts/ui/starter_hud.gd"
 ## Screen-space guides follow the actual rail endpoints and RS-1 couplers.
 const Badge := preload("res://scripts/ui/rs1_badge.gd")
 const WIDTH := 302.0
-const PINE := Color("102f2c")
-const DEEP := Color("123d36")
-const FAINT := Color("e7e7d9")
-const DIM := Color("546b63")
-const ACCENT := Color("f8bd62")
-const MINT := Color("70dfaf")
-const INVALID := Color("f87e5e")
+const Handset := preload("res://scripts/ui/dcc_handset.gd")
+const Dock := preload("res://scripts/ui/dcc_dock.gd")
+const Finish := preload("res://scripts/ui/dcc_style.gd")
+const PINE := Finish.WELL
+const DEEP := Finish.LINE
+const DIM := Finish.DIM
+const ACCENT := Finish.AMBER
+const MINT := Color("94e4c3") # Valid placement only
+const INVALID := Finish.ERROR
+const TRAY_HEIGHT := 154.0
+var dock := Dock.new()
 const Tray := preload("res://scripts/ui/parts_tray.gd")
 const Snap := preload("res://scripts/construction/track_snap.gd")
 const Layout := preload("res://scripts/construction/layout.gd")
 var tray := Tray.new()
 var buttons := {}
 var w := 0.0
+var was_editing := false
+var was_folded := false
 
 func setup(controller: Node) -> void:
+	pack = Handset.new()
 	super.setup(controller)
+	pack.changed.connect(handset_changed)
 	rebuild.hide()
 	add_child(tray)
 	tray.setup(app)
+	key("trial","首盒试车",app.try_kit,"铺好 M1-PC，放上 RS-1 并打开跟车视角")
 	key("parts","零件",app.switch_tool.bind("parts"))
 	key("creative","创意模式",app.builder.mode.bind(true),"无限使用轨件，不改变收藏")
 	key("limited","套装模式",app.builder.mode.bind(false),"按本盘剩余数量铺设")
@@ -34,7 +43,6 @@ func setup(controller: Node) -> void:
 	key("units","N 规格",app.toggle_units,"N")
 	key("all","全景",app.show_all,"Esc")
 	key("follow","跟车",app.toggle_follow,"C")
-	key("edit","观赏",func(): app.set_editor(not app.editor),"Tab")
 	key("rails","换轨",app.switch_tool.bind("track"))
 	key("seat","长椅",app.switch_tool.bind("bench"))
 	key("network","线路",app.switch_tool.bind("network"),"收车、拆轨、清空或重铺 M1-PC")
@@ -56,6 +64,9 @@ func setup(controller: Node) -> void:
 	key("undo","撤销",app.undo,"Ctrl + Z")
 	key("redo","重做",app.undo.bind(true),"Ctrl + Y")
 
+	add_child(dock)
+	dock.setup(app,self)
+
 func key(id: String, title: String, call: Callable, hint := "") -> void:
 	var b := Button.new()
 	b.text = title
@@ -76,28 +87,52 @@ func show_key(id: String, x: float, y: float, width: float, tone := "soft", enab
 	b.size = Vector2(width,height)
 	b.disabled = not enabled
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if enabled else Control.CURSOR_ARROW
-	if b.get_meta("tone","") == tone:
+	Finish.button(b,tone)
+
+func handset_changed() -> void:
+	position_pack()
+	if pack.dismissed or not pack.visible:
+		dock.sync()
+	if not app.editor and app.zoom <= 1.0:
+		app.update_camera()
+
+func open_handset(reset_position := false) -> void:
+	pack.dismissed = false
+	was_folded = false
+	pack.set_compact(false)
+	if reset_position:
+		pack.offset_from_home = Vector2.ZERO
+	if app.editor:
+		app.set_editor(false)
+	else:
+		app.refresh()
+
+func position_pack() -> void:
+	pack.visible = app.on_rails() and not pack.dismissed and not app.placement.active and (not app.editor or pack.pinned)
+	if not pack.visible:
 		return
-	b.set_meta("tone",tone)
-	var base: Color = {"soft":FAINT,"gold":ACCENT,"ink":DEEP,"top":Color("27534b")}[tone]
-	var fg := INK if tone in ["soft","gold"] else PAPER
-	for state in ["normal","hover","pressed","disabled"]:
-		var bg := StyleBoxFlat.new()
-		bg.bg_color = base
-		if state == "hover":
-			bg.bg_color = base.lightened(0.12) if fg == PAPER else base.darkened(0.06)
-		if state == "pressed":
-			bg.bg_color = base.darkened(0.14)
-		if state == "disabled":
-			bg.bg_color = Color("eeeee6")
-		bg.set_corner_radius_all(7)
-		b.add_theme_stylebox_override(state,bg)
-		var field: String = "font_color" if state == "normal" else "font_"+state+"_color"
-		b.add_theme_color_override(field,Color("89948d") if state == "disabled" else fg)
+	if app.editor and pack.folded:
+		pack.position = Vector2(20,size.y-Dock.HEIGHT-23)
+		return
+	var home := Vector2(26,size.y-pack.size.y-26)
+	if app.editor:
+		home = Vector2(20,84)
+	var at: Vector2 = home+pack.offset_from_home
+	var limit := size.y-pack.size.y-bottom_margin()
+	if not app.editor and at.x+pack.size.x < w-Dock.WIDTH-32:
+		limit = size.y-pack.size.y-14
+	pack.position = Vector2(clampf(at.x,10,w-pack.size.x-10),clampf(at.y,68,limit))
+	pack.queue_redraw()
+
+func bottom_margin() -> float:
+	return Dock.BOTTOM+(TRAY_HEIGHT if app.editor else 0.0)
+
+func vehicle_card_visible() -> bool:
+	return app.editor and not tray.visible and (not app.on_rails() or app.placement.active or app.tool=="network")
 
 func sync() -> void:
 	var screen := get_viewport().get_visible_rect().size
-	factor = minf(1.8,minf(screen.x/1010,screen.y/700))
+	factor = clampf(minf(screen.x/1030,screen.y/740),0.01,1.8)
 	scale = Vector2.ONE*factor
 	size = screen/factor
 	sidebar_width = WIDTH*factor if app.editor else 0.0
@@ -107,22 +142,24 @@ func sync() -> void:
 	panel.size = Vector2(WIDTH,size.y)
 	var parts: bool = app.editor and app.tool == "parts"
 	tray.visible = parts
-	tray.position = Vector2(0,size.y-154)
+	tray.position = Vector2(0,size.y-TRAY_HEIGHT-Dock.BOTTOM)
 	if parts:
 		tray.sync(w)
-	pack.visible = app.on_rails() and not parts and not app.placement.active
-	pack.position = Vector2((w-PowerPack.WIDTH)*0.5,size.y-144)
-	pack.queue_redraw()
-	for b in buttons.values():
-		b.visible = false
-	buttons.units.text = "铁路尺寸" if app.n_units else "N 规格"
-	buttons.edit.text = "观赏" if app.editor else "建造"
-	buttons.follow.text = "退出跟车" if app.following else "跟车"
-	show_key("save",w-400,17,65,"top",not app.read_only)
-	show_key("units",w-327,17,84,"top")
-	show_key("all",w-235,17,61,"top")
-	show_key("follow",w-166,17,82,"top",app.on_rails())
-	show_key("edit",w-76,17,60,"gold")
+	if was_editing != app.editor:
+		if app.editor:
+			was_folded = pack.folded
+			if pack.pinned:
+				pack.set_compact(true)
+		else:
+			pack.set_compact(was_folded)
+		was_editing = app.editor
+	position_pack()
+	for id in buttons:
+		if buttons[id].get_parent()==self:
+			buttons[id].visible = false
+	dock.sync()
+	if app.can_try_kit():
+		show_key("trial",22,size.y-75,148,"gold",true,44)
 	if app.editor:
 		var rail: bool = app.tool == "track"
 		var network: bool = app.tool == "network"
@@ -171,7 +208,12 @@ func sync() -> void:
 	queue_redraw()
 
 func on_board(at: Vector2) -> bool:
-	return Rect2(0,72,w,size.y-226).has_point(at/factor)
+	var p := at/factor
+	if pack.visible and pack.get_rect().has_point(p):
+		return false
+	if dock.sheet.visible and dock.sheet.get_rect().has_point(p):
+		return false
+	return Rect2(0,Dock.HEADER,w,size.y-Dock.HEADER-bottom_margin()).has_point(p)
 
 func box(rect: Rect2, color: Color, radius := 8) -> void:
 	var style := StyleBoxFlat.new()
@@ -195,15 +237,15 @@ func diagram(x: float, rail: bool) -> void:
 		write(Vector2(x+16,234),"2 × S124PC",15,MINT)
 		var long_text := "248 mm" if app.n_units else "39.68 m"
 		var short_text := "2 × 124 mm" if app.n_units else "2 × 19.84 m"
-		write(Vector2(x+110,162),long_text,14,PAPER,136,HORIZONTAL_ALIGNMENT_RIGHT)
-		write(Vector2(x+110,234),short_text,14,PAPER,136,HORIZONTAL_ALIGNMENT_RIGHT)
+		write(Vector2(x+110,162),long_text,14,Finish.TEXT,136,HORIZONTAL_ALIGNMENT_RIGHT)
+		write(Vector2(x+110,234),short_text,14,Finish.TEXT,136,HORIZONTAL_ALIGNMENT_RIGHT)
 		rail_icon(x+16,184,230,ACCENT)
 		rail_icon(x+16,255,111,MINT)
 		rail_icon(x+135,255,111,MINT)
-		write(Vector2(x+123,215),"↑" if merge else "↓",17,PAPER)
+		write(Vector2(x+123,215),"↑" if merge else "↓",17,Finish.TEXT)
 	else:
 		write(Vector2(x+16,163),"站前长椅",16,ACCENT)
-		write(Vector2(x+125,163),"2.4 × 0.9 m",14,PAPER,120,HORIZONTAL_ALIGNMENT_RIGHT)
+		write(Vector2(x+125,163),"2.4 × 0.9 m",14,Finish.TEXT,120,HORIZONTAL_ALIGNMENT_RIGHT)
 		for i in 3:
 			box(Rect2(x+49,181+i*10,164,8),Color("c98652").lightened(i*0.09),2)
 		for a in [x+65,x+189]:
@@ -237,14 +279,14 @@ func network_panel(x: float) -> void:
 	var labels := ["轨件","线路","闭环","空闲端口"]
 	for i in 4:
 		var at := Vector2(x+18+(i%2)*128,163 if i < 2 else 231)
-		var color := PAPER
+		var color := Finish.TEXT
 		if i == 2 and loops:
 			color = MINT
 		if i == 3 and ports:
 			color = ACCENT
 			draw_circle(at+Vector2(71,-5),5,ACCENT,true,-1,true)
 			draw_circle(at+Vector2(71,-5),2,PINE,true,-1,true)
-		write(at,labels[i],14,PALE)
+		write(at,labels[i],14,DIM)
 		write(at+Vector2(0,31),str(totals[i]),25,color)
 
 	var title := "选择轨件"
@@ -282,17 +324,17 @@ func network_panel(x: float) -> void:
 				detail = "黄色圆点标出空闲端口"
 	if app.problem:
 		detail = app.explain(app.problem)
-	write(Vector2(x,316),title,18,INK)
-	write(Vector2(x,342),detail,15,ORANGE if app.problem else DIM)
+	write(Vector2(x,316),title,18,Finish.TEXT)
+	write(Vector2(x,342),detail,15,INVALID if app.problem else DIM)
 	write(Vector2(x,484),"以上操作会替换整盘，可撤销",14,DIM,262,HORIZONTAL_ALIGNMENT_CENTER)
 
 func inspector() -> void:
-	draw_rect(Rect2(w,0,WIDTH,size.y),PAPER)
+	draw_rect(Rect2(w,0,WIDTH,size.y),Finish.CASE)
 	var x := w+20
 	var parts: bool = app.tool == "parts"
-	write(Vector2(x,42),"车辆上轨" if app.placement.active else ("轨道零件" if parts else "自由建造"),23,INK)
+	write(Vector2(x,42),"车辆上轨" if app.placement.active else ("轨道零件" if parts else "自由建造"),23,Finish.TEXT)
 	write(Vector2(x,40),"RS-1    /    01" if app.placement.active else ("PARTS    /    33" if parts else "WORKSHOP"),13,DIM,262,HORIZONTAL_ALIGNMENT_RIGHT)
-	draw_line(Vector2(x,size.y-124),Vector2(x+262,size.y-124),Color("cbd3c8"))
+	draw_line(Vector2(x,size.y-124),Vector2(x+262,size.y-124),Finish.LINE)
 	write(Vector2(x,size.y-31),"右键平移    中键旋转    滚轮缩放",14,DIM)
 	if app.placement.active:
 		vehicle_panel(x)
@@ -333,17 +375,17 @@ func inspector() -> void:
 	if rail and not selected and app.sites().is_empty():
 		title = "暂无可替换的直轨"
 		detail = "在「线路」中重铺首盒"
-	write(Vector2(x,316),title,18,INK)
-	write(Vector2(x,342),detail,15,ORANGE if app.problem else DIM)
-	draw_line(Vector2(x,424),Vector2(x+262,424),Color("cbd3c8"))
+	write(Vector2(x,316),title,18,Finish.TEXT)
+	write(Vector2(x,342),detail,15,INVALID if app.problem else DIM)
+	draw_line(Vector2(x,424),Vector2(x+262,424),Finish.LINE)
 	write(Vector2(x,451),"创意模式" if app.session.creative else "可用库存",15,DIM)
 	write(Vector2(x,451),"已铺 %d 节" % app.placed,14,DIM,262,HORIZONTAL_ALIGNMENT_RIGHT)
 	if app.session.creative:
-		write(Vector2(x,481),"轨件不限量      长椅可移动",16,INK)
+		write(Vector2(x,481),"轨件不限量      长椅可移动",16,Finish.TEXT)
 		return
 	write(Vector2(x,481),"长轨  %d       短轨  %d       长椅  %d" % [
 		stock.get("S248PC",0)-counts.get("S248PC",0),stock.get("S124PC",0)-counts.get("S124PC",0),
-		stock.get(app.Layout.BENCH,0)-int(has_bench)],16,INK)
+		stock.get(app.Layout.BENCH,0)-int(has_bench)],16,Finish.TEXT)
 
 func highlight(points: PackedVector2Array, tint: Color) -> void:
 	draw_polyline(points,Color(tint,0.45),15,true)
@@ -363,14 +405,14 @@ func network_guides() -> void:
 		for point in app.rail_points(id):
 			points.append(app.camera.unproject_position(point)/factor)
 		var tint := INVALID if app.problem else MINT
-		highlight(points,tint if id == selected else PAPER)
+		highlight(points,tint if id == selected else Finish.TEXT)
 		if id == selected or not selected:
 			var part: Dictionary = path.by_id[id]
 			var tag: String = part.code + "   ·   " + distance_label(part.length)
 			var at := points[0].lerp(points[-1],0.5) if points.size() == 2 else points[points.size() >> 1]
 			at.x = clampf(at.x,92,w-92)
 			box(Rect2(at-Vector2(88,45),Vector2(176,28)),PINE,6)
-			write(Vector2(at.x-88,at.y-26),tag,14,tint if id == selected else PAPER,176,HORIZONTAL_ALIGNMENT_CENTER)
+			write(Vector2(at.x-88,at.y-26),tag,14,tint if id == selected else Finish.TEXT,176,HORIZONTAL_ALIGNMENT_CENTER)
 		if app.hover == selected:
 			break
 	for port in path.open_ports:
@@ -400,10 +442,10 @@ func guides() -> void:
 			if app.problem == "shortage":
 				color = ACCENT
 			if sel or hot:
-				highlight(PackedVector2Array([a,b]),color if sel else PAPER)
+				highlight(PackedVector2Array([a,b]),color if sel else Finish.TEXT)
 			if not sel or app.intent.action == "split":
 				draw_circle(mid,7 if sel or hot else 5,PINE,true,-1,true)
-				draw_circle(mid,4 if sel or hot else 2.5,color if sel else (MINT if split else PAPER),true,-1,true)
+				draw_circle(mid,4 if sel or hot else 2.5,color if sel else (MINT if split else Finish.TEXT),true,-1,true)
 			if sel:
 				var tag := "2 × S124PC" if app.intent.action == "split" else "S248PC"
 				box(Rect2(mid-Vector2(55,44),Vector2(110,27)),PINE,6)
@@ -420,29 +462,19 @@ func _draw() -> void:
 		return
 	if app.editor:
 		guides()
-	draw_rect(Rect2(0,0,w,72),PINE)
-	draw_rect(Rect2(0,size.y-154,w,154),PINE)
-	draw_rect(Rect2(19,16,4,40),ACCENT)
-	write(Vector2(35,29),"RAILWAY     /     WORKSHOP",14,PALE)
-	write(Vector2(35,55),"%d 节    ·    总长 " % app.placed+distance_label(app.session.path.length),18,PAPER)
-	if not tray.visible and not pack.visible:
-		if app.editor:
-			vehicle_dock()
-		else:
-			var tip := "点击「建造」选择车辆，再拖到轨道上"
-			write(Vector2(0,size.y-71),tip,17,PALE,w,HORIZONTAL_ALIGNMENT_CENTER)
-	elif pack.visible and w > 960:
-		write(Vector2(20,size.y-89),"空格    启停",15,GOLD)
-		write(Vector2(20,size.y-59),"F         换向",15,PALE)
-		write(Vector2(w-139,size.y-89),"C    跟车",15,GOLD)
-		write(Vector2(w-139,size.y-59),"H    隐藏界面",15,PALE)
+	if vehicle_card_visible():
+		box(Rect2(0,size.y-bottom_margin(),w,TRAY_HEIGHT),Finish.CASE,0)
+		vehicle_dock()
 	if app.editor:
 		inspector()
+	if not app.on_rails() and not app.editor and not app.can_try_kit():
+		box(Rect2(22,size.y-80,324,50),PINE,7)
+		write(Vector2(38,size.y-49),"点击「车辆」放车" if app.placed else "请选择「建造」开始铺轨",16,Finish.TEXT)
 	var caption: String = notice if notice else app.save_warning
 	if caption:
 		var text_w := FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+32
-		box(Rect2((w-text_w)/2,size.y-203,text_w,34),PINE,16)
-		write(Vector2(0,size.y-180),caption,15,PAPER,w,HORIZONTAL_ALIGNMENT_CENTER)
+		box(Rect2((w-text_w)/2,66,text_w,36),PINE,7)
+		write(Vector2(0,90),caption,15,ACCENT if app.save_warning else Finish.TEXT,w,HORIZONTAL_ALIGNMENT_CENTER)
 
 func parts_buttons(x: float) -> void:
 	var b: RefCounted = app.builder
@@ -473,25 +505,25 @@ func parts_panel(x: float) -> void:
 		var joint: Transform3D = Layout.pose(b.proposal.piece)*Snap.geometry(code).middle
 		heading = fposmod(rad_to_deg(joint.basis.get_euler().y)+(180 if b.flip else 0),360)
 	box(Rect2(x,179,262,134),PINE)
-	write(Vector2(x+15,209),code,21,PAPER)
-	write(Vector2(x+16,208),spec.item,14,PALE,230,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x+15,209),code,21,Finish.TEXT)
+	write(Vector2(x+16,208),spec.item,14,DIM,230,HORIZONTAL_ALIGNMENT_RIGHT)
 	var metres := "R %.2f m" % spec.radius_m if curved else "%.2f m" % spec.length_m
 	var model := "R %d mm" % spec.radius_mm if curved else "%d mm" % spec.length_mm
 	var labels := [model,metres] if app.n_units else [metres,model]
 	write(Vector2(x+15,243),labels[0],18,ACCENT)
-	write(Vector2(x+16,242),labels[1],15,PAPER,230,HORIZONTAL_ALIGNMENT_RIGHT)
-	draw_line(Vector2(x+16,259),Vector2(x+246,259),Color("365650"),1.2)
+	write(Vector2(x+16,242),labels[1],15,Finish.TEXT,230,HORIZONTAL_ALIGNMENT_RIGHT)
+	draw_line(Vector2(x+16,259),Vector2(x+246,259),Finish.LINE,1.2)
 	var kind := role + ("  %d°" % spec.angle_deg if curved else "")
-	write(Vector2(x+15,291),kind,15,PALE)
-	write(Vector2(x+15,291),"%s 端   ·   %s°" % ["B" if b.flip else "A",str(snappedf(heading,0.1))],15,PAPER,231,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x+15,291),kind,15,DIM)
+	write(Vector2(x+15,291),"%s 端   ·   %s°" % ["B" if b.flip else "A",str(snappedf(heading,0.1))],15,Finish.TEXT,231,HORIZONTAL_ALIGNMENT_RIGHT)
 	var values := [str(app.session.owned.get(code,0)),str(app.session.path.counts.get(code,0)),
 		"无限" if app.session.creative else str(b.stock_left())]
 	for i in 3:
 		var left := x+i*88
 		write(Vector2(left,341),["持有","本盘已用","可用"][i],14,DIM,86,HORIZONTAL_ALIGNMENT_CENTER)
-		write(Vector2(left,375),values[i],20,INK if values[i] != "0" or i != 2 else ORANGE,86,HORIZONTAL_ALIGNMENT_CENTER)
+		write(Vector2(left,375),values[i],20,Finish.TEXT if values[i] != "0" or i != 2 else INVALID,86,HORIZONTAL_ALIGNMENT_CENTER)
 		if i:
-			draw_line(Vector2(left,331),Vector2(left,377),Color("d2d6c9"))
+			draw_line(Vector2(left,331),Vector2(left,377),Finish.LINE)
 	var title := "点击桌面放置" if not app.placed else "点击黄圈接轨"
 	var detail := "选好零件后移动鼠标，R 旋转 15°" if not app.placed else "点击空白处可另起一条线路"
 	var warn := false
@@ -524,8 +556,8 @@ func parts_panel(x: float) -> void:
 	elif loop_count() and app.session.path.open_ports.is_empty():
 		title = "闭环已完成"
 		detail = "可放车试跑，或另起一条线路"
-	write(Vector2(x,523),title,18,INK)
-	write(Vector2(x,551),detail,15,ORANGE if warn else DIM)
+	write(Vector2(x,523),title,18,Finish.TEXT)
+	write(Vector2(x,551),detail,15,INVALID if warn else DIM)
 
 func parts_guides() -> void:
 	var b: RefCounted = app.builder
@@ -536,7 +568,7 @@ func parts_guides() -> void:
 		var points := PackedVector2Array()
 		for world in app.rail_points(b.hot):
 			points.append(app.camera.unproject_position(world)/factor)
-		highlight(points,PAPER)
+		highlight(points,Finish.TEXT)
 	if b.magnet:
 		for pair in b.sockets():
 			var socket := Layout.outward(graph.by_id[pair[0]],pair[1])
@@ -563,10 +595,10 @@ func parts_guides() -> void:
 	write(Vector2(mid.x-66,mid.y+20),caption,14,color,132,HORIZONTAL_ALIGNMENT_CENTER)
 
 func card_rect() -> Rect2:
-	return Rect2((w-644)*0.5,size.y-132,352,110)
+	return Rect2((w-644)*0.5,size.y-Dock.BOTTOM-132,352,110)
 
 func card_hit(at: Vector2) -> bool:
-	return app.editor and not tray.visible and not pack.visible and card_rect().has_point(at/factor)
+	return vehicle_card_visible() and not app.motion.running and not dock.popup and card_rect().has_point(at/factor)
 
 func vehicle_dock() -> void:
 	var p: RefCounted = app.placement
@@ -574,12 +606,12 @@ func vehicle_dock() -> void:
 	var corner := card.position
 	if p.active:
 		box(card.grow(3),MINT,12)
-	box(card,PAPER,10)
+	box(card,PINE,8)
 	box(Rect2(corner+Vector2(10,14),Vector2(5,82)),ACCENT,2)
 	Badge.draw(self,corner+Vector2(25,20),p.flipped)
 	var text := corner+Vector2(222,31)
 	write(text,"C&NW   /   1066",13,DIM)
-	write(text+Vector2(0,28),"ALCO RS-1",19,INK)
+	write(text+Vector2(0,28),"ALCO RS-1",19,Finish.TEXT)
 	write(text+Vector2(0,54),distance_label(Layout.COUPLER_A_M-Layout.COUPLER_B_M),14,DIM)
 	var guide := corner+Vector2(383,33)
 	var heading := "拖动机车到轨道"
@@ -590,12 +622,15 @@ func vehicle_dock() -> void:
 	elif p.active:
 		heading = "选择上轨位置"
 		tip = "对准轨道，点击或松开鼠标"
+	elif app.motion.running:
+		heading = "列车运行中"
+		tip = "停车后可以移车或收车"
 	elif app.on_rails():
 		heading = "RS-1 已停放"
 		tip = "拖动车卡或机车，重新选择位置"
-	write(guide,heading,20,GOLD)
-	write(guide+Vector2(0,30),tip,15,PAPER)
-	write(guide+Vector2(0,56),"F   翻转车头     ·     Esc   取消" if p.active else "闭环可绕行    /    尽头自动停车",14,PALE)
+	write(guide,heading,20,ACCENT)
+	write(guide+Vector2(0,30),tip,15,Finish.TEXT)
+	write(guide+Vector2(0,56),"F   翻转车头     ·     Esc   取消" if p.active else "闭环可绕行    /    尽头自动停车",14,DIM)
 
 func vehicle_panel(x: float) -> void:
 	var p: RefCounted = app.placement
@@ -604,7 +639,7 @@ func vehicle_panel(x: float) -> void:
 	var name := "选择线路"
 	var length := "—"
 	var kind := "共 %d 条" % app.session.path.routes.size()
-	var tint := PALE
+	var tint := DIM
 	if not app.placed:
 		title = "桌面上没有轨道"
 		detail = "先从「零件」开始铺轨"
@@ -620,14 +655,14 @@ func vehicle_panel(x: float) -> void:
 			title = "无法放车"
 			detail = p.reason()
 	box(Rect2(x,136,262,138),PINE)
-	write(Vector2(x+16,170),name,20,PAPER)
+	write(Vector2(x+16,170),name,20,Finish.TEXT)
 	write(Vector2(x+14,169),kind,14,tint,232,HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(x+16,187),Vector2(x+246,187),DEEP,2)
-	write(Vector2(x+16,216),"线路长度",14,PALE)
-	write(Vector2(x+14,216),length,16,PAPER,232,HORIZONTAL_ALIGNMENT_RIGHT)
-	write(Vector2(x+16,250),"车钩间距",14,PALE)
-	write(Vector2(x+14,250),distance_label(Layout.COUPLER_A_M-Layout.COUPLER_B_M),16,PAPER,232,HORIZONTAL_ALIGNMENT_RIGHT)
-	write(Vector2(x,309),title,18,ORANGE if p.problem else INK)
+	write(Vector2(x+16,216),"线路长度",14,DIM)
+	write(Vector2(x+14,216),length,16,Finish.TEXT,232,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x+16,250),"车钩间距",14,DIM)
+	write(Vector2(x+14,250),distance_label(Layout.COUPLER_A_M-Layout.COUPLER_B_M),16,Finish.TEXT,232,HORIZONTAL_ALIGNMENT_RIGHT)
+	write(Vector2(x,309),title,18,INVALID if p.problem else Finish.TEXT)
 	write(Vector2(x,336),detail,15,DIM)
 	write(Vector2(x,490),"回车确认    /    Esc 取消",14,DIM,262,HORIZONTAL_ALIGNMENT_CENTER)
 
@@ -643,8 +678,8 @@ func vehicle_guides() -> void:
 				var badge := pos+Vector2(15,-48)
 				badge.x = clampf(badge.x,6,w-110)
 				badge.y = maxf(badge.y,78)
-				box(Rect2(badge,Vector2(104,41)),PAPER,6)
-				write(badge+Vector2(0,26),"RS-1    1066",14,INK,104,HORIZONTAL_ALIGNMENT_CENTER)
+				box(Rect2(badge,Vector2(104,41)),PINE,6)
+				write(badge+Vector2(0,26),"RS-1    1066",14,Finish.TEXT,104,HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	var line: RefCounted = app.session.path.routes[p.target.component]
 	var s: float = p.target.s

@@ -37,6 +37,7 @@ func _init() -> void:
 func restore() -> void:
 	if OS.has_feature("web"):
 		web_storage = JavaScriptBridge.get_interface("railwayStorage")
+	camera.environment.background_color = Color("1b2023")
 	builder.setup(self)
 	placement.setup(self)
 	add_child(bench)
@@ -83,7 +84,7 @@ func restore() -> void:
 	apply_layout()
 	if session.creative and not on_rails():
 		tool = "parts"
-	editor = not following
+	editor = not following and not on_rails()
 	refresh()
 	if message:
 		ui.message(message)
@@ -234,6 +235,34 @@ func toggle_train() -> void:
 	refresh()
 	save_now()
 	ui.message("已收车，可重新铺轨")
+
+# Optional shortcut for an empty desk. Never replace placed objects, a
+# pending edit or a redo branch. Use the same inventory and placement checks.
+func can_try_kit() -> bool:
+	return placed == 0 and session.layout.props.is_empty() and not read_only \
+		and session.future.is_empty() and not placement.active and not intent
+
+func try_kit() -> void:
+	if not can_try_kit():
+		return
+	cancel()
+	var plan := session.preview({"action":"kit"})
+	var error: String = plan.error if plan.error else session.commit(plan)
+	if error:
+		ui.message(explain(error))
+		return
+	error = session.place_train(0,Session.home_m(session.path.routes[0]),false)
+	if error:
+		after_edit(explain(error))
+		return
+	tool = "network"
+	motion.reset()
+	motion.speed = session.train.speed
+	apply_layout()
+	ui.open_handset(true)
+	if not following:
+		toggle_follow()
+	ui.message("RS-1 已上轨，按空格发车")
 
 func plan_layout(action: String, id := "") -> void:
 	intent = {"action":action}
@@ -386,6 +415,10 @@ func toggle_follow() -> void:
 	cancel()
 	super.toggle_follow()
 
+func toggle_mute() -> void:
+	super.toggle_mute()
+	ui.dock.sync()
+
 func toggle_inventory() -> void:
 	set_editor(not editor)
 
@@ -532,14 +565,18 @@ func update_camera() -> void:
 	var screen := get_viewport().get_visible_rect().size
 	var logical := screen/ui.factor
 	var right := ui.sidebar_width/ui.factor if hud.visible else 0.0
-	var top := 72.0 if hud.visible else 0.0
-	var bottom := 154.0 if hud.visible else 0.0
-	var width := maxf(1,logical.x-right)
+	var top := ui.Dock.HEADER if hud.visible else 0.0
+	var bottom := ui.bottom_margin() if hud.visible else 0.0
+	# Reserve the default handset corner only when framing the whole table.
+	var left := 0.0
+	if not editor and hud.visible and ui.pack.visible and not ui.pack.folded and not following and zoom <= 1.0:
+		left = ui.Handset.WIDTH+22.0
+	var width := maxf(1,logical.x-right-left)
 	var height := maxf(1,logical.y-top-bottom)
 	camera.size = maxf(270.0/width,149.0/height)*logical.y/zoom
 	camera.h_offset = 0
 	camera.v_offset = 0
-	camera.position += (camera.basis.x*right + camera.basis.y*(top-bottom))*0.5*camera.size/logical.y
+	camera.position += (camera.basis.x*(right-left) + camera.basis.y*(top-bottom))*0.5*camera.size/logical.y
 	if editor and tool == "parts" and ui.visible:
 		builder.camera_changed()
 	if placement.active and placement.pointer.is_finite():
@@ -576,12 +613,19 @@ func _notification(what: int) -> void:
 # well, including a drag released outside the viewport's work area.
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouse and editor and ui.visible and placement.app:
-		if placement.mouse(event):
+		if not ui.dock.popup and placement.mouse(event):
 			get_viewport().set_input_as_handled()
 		elif tool == "parts" and not ui.on_board(event.position):
 			builder.leave_board()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if ui.dock.popup:
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+			ui.dock.close()
+			return
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			ui.dock.close()
+			return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var ctrl: bool = event.ctrl_pressed or event.meta_pressed
 		if ctrl and event.keycode == KEY_S:

@@ -1,6 +1,6 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-17 · [沙盘工坊 0.3.1-pp05e2.1](docs/play/README.md#driving)**　主线已完成 AU01 和 PP05e 两轮功能及整版验收。RS-1 可自由上轨、双向行驶、自动停稳和手动换向。[验证摘要](docs/planning/ROADMAP.md#verification) · [后续安排](docs/planning/ROADMAP.md#preproduction)
+**2026-12-17 · [沙盘工坊 0.3.2-ui02.1](docs/play/README.md#handset)**　掌上 DCC 已接入本地 Godot 工坊。空桌可点「首盒试车」，已有沙盘继续原来的列车位置。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
@@ -14,7 +14,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 主线 | 0.3.1-pp05e2.1 · 简化行车音效、自由上轨、开放线行车 | 入口为沙盘工坊，前一基线为 `a1144a3`。 |
+| Railway Simulator 主线 | 0.3.2-ui02.1 · 掌上 DCC、底栏、托盘和首盒试车 | Git 基线 `6442608` 为 0.3.1-pp05e2.1。 |
 | Railway Simulator 首盒回退点 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
 | Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
@@ -110,11 +110,45 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
 
+### UI02 · 掌上 DCC 首批接入 Checkpoint · 2026-12-17
+
+- 玩家选定第二轮 03「掌上 DCC」原版，取消混搭。保留 UX01–UX04 的 R1–R12。[控件说明](docs/planning/UI02.md#system)与[玩家指南](docs/play/README.md#handset)已同步。
+- 当前工坊已接入旋钮、实速与设定、独立启停和换向保护。手柄可拖动、固定和收起。同步调整底栏、菜单、视角、零件和车辆托盘。空桌可选一键试车，沿用工坊的铺轨与上轨校验。保留手动放车、单工作档与旧场景。正式主页、收藏流程和开箱动画未接入。
+- [验证摘要](docs/planning/ROADMAP.md#verification)记录实测与平台限制。试玩包独立交付，仓库仅保留源码、素材和操作说明。Windows 使用原版导出模板和独立 PCK，本轮未签名，尚未在 Windows 或 Defender 验证。
+- 上一行车基线 `6442608`。本轮更新 main，未发布 Release。玩家已确认「掌上 DCC」首版试玩通过。下一项为 PP06a 收藏与多存档，尚未开始。
+
+### UI01 · 两套组合试用 Checkpoint · 2026-12-17
+
+- 玩家偏好第二轮 03 的控制器、01 的摄影风格、04 的图标。按此搭配制作「摄影与旋钮」，与「摄影与制图」对照。两套共用模型工坊收藏，仍待选择。[说明与试用路径](docs/planning/UI01.md#review)。
+- 随对话交付 `Railway_UI01_Mix.html`。工程副本渲染 300 帧环线用于调速和倒车演示，其余三个机位为静帧。Chromium 离线检查两套方案的调速、停车换向、固定读数、试铺两节、撤销重做与收藏跳转。试铺限制在环内两个固定位置。
+- 正式游戏与存档未改，Git 基线 `6442608`。上一批可回看 `Railway_UI01_R2.html`。未进入 UI02。
+
+### UI01 · 第二轮界面研究 Checkpoint · 2026-12-17
+
+- 玩家认为首轮完成度不足，尚未定稿。[研究记录](docs/planning/UI01_RESEARCH.md)按 23 款游戏的公开截图、手册与开发资料区分外部证据和设计判断。UX01–UX04 的 R1–R12 保留。
+- [第二轮试选](docs/planning/UI01.md#review)随对话交付 `Railway_UI01_R2.html`，含沿线摄影、线路制图、掌上 DCC 和模型工坊。站台为工程副本内的概念场景，界面叠加在 Godot 静帧上。Chromium 离线验证四款调速读数、停车换向、固定、切工具、机位与隐藏。1024 × 604 下，常驻控件外接矩形并集从首轮约 16.4%–18.2% 变为 11.4%–14.7%，不用于审美评分。
+- 仅改本地评审文档。Git 基线 `6442608`、Godot 行车、存档均不变。视觉对照回看 `Railway_UI01.html`，完整操作流程回看 `Railway_UX04.html`。待玩家选择后再按[路线图](docs/planning/ROADMAP.md#ux)进入 UI02。
+
+### UI01 · 首轮视觉方向 Checkpoint · 2026-12-17
+
+- [UX04 已通过 R10–R12](docs/planning/UX04.md#review)。保留底栏与上拉面板、首车遥控器、图钉固定和键盘目标提示。UX01–UX04 的操作决定均已确认。
+- [UI01 视觉试选](docs/planning/UI01.md#review)以相同的 RS-1 和 M1-PC 实机静帧比较模型图录、蓝色电源盒、夜行调度和松绿手柄。随对话交付 `Railway_UI01.html`，检查了机位、控件、库存与单位显示。包括原创山林盒面草图。首轮已归档。
+- 原型仅作视觉评审。Godot、存档和 Git 基线不变。回到操作验证仍可用 `Railway_UX04.html`。后续 UI02、正式包装与开箱演出见[设计顺序](docs/planning/ROADMAP.md#ux)。
+
+### UX04 · 灰阶交互原型 Checkpoint · 2026-12-17
+
+- 基线为 `main` 的 `6442608`，Godot 仍为 0.3.1 单档工坊，行为与存档不变。独立原型 `Railway_UX04.html` 随本轮对话交付，不随源码发布。回到现版直接使用[原工坊](docs/play/README.md)。
+- [UX01 已确认 R1–R3](docs/planning/UX01.md#review)。沿用 B + C，主页可直达仓库，车辆与行车各有入口，同时只开一个临时面板，固定遥控器可独立保留。
+- [UX02 已确认 R4–R6](docs/planning/UX02.md#review)。右击按情境开菜单或取消，右拖平移。点车接管键盘，跟车只动镜头。隐藏时保持行车和镜头操作，恢复时复查预览。
+- [UX03 已确认 R7–R9](docs/planning/UX03.md#review)。首盘预选已铺好的 M1-PC 和套装。RS-1 由游戏另赠，玩家自己放车和发车。主页预告行车状态，进盘后恢复，离开期间不推进。
+- [UX04 试玩与验证记录](docs/planning/UX04.md#checks)覆盖首次开箱、换盘、续玩、独立线路施工和保存重试。已修正右键续铺端口、缺件误放、隐藏时原车消失、固定遥控器接管和拖车时桌面位移。仅验证浏览器原型，双车与故障示例不代表主线功能。
+- 玩家已试用通过。视觉方向、原创盒面和可跳过的开箱动画等后续安排统一见[设计顺序](docs/planning/ROADMAP.md#ux)。
+
 ### 第三轮 · 0.3.1 主线验收 Checkpoint · 2026-12-17
 
 - 在 `main` 整合 AU01、PP05e-1 和 PP05e-2，前一基线为 `a1144a3`。仅更新源码、配套资源和文档，试玩包和临时检查留在仓库外。本次不创建 Release。
 - [整版验收](docs/planning/ROADMAP.md#verification)覆盖音效、上轨、尽头停车、换向与恢复。保留提前制动、到端停稳的手感。Windows 实机与 Defender 检测仍待核实。回退旧版请恢复升级前的存档备份。
-- 下一步先与玩家讨论 UI/UX 风格，再用相同场景比较候选方案。设计方向尚未选定，启动入口和存档结构保持不变。[开发顺序](docs/planning/ROADMAP.md#preproduction)
+- 这一阶段保留原启动入口和存档结构。后续 UI/UX 顺序以 [UX01](docs/planning/ROADMAP.md#ux) 为准。
 
 ### 第二轮 · PP05e-2 Checkpoint · 2026-12-17
 
@@ -407,9 +441,9 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ## 9. TODO ｜ 持续更新的任务清单
 
-- [Simulator 开发顺序和验收场景](docs/planning/ROADMAP.md#preproduction)以工坊为当前基线。已完成的验证见[测试摘要](docs/planning/ROADMAP.md#verification)。
+- [Simulator 开发顺序和验收场景](docs/planning/ROADMAP.md#preproduction)以工坊为当前基线，近期按[设计顺序](docs/planning/ROADMAP.md#ux)推进。已完成的验证见[测试摘要](docs/planning/ROADMAP.md#verification)。
 - [建模、Viewer 与 Studio 任务清单](docs/planning/BACKLOG.md)保留既有编号、完成记录、更新规则和暂缓项。修改对应产品时在原表更新。
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[十项计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。当前行车基线为 0.3.1-pp05e2.1。先报告状态，再按用户指定范围继续。UI/UX 先讨论风格，比较多种方案，等玩家选择后再实现。GitHub 写操作核实账号与提交署名均为 XieYoungZ。
+> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[十项计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。当前工坊为 0.3.2-ui02.1。先报告状态，再按用户指定范围继续。玩家选择 B + C，已确认 UX01–UX04 的 R1–R12。[UI01](docs/planning/UI01.md#review)选定第二轮 03「掌上 DCC」原版，[UI02](docs/planning/UI02.md#system)首批控件已通过玩家试玩。GitHub 写操作核实账号与提交署名均为 XieYoungZ。
