@@ -25,6 +25,13 @@ var bench := Bench.new()
 var ghost := Bench.new()
 var dragging := false
 var nodes := {}
+# A standalone workshop keeps the pre-PP06 entry point for older scenes.
+# The normal application opens a freshly validated named board.
+signal home_requested
+signal kit_requested
+var library: RefCounted
+var board_name := ""
+var board_status := ""
 var read_only := false
 var web_storage: JavaScriptObject
 var _awaiting_disk := false
@@ -47,7 +54,7 @@ func restore() -> void:
 		node.set_meta("code",route.parts[i].code)
 		nodes["p%02d" % i] = node
 	stage = Stage.DRIVE
-	var status := Slot.load_into(save_path,legacy_workshop,legacy_path,session)
+	var status := board_status if library else Slot.load_into(save_path,legacy_workshop,legacy_path,session)
 	var message := ""
 	match status:
 		"missing":
@@ -82,7 +89,7 @@ func restore() -> void:
 	motion.running = t.running
 	motion.roll()
 	apply_layout()
-	if session.creative and not on_rails():
+	if not on_rails() and not placed:
 		tool = "parts"
 	editor = not following and not on_rails()
 	refresh()
@@ -163,7 +170,10 @@ func save_now() -> bool:
 		return false
 	session.view = {"focus":[focus.x,focus.y,focus.z],"zoom":zoom,"tilt":tilt,
 		"yaw":yaw,"muted":muted,"n_units":n_units,"following":following}
-	saved = Slot.write_state(save_path,session.snapshot(),session.profile)
+	if library:
+		saved = library.save_board(save_path, board_name, session)
+	else:
+		saved = Slot.write_state(save_path,session.snapshot(),session.profile)
 	save_age = 0
 	edit_delay = 0 if saved else AUTOSAVE_SECONDS
 	dirty = not saved
@@ -208,7 +218,19 @@ func manual_save() -> void:
 		await get_tree().process_frame
 	ui.message(save_warning if save_warning else "沙盘已保存")
 
+func choose_kit_mode() -> void:
+	if library and not session.profile.has_kit():
+		kit_requested.emit()
+	else:
+		builder.mode(false)
+
 func claim() -> void:
+	if read_only:
+		ui.message(save_warning)
+		return
+	if library and not session.profile.has_kit():
+		kit_requested.emit()
+		return
 	if session.claim():
 		evaluate()
 		save_now()
@@ -628,6 +650,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var ctrl: bool = event.ctrl_pressed or event.meta_pressed
+		if library and event.keycode == KEY_F1:
+			return
 		if ctrl and event.keycode == KEY_S:
 			manual_save()
 			return

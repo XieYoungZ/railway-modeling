@@ -6,6 +6,7 @@
 
 | 文档 | 用途 |
 |---|---|
+| [PP06 主页、收藏与多存档](GDD.md#home) | 当前试玩。查看[两个沙盘的持有量示例](GDD.md#home)、[存档迁移](../development/ARCHITECTURE.md#profile)和[验证结果](ROADMAP.md#verification)。 |
 | [UI02 设计系统与首批 Godot 控件](UI02.md#system) | 首批控件已接入工坊。查看原版「掌上 DCC」的配色、操作、显示状态和试玩顺序。 |
 | [UI01 视觉方向](UI01.md#review) | 已选定第二轮 03「掌上 DCC」原版，不混用其他方案。组合试用和[23 款游戏研究及测量](UI01_RESEARCH.md)仅供回顾。 |
 | [UX04 灰阶交互原型](UX04.md#checks) | 独立原型试玩通过。查看[已确认的 R10–R12](UX04.md#review)。现版 Godot 工坊见[玩家指南](../play/README.md)。 |

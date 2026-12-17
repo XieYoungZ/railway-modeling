@@ -5,6 +5,7 @@ const Session := preload("res://scripts/construction/session.gd")
 const Profile := preload("res://scripts/construction/player_profile.gd")
 const Starter := preload("res://scripts/core/starter_save.gd")
 const Route := preload("res://scripts/railway/starter_route.gd")
+const NAME_LIMIT := 24
 const MAX_BYTES := 1_048_576
 enum Kind { PLAYER, V2, TABLE }
 
@@ -14,6 +15,19 @@ static func profile_path(path: String) -> String:
 static func _valid_path(path: String) -> bool:
 	var name := path.get_file().to_lower()
 	return not name.is_empty() and not name.ends_with(".bak") and name != "player_profile.json"
+
+static func valid_name(value: Variant) -> bool:
+	if not value is String or value.is_empty() or value.length() > NAME_LIMIT or value != value.strip_edges():
+		return false
+	for i in value.length():
+		if value.unicode_at(i) < 32 or value.unicode_at(i) == 127:
+			return false
+	return true
+
+static func _valid_board(board: Variant) -> bool:
+	return board is Dictionary and board.size() == 2 and valid_name(board.get("name")) \
+		and typeof(board.get("stamp")) in [TYPE_INT, TYPE_FLOAT] \
+		and board.stamp > 0 and board.stamp < 253402300799
 
 # Reject values JSON would silently coerce, including cyclic containers.
 static func _plain(value: Variant, depth := 0) -> bool:
@@ -70,7 +84,13 @@ static func _decode(raw: PackedByteArray, kind: Kind, profile: Profile) -> Dicti
 		elif data.has("owned") or data.has("grants"):
 			return {"error":"corrupt"}
 		else:
-			error = Session.new(profile).restore(data)
+			# The catalogue header belongs to the slot, never to Session's v3 codec.
+			var state := data.duplicate()
+			if state.has("board"):
+				if not _valid_board(state.board):
+					return {"error":"corrupt"}
+				state.erase("board")
+			error = Session.new(profile).restore(state)
 	if error in ["newer", "version"]:
 		return {"error":"newer"}
 	if error:
@@ -107,24 +127,29 @@ static func _pair(path: String, kind: Kind, profile: Profile = null) -> Dictiona
 		return {"error":"missing", "data":{}}
 	return {"error":"corrupt", "data":{}}
 
-static func read_state(path: String, profile: Profile) -> Dictionary:
+static func read_state(path: String, profile: Profile, header := {}) -> Dictionary:
 	if not _valid_path(path) or not profile:
 		return {"error":"corrupt", "data":{}}
 	var slot := _pair(path,Kind.TABLE,profile)
+	if slot.data.has("board"):
+		header.assign(slot.data.board)
+		slot.data.erase("board")
 	return {"error":slot.error, "data":slot.data}
 
 # Only the upgrade entry point supplies legacy paths. A new empty table passes
 # two empty strings. A failed first table write remains eligible for retry.
-static func load_into(path: String, legacy_v2_path: String, legacy_v1_path: String, session: Session) -> String:
+static func load_into(path: String, legacy_v2_path: String, legacy_v1_path: String, session: Session, header := {}) -> String:
 	if not session or not _valid_path(path) or path in [legacy_v2_path,legacy_v1_path]:
 		return "corrupt"
 	var player := _pair(profile_path(path),Kind.PLAYER)
 	if player.error in ["newer","corrupt"]:
 		return player.error
 	if player.error != "missing":
+		if player.data.grants.is_empty() and session.profile.has_kit():
+			session.profile = Profile.new(false)
 		session.profile.restore(player.data)
 	var warning: String = player.error if player.error in ["backup","backup_bad"] else ""
-	var table := read_state(path,session.profile)
+	var table := read_state(path,session.profile,header)
 	if table.error in ["","backup","backup_bad"]:
 		if player.error == "missing" or session.restore(table.data):
 			return "corrupt"
@@ -134,22 +159,27 @@ static func load_into(path: String, legacy_v2_path: String, legacy_v1_path: Stri
 	if legacy_v2_path:
 		var old := _pair(legacy_v2_path,Kind.V2)
 		if old.error in ["","backup","backup_bad"]:
+			session.profile.claim_kit()
 			if session.import_v2(old.data):
 				return "corrupt"
 			return warning if warning else (old.error if old.error else "v2")
 		if old.error != "missing":
 			return old.error
 	if legacy_v1_path and FileAccess.file_exists(legacy_v1_path):
-		if not session.import_drive_v1(legacy_v1_path):
-			return warning if warning else "v1"
-		# A valid, incomplete starter game stays in its own slot.
+		# The verified grant survives even when there is only an ownership
+		# marker or a tray that the player has not finished assembling.
 		var route := Route.new()
 		route.build()
 		var old := Starter.read_state(legacy_v1_path,route,Starter.STOCK.data[0].max_speed_kmh)
 		if old.has("newer"):
 			return "newer"
-		if old.is_empty() or old.get("stage") == Starter.DRIVE:
+		if old.is_empty():
 			return "corrupt"
+		session.profile.claim_kit()
+		if old.get("stage") == Starter.DRIVE:
+			if session.import_drive_v1(legacy_v1_path):
+				return "corrupt"
+			return warning if warning else "v1"
 	return "corrupt" if warning else "missing"
 
 # Use the destination directory for both stages (including user:// on Web).
@@ -195,6 +225,29 @@ static func _write(path: String, bytes: PackedByteArray, existing: Dictionary) -
 		_replace(_stage(bak,existing.previous),bak)
 	return false
 
+static func read_profile(path: String, profile: Profile) -> String:
+	var player := _pair(path,Kind.PLAYER)
+	if player.error in ["","backup","backup_bad"]:
+		profile.restore(player.data)
+	return player.error
+
+static func _store_grants(path: String, existing: Dictionary, merged: Profile, profile: Profile) -> bool:
+	var grants := JSON.stringify(merged.snapshot(),"",true,true).to_utf8_buffer()
+	if not _write(path,grants,existing):
+		return false
+	profile.restore(merged.snapshot())
+	return true
+
+# Confirming a free box is durable even when the player cancels board creation.
+static func write_profile(path: String, profile: Profile) -> bool:
+	var player := _pair(path,Kind.PLAYER)
+	var merged := Profile.new(false)
+	if player.error not in ["","missing"] or merged.restore(profile.snapshot()):
+		return false
+	if player.error == "":
+		merged.restore(player.data)
+	return _store_grants(path,player,merged,profile)
+
 static func write_state(path: String, data: Dictionary, profile: Profile) -> bool:
 	if not _valid_path(path) or not profile or not _plain(data):
 		return false
@@ -203,7 +256,7 @@ static func write_state(path: String, data: Dictionary, profile: Profile) -> boo
 	if player.error not in ["","missing"]:
 		return false
 	# A long-lived second session may predate a successful grant in the first.
-	var merged := Profile.new()
+	var merged := Profile.new(false)
 	if merged.restore(profile.snapshot()):
 		return false
 	if player.error == "":
@@ -212,13 +265,21 @@ static func write_state(path: String, data: Dictionary, profile: Profile) -> boo
 	if table.error not in ["","missing"] or (player.error == "missing" and table.error != "missing"):
 		return false
 	var bytes := JSON.stringify(data,"",true,true).to_utf8_buffer()
-	if bytes.size() > MAX_BYTES or _decode(bytes,Kind.TABLE,merged).error:
+	if bytes.size() > MAX_BYTES:
+		return false
+	var decoded := _decode(bytes,Kind.TABLE,merged)
+	if decoded.error:
 		return false
 	# Validate both destinations first. A committed table can only depend on
 	# grants already on disk. A later table write failure never revokes them.
-	var grants := JSON.stringify(merged.snapshot(),"",true,true).to_utf8_buffer()
-	if not _write(player_path,grants,player):
+	if not _store_grants(player_path,player,merged,profile):
 		return false
-	if merged.claimed():
-		profile.claim()
+	# A manual save may update recency alone. Keep the previous distinct
+	# gameplay snapshot in the backup instead of replacing it with a clone.
+	if table.error == "" and table.data.has("board") and decoded.data.has("board"):
+		table.data.board.erase("stamp")
+		decoded.data.board.erase("stamp")
+		if table.data == decoded.data:
+			var target := ProjectSettings.globalize_path(path)
+			return table.raw == bytes or _replace(_stage(target,bytes),target)
 	return _write(path,bytes,table)

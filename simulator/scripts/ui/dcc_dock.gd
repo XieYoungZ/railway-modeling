@@ -57,6 +57,7 @@ func setup(controller: Node, owner_hud: Control) -> void:
 	for id in ["save","units","all","follow"]:
 		hud.buttons[id].reparent(sheet,false)
 		buttons[id] = hud.buttons[id]
+	add_button(sheet,"home","保存并返回主页",leave)
 	add_button(sheet,"mute","静音",toggle_audio)
 	add_button(sheet,"reset_pack","手柄归位",reset_pack)
 	add_button(sheet,"above","俯视",overhead)
@@ -96,6 +97,10 @@ func hide_hud() -> void:
 func restore_hud() -> void:
 	hud.visible = true
 	app.refresh()
+
+func leave() -> void:
+	close()
+	app.home_requested.emit()
 
 func reset_pack() -> void:
 	close()
@@ -182,8 +187,14 @@ func sync() -> void:
 	buttons.mute.disabled = false
 	for id in ["near","follow","reset_pack"]:
 		buttons[id].disabled = not app.on_rails() or app.placement.active
-	sheet.position = bar.position+Vector2(WIDTH-314,-125)
-	sheet.size = Vector2(314,113)
+	var home: bool = app.library != null and popup == "menu"
+	buttons.home.visible = home
+	buttons.home.text = "结束查看并返回主页" if app.read_only else "保存并返回主页"
+	buttons.home.position = Vector2(11,107)
+	buttons.home.size = Vector2(292,42)
+	Finish.button(buttons.home,"ink")
+	sheet.position = bar.position+Vector2(WIDTH-314,-173 if home else -125)
+	sheet.size = Vector2(314,161 if home else 113)
 	sheet.visible = popup != ""
 	var menu := ["save","units","mute","reset_pack"]
 	var view := ["all","above","near","follow"]
@@ -201,10 +212,16 @@ func sync() -> void:
 func _draw() -> void:
 	draw_texture_rect(shade,Rect2(0,0,size.x,111),false)
 	var left := Vector2(28,40)
-	draw_string(Finish.FONT,left,"枫木环线" if app.placed==16 and app.route.closed and app.session.path.routes.size()==1 else "铁路沙盘",HORIZONTAL_ALIGNMENT_LEFT,-1,18,Finish.TEXT)
-	draw_circle(left+Vector2(88,-7),2.2,Finish.AMBER,true,-1,true)
+	var title: String = app.board_name if app.board_name else "铁路沙盘"
+	if app.read_only:
+		title = "只读 · " + title
+	if title.length() > 14:
+		title = title.left(13) + "…"
+	var width := Finish.FONT.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x
+	draw_string(Finish.FONT,left,title,HORIZONTAL_ALIGNMENT_LEFT,-1,18,Finish.TEXT)
+	draw_circle(left+Vector2(width+16,-7),2.2,Finish.AMBER,true,-1,true)
 	var summary: String = "%d 节    /    " % app.placed+hud.distance_label(app.session.path.length)
-	draw_string(Finish.FONT,left+Vector2(103,-1),summary,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Finish.TEXT)
+	draw_string(Finish.FONT,left+Vector2(width+31,-1),summary,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Finish.TEXT)
 	draw_line(Vector2(size.x-73,25),Vector2(size.x-73,41),Color("ffffff66"),1)
 	draw_polyline(PackedVector2Array([Vector2(size.x-98,31),Vector2(size.x-94,35),Vector2(size.x-90,31)]),Finish.TEXT,1.5,true)
 

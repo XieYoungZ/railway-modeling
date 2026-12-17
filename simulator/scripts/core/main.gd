@@ -182,7 +182,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		match e.keycode:
 			KEY_1, KEY_2: select_train(e.keycode - KEY_1)
 			KEY_F1: scale_check()
-			KEY_M: get_tree().change_scene_to_file("res://scenes/workshop.tscn")
+			KEY_M: get_tree().change_scene_to_file("res://scenes/railway.tscn")
 			KEY_R: view(0)
 			KEY_SPACE: hud.toggle_running()
 			KEY_F: hud.reverse_direction()

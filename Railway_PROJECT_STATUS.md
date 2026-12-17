@@ -1,6 +1,6 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-17 · [沙盘工坊 0.3.2-ui02.1](docs/play/README.md#handset)**　掌上 DCC 已接入本地 Godot 工坊。空桌可点「首盒试车」，已有沙盘继续原来的列车位置。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
+**2026-12-17 · [铁路沙盘 0.4.0-pp06.1](docs/play/README.md)**　PP06a–c 纳入 v0.4.0 Alpha 1。启动进入主页，按沙盘单独存档，所有沙盘共享收藏。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
@@ -14,7 +14,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 主线 | 0.3.2-ui02.1 · 掌上 DCC、底栏、托盘和首盒试车 | Git 基线 `6442608` 为 0.3.1-pp05e2.1。 |
+| Railway Simulator 主线 | 0.4.0-pp06.1 · 主页、多存档、首盒、零件收藏和单车仓库 | [PP06 操作](docs/play/README.md) · v0.4.0 Alpha 1 |
+| Railway Simulator 回退点 | 0.3.2-ui02.1 · 掌上 DCC、底栏、托盘和首盒试车 | `5a7f4fe` · 玩家已确认 |
 | Railway Simulator 首盒回退点 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
 | Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
@@ -109,6 +110,13 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ## 4. Current Work in Progress ｜ 当前状态
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
+### PP06a–c · 主页、共享收藏与多沙盘 Checkpoint · 2026-12-17
+
+- 先用 XieYoungZ 提交并推送已验收的 UI02，已确认远端 main 为 [5a7f4fe](https://github.com/XieYoungZ/railway-modeling/commit/5a7f4fe77498f26c138972802f62ae85f664561c)。这是 PP06 开发前的回退点。
+- 游戏入口改为 [railway.tscn](simulator/scenes/railway.tscn)。主页沿用掌上 DCC 风格，主图取自自有 R24 模型的 Blender 渲染。玩家可取用共享套装、选择起始布局与玩法、查看 33 种轨件和游戏赠车。选择 RS-1 后可直接选盘。新建 M1-PC 只铺轨，玩家亲手放车。
+- [存档规则](docs/development/ARCHITECTURE.md#profile)采用共享资料和独立命名沙盘。首盒领取后取消建盘也可保留。返回主页前确认保存，异常时保留原盘或只读查看。既有工坊存档从加载列表进入。回退前先备份整个存档目录。
+- [测试摘要](docs/planning/ROADMAP.md#verification)记录存档、真实输入、导出和平台限制。发行包与源码分开存放。当前每盘可用一台 RS-1，暂不含复制、删除、跨设备同步、开箱动画或自定义编组。
 
 ### UI02 · 掌上 DCC 首批接入 Checkpoint · 2026-12-17
 
@@ -412,7 +420,7 @@ C&NW 1066 正式母版为 3D建模/CNW1066_Master_P1.zip，Model/ 与原 CNW1066
 
 ## 8. Known Issues & Failed Approaches ｜ 已知问题
 
-[PP05e-2](docs/play/README.md#driving)仅提供一台 RS-1。小半径弯道按中心线估算余量，允许车钩侧向外摆。第一轮程序无法正常读取开放线运行中的主档或备份。改动轨件前请先停车收车。放车按车钩间距检查线路长度，尚无多车碰撞和动态限界检查。当前只有一个工作档。
+[PP05e-2](docs/play/README.md#driving)仅提供一台 RS-1。小半径弯道按中心线估算余量，允许车钩侧向外摆。第一轮程序无法正常读取开放线运行中的主档或备份。改动轨件前请先停车收车。放车按车钩间距检查线路长度，尚无多车碰撞和动态限界检查。PP06 可分别保存多盘，每盘仍只支持一台赠车。
 
 GD04 仅演示轮对相对运动。FL01 与首盒均使用固定轨道。首盒仅支持 RS-1 配方闭环，复轨和供电为外观件，速度即时切换。R24 单机 R315 已做几何检查，额外穿模细节暂缓。GG1 上轨、任意布局、牵引与多车尚未接入。Web 存档依赖浏览器本地存储，清理数据或更换地址可能无法读取。
 
@@ -441,9 +449,9 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ## 9. TODO ｜ 持续更新的任务清单
 
-- [Simulator 开发顺序和验收场景](docs/planning/ROADMAP.md#preproduction)以工坊为当前基线，近期按[设计顺序](docs/planning/ROADMAP.md#ux)推进。已完成的验证见[测试摘要](docs/planning/ROADMAP.md#verification)。
+- [Simulator 开发顺序和验收场景](docs/planning/ROADMAP.md#preproduction)已列出 REL01、H6 画面设置、BB01–02、VS01–03、编组与道岔。已完成的验证见[测试摘要](docs/planning/ROADMAP.md#verification)。
 - [建模、Viewer 与 Studio 任务清单](docs/planning/BACKLOG.md)保留既有编号、完成记录、更新规则和暂缓项。修改对应产品时在原表更新。
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[十项计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。当前工坊为 0.3.2-ui02.1。先报告状态，再按用户指定范围继续。玩家选择 B + C，已确认 UX01–UX04 的 R1–R12。[UI01](docs/planning/UI01.md#review)选定第二轮 03「掌上 DCC」原版，[UI02](docs/planning/UI02.md#system)首批控件已通过玩家试玩。GitHub 写操作核实账号与提交署名均为 XieYoungZ。
+> /resume 继续 Railway Simulator。读第 2、4、6、8、9 节和[近期计划](docs/planning/ROADMAP.md#preproduction)，先核对工作区与 main。当前版本为 v0.4.0 Alpha 1（PP06），UI02 回退点为 5a7f4fe。先报告状态，再按用户指定范围继续。玩家选择 B + C，已确认 UX01–UX04 的 R1–R12。[UI01](docs/planning/UI01.md#review)选定第二轮 03「掌上 DCC」原版，[UI02](docs/planning/UI02.md#system)首批控件已通过玩家试玩。GitHub 写操作核实账号与提交署名均为 XieYoungZ。

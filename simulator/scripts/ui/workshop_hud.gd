@@ -32,7 +32,7 @@ func setup(controller: Node) -> void:
 	key("trial","首盒试车",app.try_kit,"铺好 M1-PC，放上 RS-1 并打开跟车视角")
 	key("parts","零件",app.switch_tool.bind("parts"))
 	key("creative","创意模式",app.builder.mode.bind(true),"无限使用轨件，不改变收藏")
-	key("limited","套装模式",app.builder.mode.bind(false),"按本盘剩余数量铺设")
+	key("limited","套装模式",app.choose_kit_mode,"按本盘剩余数量铺设")
 	key("rotate","旋转  R",app.builder.rotate,"R 旋转 15°，Shift + R 反向")
 	key("flip","换端  F",app.builder.swap_ends,"切换 A / B 端，改变弯轨方向")
 	key("magnet","吸附  T",app.builder.toggle_snap,"T 切换端口吸附")
