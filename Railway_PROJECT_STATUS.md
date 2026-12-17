@@ -1,6 +1,6 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-17 · [铁路沙盘 0.4.0-pp06.1](docs/play/README.md)**　PP06a–c 纳入 v0.4.0 Alpha 1。启动进入主页，按沙盘单独存档，所有沙盘共享收藏。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
+**2026-12-17 · [铁路沙盘 0.4.0-pp06.1](docs/play/README.md)**　[v0.4.0 Alpha 1](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.4.0-alpha.1) 已发布。启动进入主页，按沙盘单独存档，所有沙盘共享收藏。[验证摘要](docs/planning/ROADMAP.md#verification) · [UX01 已确认](docs/planning/UX01.md#review) · [UX02 已确认](docs/planning/UX02.md#review) · [UX03 已确认](docs/planning/UX03.md#review) · [UX04 试玩通过](docs/planning/UX04.md#review) · [UI01 已选定原版 03](docs/planning/UI01.md#review) · [UI02 试玩通过](docs/planning/UI02.md#system)
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
@@ -110,6 +110,12 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ## 4. Current Work in Progress ｜ 当前状态
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
+### REL01 · 首个多沙盘 Alpha 发布 Checkpoint · 2026-12-17
+
+- XieYoungZ 已将 PP06 合入公开 main。发行标签 `simulator/v0.4.0-alpha.1` 指向 `e0e2156`。可从[仓库首页](README.md)或[预发布页](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.4.0-alpha.1)下载 Windows 与离线网页版本。UI02 回退点为 `5a7f4fe`。
+- GitHub 附件上传返回 401。独立下载标签 `downloads/simulator-v0.4.0-alpha.1` 指向 `576e975`，仅保留游戏包和 SHA-256。两个公开链接已回读。未调整仓库可见性。Windows 实机和 Defender 待验。
+- 下一项建议先做 H6 画面设置，再做模块桌板和地表主题。[阶段顺序](docs/planning/ROADMAP.md#preproduction)包含车辆通用化、GG1、棚车及编组。
 
 ### PP06a–c · 主页、共享收藏与多沙盘 Checkpoint · 2026-12-17
 

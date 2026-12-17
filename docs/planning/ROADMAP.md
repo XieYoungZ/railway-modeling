@@ -2,7 +2,7 @@
 
 2026-12-17 · [规划目录](README.md) · [UI02 设计系统与首批 Godot 控件](UI02.md#system) · [设计顺序](#ux) · [游戏设计](GDD.md) · [当前操作说明](../play/README.md) · [验证摘要](#verification) · [项目交接](../../Railway_PROJECT_STATUS.md)
 
-**v0.4.0 Alpha 1 · PP06 · 工程版本 0.4.0-pp06.1**　[主页和多存档](GDD.md#home)已接入。首盘默认 M1-PC 套装，16 节轨件铺好后，自己将赠送的 RS-1 拖上轨道。也可以用 33 种轨件从空桌开始。每张沙盘单独记录布局、视角和[列车状态](../play/README.md#driving)，共享同一份收藏。[首盒](#first-layout)历史基线为 `v0.2.0-mvp`。
+**[v0.4.0 Alpha 1](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.4.0-alpha.1) · PP06 · 工程版本 0.4.0-pp06.1**　[主页和多存档](GDD.md#home)已接入。首盘默认 M1-PC 套装，16 节轨件铺好后，自己将赠送的 RS-1 拖上轨道。也可以用 33 种轨件从空桌开始。每张沙盘单独记录布局、视角和[列车状态](../play/README.md#driving)，共享同一份收藏。[首盒](#first-layout)历史基线为 `v0.2.0-mvp`。
 
 <a id="ux"></a>
 ## 界面设计 · UI02 首版试玩通过
@@ -43,7 +43,7 @@
 
 | 优先级 | 任务 | 工作量 | 交付与验收 |
 |---|---|---|---|
-| P0 | ◐ REL01 GitHub 下载与 Alpha 发布 | 🔵 Medium | 首页首屏直达 Windows x64 ZIP 与离线 HTML。按精确提交打标签，保留版本说明、已知问题和校验值，匿名下载后核对文件。 |
+| 完成 | ☑ REL01 GitHub 下载与 Alpha 发布 | 🔵 Medium | 首页和预发布页均提供 Windows x64 ZIP、离线 HTML 和 SHA-256。公开链接已匿名回读。 |
 | P0 | ☐ [H6 全局设置](UX01.md#review) · 首批画面选项 | 🔵 Medium | 主页与盘内菜单共用。桌面版提供窗口、全屏、分辨率、画质档和垂直同步。新显示模式超时未确认则还原。设置按设备保存，网页按浏览器能力提供渲染比例。 |
 | P0 | ☐ BB01 可拓展模块化桌板 | 🟠 High | 从当前 242 × 132 m 底板向四边接板，支持 L 形和 U 形。跨缝铺轨，保持原坐标与列车位置，阻止拆除被占用的桌板。旧档从单板开始。 |
 | P0 | ☐ BB02 地表与环境主题 | 🟠 High | 原 PP04c。保留木桌边框，先做枫木、草原和沙漠，切换时保持轨道高度、车位和存档。碎石、城市、雪景与局部笔刷后续再评估。 |
@@ -82,9 +82,11 @@ PP04b（🔵 Medium）可利用开放线往返和闭环连续运行来检查观�
 <a id="verification"></a>
 ## 验证摘要
 
+**2026-12-17 · REL01**　[Alpha 1](https://github.com/XieYoungZ/railway-modeling/releases/tag/simulator/v0.4.0-alpha.1) 指向 `e0e2156`，工程号 `0.4.0-pp06.1`。Release 附件接口返回 HTTP 401，改用独立标签 `downloads/simulator-v0.4.0-alpha.1` 保留两个玩家包和[校验清单](https://raw.githubusercontent.com/XieYoungZ/railway-modeling/576e97592f23bee22d508882a4b22ff81856aa25/SHA256SUMS.txt)。下载链接固定到 `576e975`，不增加开发分支。匿名回读 Windows ZIP（49,036,715 字节）及 Web HTML（28,472,839 字节），哈希一致，ZIP 解压通过。HTML 使用链接另存为。Windows 包未签名，Windows 实机与 Defender 尚未验证。
+
 **2026-12-17 · 0.4.0-pp06.1 · 主页、多存档与单车仓库**　Godot 4.7.2 下 445 项存档和场景检查通过，覆盖首盒与扩展去重、共享持有量、独立余量、v1–v3 旧档、备份只读、保存失败留盘重试和异步写入失败。另测 32 张沙盘排序。A 铺 3 节 S248PC 时，空白 B 仍可铺 4 节，回 A 仍余 1 节。
 
-实机界面走完 56 项检查，包括领取后取消、新建、重名阻止、手动拖车、行车换盘、分页和车辆仓库选盘。另通过 14 项收藏交互、71 项既有控件检查、7 组 Godot 回归和 8 项 Python 检查。独立解压的工程和 Windows ZIP 内的 PCK 均在 Linux 重跑 56 项流程检查。Windows 模板哈希已核验，Windows 实机、Defender 和本轮玩家验收待确认。
+实机界面走完 56 项检查，包括领取后取消、新建、重名阻止、手动拖车、行车换盘、分页和车辆仓库选盘。另通过 14 项收藏交互、71 项既有控件检查、7 组 Godot 回归和 8 项 Python 检查。独立解压的工程和 Windows ZIP 内的 PCK 均在 Linux 重跑 56 项流程检查。Windows 模板哈希已核验。验证范围见上方 REL01。
 
 Chromium 通过本机回环地址运行单文件 HTML，阻止额外网络请求。领取后分别创建套装 A 和创意空桌 B。B 试车并在行车中保存返回，刷新后两盘各自的轨件、玩法和行车记录不变。继续 B 后里程由 25.33 m 增加到 85.67 m，A 保持原状。异步写入失败采用模拟测试。直接双击 HTML 启动未在云端验证。
 
@@ -239,4 +241,4 @@ PP05c / PP05d 的单文件 Web 版早期曾在重载后丢失布局。改为等�
 | P1 | ☐ RE05 Git LFS 与历史资产管理 | 🟠 High | 评估额度、备份和干净检出，再决定哪些新增二进制资产进入 LFS。 |
 | P1 | ☐ RE06 自动构建与版本发布 | 🟠 High | 解决 Releases 附件上传 HTTP 401，验证构建、校验和、回退与分发。普通 Git 单文件有 100 MiB 限制。 |
 
-安全复核建议单独按 🟠 High 处理，可与前期制作并行。RE05、RE06 分别按 🟠 High 推进，RE06 内可合并验证上传与下载校验。告警原因未定，建议暂缓新 EXE 分发，不能用加白或哈希一致代替安全验收。
+安全复核建议单独按 🟠 High 处理，可与前期制作并行。RE05、RE06 分别按 🟠 High 推进，RE06 内可合并验证上传与下载校验。旧 GD03 的告警原因未定。本次 Alpha 已在下载页标注未签名及遇警停止运行。文件完整性检查与 Windows 安全验收单独记录。
