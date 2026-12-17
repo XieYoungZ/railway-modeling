@@ -1,14 +1,14 @@
 # Railway ｜ 数字 N Gauge 铁路沙盘
 
-从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 使用 `main` 作为验收基线。Cloud 本地修改需经授权提交和推送才会同步。
+从 [GitHub 开发、备份与发布规范](CONTRIBUTING.md) 开始，核对 [项目状态](Railway_PROJECT_STATUS.md) 和 [工作约定](AGENTS.md)。公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 以 `main` 作为日常开发主线。原首盒可从 [v0.2.0-mvp](https://github.com/XieYoungZ/railway-modeling/tree/v0.2.0-mvp) 取回。
 
-**当前开发版 · [PP05c / PP05d 沙盘工坊](docs/PP05cd.md)**　[后续计划](docs/ROADMAP.md#preproduction) · [主要验证结果](docs/ROADMAP.md#verification)。从源代码运行请先按[工程说明](simulator/README.md)准备模型。
+**当前主线 · [PP05c / PP05d 沙盘工坊](docs/PP05cd.md)**　[后续计划](docs/ROADMAP.md#preproduction) · [主要验证结果](docs/ROADMAP.md#verification)。从源代码运行请先按[工程说明](simulator/README.md)准备模型。
 
 ## 从这里开始
 
 | 想做什么 | 入口 | 当前状态 |
 |---|---|---|
-| 运行 Railway Simulator | [操作与复现](simulator/README.md) · [自由铺轨和零件栏](docs/PP05cd.md) | 开发版 0.3.0-pp05cd.1 可从空桌选用 33 种轨件，旋转、吸附、移动和闭环试车。原首盒 v0.2.0-mvp 保留。 |
+| 运行 Railway Simulator | [操作与复现](simulator/README.md) · [自由铺轨和零件栏](docs/PP05cd.md) | 主线 0.3.0-pp05cd.1 可从空桌选用 33 种轨件，旋转、吸附、移动和闭环试车。原首盒 v0.2.0-mvp 保留。 |
 | 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 首盒已验收。当前进行[前期制作](docs/ROADMAP.md#preproduction)，继续使用 Godot。 |
 | 了解建造与模拟设计 | [竞品研究](docs/PP01.md) · [七个系统](docs/ARCHITECTURE.md#proposed) | 一张 M1-PC 可在建造与观赏之间切换。[规格目录](docs/TRACK_REFERENCE.md) |
 | 检查模型 | [Railway Viewer](viewer/v097/README.md) | v0.9.7，保留 Three.js 检视和机械检查。 |

@@ -1,14 +1,14 @@
 # Railway Modeling · GitHub 开发、备份与发布
 
-公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 的 `main` 保存已验收的集成版本。Cloud 工作区保留本轮修改，只有推送成功的 Git 记录才会出现在 GitHub。以下为项目约定，GitHub 端的分支保护、定时备份和自动发布需单独配置。
+公开仓库 [XieYoungZ/railway-modeling](https://github.com/XieYoungZ/railway-modeling) 的 `main` 是日常开发和继续工作的默认分支。已发布版本通过原有 Tag 回退。Cloud 工作区保留本轮修改，只有推送成功的 Git 记录才会出现在 GitHub。以下为项目约定，GitHub 端的分支保护、定时备份和自动发布需单独配置。
 
 ## 开始与交接
 
 1. 读 [AGENTS.md](AGENTS.md)、[根状态文档](Railway_PROJECT_STATUS.md) 第 2、4、6、8、9 节及 [Railway Modeling Skill](.agents/skills/railway-modeling/SKILL.md)。核对当前任务、车型、版本和允许的操作。
-2. 检查 `git status -sb`、`git remote -v`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/main`。保留未提交修改。新任务从已核对的基线建立本地分支，续作先找上次记录的分支和 SHA。远端有更新时先比较差异，避免覆盖本地工作。
-3. 分支使用 `simulator/<任务>`、`model/<车型>-<任务>`、`viewer/<任务>`、`studio/<任务>` 或 `chore/<主题>`。一项可独立验收的改动对应一个 PR。二进制工程由一个分支负责，冲突时保留两份副本，在选定基线上重放脚本并复验。
+2. 检查 `git status -sb`、`git remote -v`、`git rev-parse HEAD` 和 `git ls-remote origin refs/heads/main`。保留未提交修改。续作先核对本地与远端 `main` 的提交。远端有更新时先比较差异，避免覆盖本地工作。
+3. 日常迭代直接在 `main` 上完成。需要隔离实验或协作评审时，临时分支使用 `simulator/<任务>`、`model/<车型>-<任务>`、`viewer/<任务>`、`studio/<任务>` 或 `chore/<主题>`。临时分支按可独立验收的改动组织 PR。二进制工程由一个分支负责，冲突时保留两份副本，在选定基线上重放脚本并复验。
 4. 模型在 `work/` 中复制完整的相关源目录后开发。冻结母版、Studio 原件及 `rollback/` 保持原样。RS-1 保留 `cab_dx=0`。仅将验收所需的新版本源文件、脚本、依赖清单、授权说明及精简 QA 纳入提交。避免暂存整个工作目录、凭据、依赖缓存或备份包。
-5. 交接时记录工作分支、基线 SHA、改动、测试、未验项和回退点。只有已获授权才执行相应的 Commit、Push、创建 PR、合并或发布。未推送的工作要注明位置，跨环境前另存补丁和新增二进制文件。合并后核对远端 `main` 的实际 SHA。
+5. 交接时记录工作分支、基线 SHA、改动、测试、未验项和回退点。用户说“更新 GitHub”时，检查本轮相关改动并提交、推送到 `main`，核对远端 SHA。用户指定其他目标时按其指定范围执行。创建 Release 需单独授权。未推送的工作要注明位置，跨环境前另存补丁和新增二进制文件。合并后核对远端 `main` 的实际 SHA。
 
 ### 云端提交身份
 
@@ -23,7 +23,7 @@ Git 作者、提交者与 GitHub 登录身份分别核对。代表仓库所有�
 | 模型 | 在副本用 Blender 4.3.2 重开、确认贴图及驱动、导出 GLB。用 Skill 的 `check_glb.py` 和 `audit_mesh.py` 核对节点、材质、三角面。涉及运动时附行程及复位结果，涉及外观时附同机位对照。 |
 | Viewer | 记录 Node、npm、lockfile、HTML 与三车 GLB 的 SHA-256、跟轨采样和浏览器结果。更新外部 GLB 后重新打包，并验证内嵌数据。 |
 | Studio | 独立记录所用车型版本、相机、灯光、Cycles 设置及样片。Studio v0.1 保留 GG1 P252。 |
-| 合并前 | 检查 `git status --short`、`git diff --check`、暂存清单和二进制体积。用 [PR 模板](.github/pull_request_template.md) 列出实际证据及回退版本，经用户验收再合并。 |
+| 同步前 | 检查 `git status --short`、`git diff --check`、暂存清单和二进制体积。使用临时分支时，用 [PR 模板](.github/pull_request_template.md) 列出实际证据及回退版本，经用户验收再合并。 |
 
 ### 在 Cloud 复验 Viewer v0.9.4
 

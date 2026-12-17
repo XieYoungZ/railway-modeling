@@ -1,6 +1,6 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
-**2026-12-16 · [沙盘工坊 0.3.0-pp05cd.1](docs/PP05cd.md)**　当前开发分支为 `simulator/v0.3-rolling-stock`。已实现自由拼轨、库存、开口续建和闭环试车。下一轮按[十项开发计划](docs/ROADMAP.md#preproduction)推进。历史测试结论集中在[验证摘要](docs/ROADMAP.md#verification)。
+**2026-12-16 · [沙盘工坊 0.3.0-pp05cd.1](docs/PP05cd.md)**　当前主线为 `main`，工坊功能提交为 `5fa1417`。已实现自由拼轨、库存、开口续建和闭环试车。下一轮按[十项开发计划](docs/ROADMAP.md#preproduction)推进。历史测试结论集中在[验证摘要](docs/ROADMAP.md#verification)。
 
 2026-12-15 · RS-1 Phase 1 正式母版 P1 已归档，模型 R12 / Viewer v0.9.7（R24） / GG1 P253 Master / Railway Modeling v1.4 / Railway Studio v0.4.0（RS03 与 RS04 已获用户确认）
 
@@ -14,8 +14,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
-| Railway Simulator 开发分支 | 0.3.0-pp05cd.1 · 自由铺轨和零件栏 | simulator/v0.3-rolling-stock，从 fef0ce8 起步。先做建造、画面与架构验证。 |
-| Railway Simulator 主线 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
+| Railway Simulator 主线 | 0.3.0-pp05cd.1 · 自由铺轨和零件栏 | main，从首盒 fef0ce8 继续。当前入口为沙盘工坊。 |
+| Railway Simulator 首盒回退点 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
 | Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
 | Railway Viewer | v0.9.7 | R24、分车型限速、当前车型进入 Studio v0.4.0、三车切换、B-B 四轴跟轨、 沉浸与局部复位、缩略图与操作提示、 五页重排、声音与做旧二级折叠、 D 版混合轨缝、 加减速动作、制动、补气和升降弓声、自定义轨缝与轴组重音、通用铁路运行声、五场景环境回声、B 版 A-200 #2 参考重制、独立车铃及重混，Phase B 合成鸣笛、GG1 动力声及空间音效，内置 P253、摄影棚圆弧与户外连续弯道、 V18 外观页做旧控制、V21＋V22 交互保持、V17 四层做旧与遮罩检查、双向灯光、四种户外场景、三种风格、四时段 |
@@ -112,7 +112,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 ### PP05c / PP05d 与仓库整理 Checkpoint · 2026-12-16
 
-- 开发分支 `simulator/v0.3-rolling-stock` 从 `49b4f51` 继续。主线仍为 `v0.2.0-mvp`，本轮不发版。清理前的历史测试、旧版 Viewer 与恢复位置见[归档索引](docs/ARCHIVE.md)。
+- 以工坊提交 `5fa1417` 为主线内容，原首盒保留在 `v0.2.0-mvp`（`fef0ce8`）。日常迭代在 `main` 继续。用户说“更新 GitHub”时提交并推送本轮相关改动，再核对远端。本次不发版。清理前的历史测试、旧版 Viewer 与恢复位置见[归档索引](docs/ARCHIVE.md)。
 - 新玩家直接进入创意空桌，旧档恢复已有沙盘。首盒为可选的 16 节模板。33 种固定轨件共用真实端口和双单位规格。移动时保留实例 ID，两端重连一次撤销。套装按本盘计算余量，缺件时保留原布局。见[操作卡](docs/PP05cd.txt)。
 - 工坊仍用 Compatibility 和单台 RS-1。v3 的 network.json 保存单张沙盘，player_profile.json 保存共享收藏。兼容原首盒和 v2 工坊，保留原文件。单文件 Web 在浏览器写入完成后才确认手动保存。
 - [验证摘要](docs/ROADMAP.md#verification)保留首盒、渲染、轨道网络、工坊和平台测试结论。删除独立性能测试、采样程序及旧日志后，从暂存源码重新导入 Godot 并导出 Win64 和 Web。包内资源在 Linux 回读。Windows 本版运行与 Defender 检测待确认。
@@ -592,4 +592,4 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。读取第 2、4、6、8、9 节和[十项计划](docs/ROADMAP.md#preproduction)，核对开发分支 simulator/v0.3-rolling-stock 的实际 HEAD。当前为 [0.3.0-pp05cd.1](docs/PP05cd.md)，先报告状态，再按指定范围继续。下一项为 AU01，接着是 PP05e-1。执行 GitHub 写操作前核实账号与提交署名为 XieYoungZ。
+> /resume 继续 Railway Simulator。读取第 2、4、6、8、9 节和[十项计划](docs/ROADMAP.md#preproduction)，核对本地 main 及 origin/main 的实际 HEAD。当前为 [0.3.0-pp05cd.1](docs/PP05cd.md)，先报告状态，再按指定范围继续。下一项为 AU01，接着是 PP05e-1。执行 GitHub 写操作前核实账号与提交署名为 XieYoungZ。

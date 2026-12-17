@@ -129,7 +129,7 @@ PP05c / PP05d 的单文件 Web 版早期曾在重载后丢失布局。改为等�
 
 ## v0.3 · Rolling Stock
 
-开发分支为 `simulator/v0.3-rolling-stock`，起点为 `v0.2.0-mvp`。RS01 / RS02 先解决编辑和摆放。以下保留运行中的机械联动和牵引计划。
+在 `main` 上继续开发，首盒回退点为 `v0.2.0-mvp`。RS01 / RS02 先解决编辑和摆放。以下保留运行中的机械联动和牵引计划。
 
 | Priority | Task | Effort | 推荐理由 |
 |---|---|---|---|
