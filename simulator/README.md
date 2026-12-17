@@ -106,7 +106,10 @@ godot --headless --script tests/starter_test.gd
 godot --headless --script tests/audio_test.gd
 godot --headless --script tests/save_test.gd
 godot --headless --script tests/mvp_test.gd
+godot --headless --script tests/layout_probe.gd
 ```
+
+[PP01 对照试验](../docs/PP01.md#probes)在内存中替换一节直轨，使用独立临时存档。输出中的 `17-piece save accepted with default M1-PC: false` 记录首盒读档器的已知限制。
 
 要直接启动比例测试，可运行 `godot --scene res://scenes/scale_check.tscn`。
 

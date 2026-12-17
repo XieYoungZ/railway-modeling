@@ -1,5 +1,7 @@
 # Railway · Simulator、建模、Viewer 与 Studio 项目交接
 
+**2026-12-16 · [PP01 研究完成](docs/PP01.md)**　保留 Godot，进入[前期制作](docs/ROADMAP.md#preproduction)。[七个系统的职责](docs/ARCHITECTURE.md#proposed)供 PP03 调整。v0.2 运行代码未变，v0.3 车辆开发暂缓。
+
 **2026-12-16 · [M1-PC MVP](simulator/README.md) 已验收**　以 `v0.2.0-mvp` 作为首盒基线。单列遥控器、通用火车音效和自动存档已完成[联动验证](simulator/tests/mvp.log)。下一阶段在 `simulator/v0.3-rolling-stock` 开发。穿模细节暂缓。
 
 **2026-12-16 · [FL06 已完成](docs/FL06.md)**　M1-PC R315 可继续用于 RS-1 单机。最大外侧占用 1.768 m，内侧 1.848 m。仅更新 QA 与文档，模型和实际运行未变。
@@ -28,6 +30,7 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 
 | 项目 | 当前版本 | 识别方式 |
 |---|---|---|
+| Railway Simulator 开发分支 | Pre-production · PP01 | simulator/v0.3-rolling-stock，从 fef0ce8 起步。先做建造、画面与架构验证。 |
 | Railway Simulator 主线 | v0.2.0-mvp | M1-PC 16 节，1:160 换算、1.435 m 轨距，RS-1 遥控行车、音效与本地单存档。 |
 | Railway Simulator 历史原型 | v0.1.0-gd04 | 双向轮对、原型半径 180 m 弯道展示、GG1 双弓、轮对特写，尚无桌面闭环行驶 |
 | Railway Simulator 历史预览 | v0.1.0-gd03 | Godot 4.7.2，R24 与 P253 单车切换、54 m 展示直轨、五种机位、柔光与暖阳 |
@@ -41,6 +44,8 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 | 机械系统 | Level 2 ＋单车线路采样 | 双车架按弦角转向，T05 专项仍待验收 |
 
 ## 3. Completed Tasks ｜ 已完成
+
+- [x] 2026-12-16 · PP01 三款游戏建造与技术研究，补充换轨、平行吸附和读档对照。Viewer 的七个重复文件已[归档并验证恢复](docs/ARCHIVE.md)。
 
 - [x] 2026-12-16 · FL10 单列遥控器、FL08 通用火车音效、FL09 保存与恢复。[首盒操作](simulator/README.md)与[测试记录](simulator/tests/mvp.log)。
 
@@ -131,6 +136,13 @@ Railway Simulator（Godot）是主游戏，目标是从桌面扩展到房间的�
 ## 4. Current Work in Progress ｜ 当前状态
 
 > RS-1 R17–R23 的早期工作目录没有随当前仓库迁入，历史记录只保留原路径。请从 [R24 交接](work/CNW1066_R24/QA/Handoff.md) 打开已收录的候选版。
+
+### PP01 · Checkpoint · 2026-12-16
+
+- **版本。** [PR #7](https://github.com/XieYoungZ/railway-modeling/pull/7) 已合并，main 和标签 v0.2.0-mvp 的基线为 fef0ce8。开发分支 simulator/v0.3-rolling-stock 继续使用 Godot 4.7.2。PP01 无游戏运行时代码变更，无新安装包。撤回本轮改动可从该标签恢复。
+- **设计。** [研究报告](docs/PP01.md)区分开发者原始资料与本项目建议。借鉴 Rolling Line 的整组端口选择和远端交互、VRMNX 的分类型吸附与设备查询、Tiny Glade 的局部更新和手调覆盖。已核实 NX 免费 Starter Kit 页面与示例 ZIP，未安装三款商业游戏。
+- **试验。** 11 项 Python 用例、干净导入和启动、原七套 Godot 回归及[新探针](simulator/tests/layout_probe.gd)通过。等长换轨后两方向过缝均由 64 变为 68，原配方读档器不能独立恢复调整后的布局。V5、M1、V6 两对相邻线路各 1,600 处对照，按对应轨段取样时中心距误差小于 0.000015 m。尚未进行 Windows 同机渲染测试。
+- **整理。** 5015251 清理 5 个历史试听和 G14 的两份重复文件。7 项均与旧标签及现存 ZIP 相符。Viewer v0.9.4 副本重建逐字节一致，67 项校验、三车嵌入和 69,156 次采样通过。Viewer 其他版本清单、Studio 和冻结模型清单保留。Git 登录、提交和标签署名按[仓库开发说明](CONTRIBUTING.md)分别核对。
 
 ### First Layout · v0.2.0-mvp · Checkpoint · 2026-12-16
 
@@ -473,7 +485,7 @@ RS-1 的历史不确定性及运行时限制见第 4 节 R09、R12、R13＋R14�
 
 ### Railway Simulator · 主线
 
-☑ M1-PC 首盒 FL00–FL10 和 FL01b 已通过 MVP 验收。后续任务见 [Roadmap](docs/ROADMAP.md#first-layout)。建议下一项做 v0.3 的 40 ft Boxcar，🔵 Medium，可与放置操作合并。GD06 连挂、GD07 牵引、多车控制建议分别使用 🟠 High。下方保留原型与工具历史清单。
+☑ M1-PC 首盒与 [PP01](docs/PP01.md) 完成。未完成任务见 [前期制作](docs/ROADMAP.md#preproduction)。下一项 PP02 为 🟠 High，建议同 PP04 共用场景。PP03 独立按 🔴 Extra High 设计，PP05、PP07 分别按 🟠 High 验证。下方保留原型与工具历史清单。
 
 ### 工程整理
 
@@ -671,7 +683,7 @@ Phase 1 历史建议为收集实机反馈后确定 Phase 2 范围，🟢 Low。�
 
 ## 10. Next Thread Starting Prompt ｜ 新 Thread 开场
 
-> /resume 继续 Railway Simulator。核对 GitHub main、首盒标签 v0.2.0-mvp 和当前分支 simulator/v0.3-rolling-stock，保护未提交修改。阅读本文件第 4、8、9 节、[游戏设计](docs/GDD.md)、[Roadmap](docs/ROADMAP.md) 和 [首盒工程说明](simulator/README.md)。先报告现状，再按用户指定范围继续。
+> /resume 继续 Railway Simulator。先核对 simulator/v0.3-rolling-stock 和 v0.2.0-mvp（fef0ce8），保护未提交修改。阅读[前期制作](docs/ROADMAP.md#preproduction)、[研究报告](docs/PP01.md)、[七个系统](docs/ARCHITECTURE.md#proposed)和本文件第 4、8、9 节。当前保留 Godot，先报告进度，按用户指定范围继续。代表仓库所有者操作前核实 GitHub 与本地 Git 署名。
 
 以下为 Viewer 与建模恢复入口。
 

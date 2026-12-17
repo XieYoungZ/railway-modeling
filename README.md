@@ -7,7 +7,8 @@
 | 想做什么 | 入口 | 当前状态 |
 |---|---|---|
 | 运行 Railway Simulator | [Godot 工程和操作](simulator/README.md) | 主游戏 `v0.2.0-mvp`。M1-PC 免费开箱、16 节拼轨、RS-1 遥控行车、跟车、音效和存档，另有[规格目录](docs/TRACK_REFERENCE.md)。 |
-| 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 首盒已验收，v0.3 将逐步引入货车和编组。 |
+| 查阅设计和进度 | [游戏设计](docs/GDD.md) · [Roadmap](docs/ROADMAP.md) · [文档索引](docs/README.md) | 首盒已验收。当前进行[前期制作](docs/ROADMAP.md#preproduction)，继续使用 Godot。 |
+| 了解建造与模拟设计 | [三款游戏的研究与实测](docs/PP01.md) · [七个系统草案](docs/ARCHITECTURE.md#proposed) | 先验证自由拼装、持久化和画面，再扩充车辆。 |
 | 检查模型 | [Railway Viewer](viewer/v097/README.md) | v0.9.7，保留 Three.js 检视和机械检查。 |
 | 拍摄模型 | [Railway Studio](studio/rs04/README.md) | v0.4.0，保留摄影及 Blender 工作流，暂停新功能。 |
 
@@ -34,7 +35,7 @@
 | 项目进度 | [Railway_PROJECT_STATUS.md](Railway_PROJECT_STATUS.md) | 根目录这份是持续更新的主文档。优先读第 4 节最新记录。第 5 节中默认 GG1 的旧说明已由三车版本替代。 |
 | 交互预览 | [Viewer v0.9.7](viewer/out/RailwayViewer_v0.9.7.html) · [旧版 R12 摄影棚](studio/rs04/RailwayStudio_v0.4.0.html) | Edge 或 Chrome，需 WebGL 2。首次启动默认 RS-1，之后记住车型。无需服务器、GitHub 或 Blender。 |
 | Viewer 开发 | [viewer/README.md](viewer/README.md) | 对应 RailwayViewer_v0.9.4_Source.zip。src/ 为源码，out/ 存放构建所需三份 GLB 和单文件成品，qa094/ 含 R13 与 R14 记录。 |
-| RS-1 #1066 | [models/CNW1066_P1/Model/](models/CNW1066_P1/Model/) | 正式母版 P1，编辑源 CNW1066_R12.blend，48,904 三角面。含 GLB、图集、材质和脚本。R13、R14 是验收步骤。Phase 2 未启动。 |
+| RS-1 #1066 | [models/CNW1066_P1/Model/](models/CNW1066_P1/Model/) | 正式母版 P1，编辑源 CNW1066_R12.blend，48,904 三角面。含 GLB、图集、材质和脚本。R13、R14 是验收步骤。Phase 2 候选见 [R24](work/CNW1066_R24/README.md)。 |
 | GG1 #4935 | [models/GG1_P253/release/](models/GG1_P253/release/) | 正式母版 PRR_GG1_4935_P253.blend，164,342 三角面。G14/ 保存风笛增量脚本。该目录的 v0.8.5 是历史试听版本。 |
 | RX-00 | [models/RX00/out/](models/RX00/out/) | TestLocomotive.blend 与 GLB。原型测试车，含初版源代码和 v0.1 预览。 |
 | 独立摄影棚 | [studio/README.md](studio/README.md) | Railway_Studio_v0_1.blend、Studio.json、脚本、PNG 与 JPG。保留 GG1 P252 副本，和网页摄影棚分开。 |
@@ -44,7 +45,7 @@
 
 ## 开发注意事项
 
-- 母版保持不动。例：继续 RS-1 时把整个 Model 目录复制到 work/CNW1066_R15/ 等新目录。原脚本会写同名输出，请先核对版本名。保留 cab_dx=0、R09 比例与已有接口。GG1 P253 可直接编辑工程副本。若从前一版重建，P252 压缩包内含完整几何源脚本和 release/，G14/horn.py 以 P252 为输入。
+- 母版保持不动。继续 RS-1 时从已核对的版本复制整个 Model 目录到 work/ 下的新版本。原脚本会写同名输出，请先核对版本名。保留 cab_dx=0、R09 比例与已有接口。GG1 P253 可直接编辑工程副本。若从前一版重建，P252 压缩包内含完整几何源脚本和 release/，G14/horn.py 以 P252 为输入。
 - 编辑或重建模型的参考环境为 Blender 4.3.2。普通编辑不需要 Node.js。更换 RS-1 图集时才需 Inkscape 和字体，见 Model/README.md。部分脚本沿用 Linux 路径和 Bash，Windows 上由 Codex 先检查路径、编码及依赖，再在副本中适配。
 - 修改 Viewer 时按 viewer/README.md 使用 Node.js 24、npm 和锁文件恢复依赖。未捆绑 node_modules。模型变更要明确同步到 viewer/out/ 后重新打包。现有 HTML 已内嵌三台车，直接替换外部 GLB 不会更新 HTML。浏览器自动测试需 Playwright 和可用的 CHROME_BIN，测试会写入截图。
 - 初次解压可让 Codex 运行 tools/verify_migration.py（Python 3.8 以上标准库，只读）。MIGRATION.sha256 仅对首次快照有效，开始开发后出现已修改文件属于预期。原母版内部有各自的校验清单。保留原 ZIP 方便找回初始版本。

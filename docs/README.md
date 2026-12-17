@@ -5,6 +5,7 @@
 | 想了解什么 | 维护位置 |
 |---|---|
 | 数字 N Gauge 怎么玩、首盒套装的尺寸 | [游戏设计](GDD.md) |
+| Rolling Line、VRMNX、Tiny Glade 的建造机制与首盒试验 | [PP01 研究](PP01.md) · [七个系统草案](ARCHITECTURE.md#proposed) |
 | 版本范围、任务顺序和验收方法 | [Roadmap](ROADMAP.md) |
 | 当前可以运行什么、如何导入和测试 | [Simulator 工程说明](../simulator/README.md) |
 | 目录分工、启动场景与运行依赖 | [工程结构](ARCHITECTURE.md) |

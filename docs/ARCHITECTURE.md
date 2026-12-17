@@ -2,6 +2,47 @@
 
 [文档索引](README.md) · [运行与验证](../simulator/README.md) · [资产规范](ASSET_STANDARDS.md)
 
+<a id="proposed"></a>
+## Railway Simulator · 七个系统的职责草案
+
+首盒基线见下方 Godot 文件表。这里是 [PP01 研究](PP01.md) 后采用的逻辑分工，PP03 可依据原型结果调整。目录和运行时暂时沿用现状。每个系统可以从普通数据、函数和测试开始，不要求建立七套常驻服务。
+
+| 系统 | 子系统 | 负责的事情 |
+|---|---|---|
+| Asset Library · 资产库 | Rolling Stock 车辆、Track 轨道、Infrastructure 基础设施、Building 建筑、Scenery 景物 | 记录可重复使用的规格、模型、端口、用途和版本。套装引用零件和初始数量。 |
+| Layout System · 沙盘系统 | Baseboard 底板与地形、Object Placement 实例摆放、Track Network 轨道连接、Inventory 收藏与库存 | 维护这张桌上的实例、位置、连接和余量。所有权和在用数量分开。 |
+| Construction System · 建造系统 | Preview 预览、Snapping 吸附、Validation 校验、Undo / Redo 撤销与重做 | 生成候选变更，查验当前占用和库存，一次提交。预览不改存档。 |
+| Simulation · 模拟系统 | Train 编组、Coupling 连挂、Traction 动力、Routing 路径、Signalling 信号 | 维护运行中的有向路线、车辆次序和占用。即使看不到车辆也要继续计算。 |
+| Presentation · 表现系统 | Rendering 渲染、Audio 声音、Camera 相机、Environment 环境 | 根据布局、车辆状态和事件更新模型、接缝声与局部布景。调整视距只改变显示和听感。 |
+| Interface · 操作界面 | Controller 遥控器、Builder 建造工具、Collection 收藏册 | 管理选中对象和操作意图。旋钮绑定编组 ID，机位可独立切换。 |
+| Persistence · 数据持久化 | Save / Load 存读、Blueprint 模板、Sharing 分享 | 保存带版本的布局及运行快照。分享模板可以剥离个人相机、音量和运行进度。 |
+
+### 一次操作怎样跨系统
+
+```mermaid
+flowchart TD
+    UI[操作界面] -->|选择零件和端口| Edit[建造系统]
+    Asset[资产库] -->|规格与吸附条件| Edit
+    Layout[沙盘系统] -->|已有实例与库存| Edit
+    Sim[模拟系统] -->|车轮及编组占用| Edit
+    Edit -->|试拼结果与失败原因| UI
+    Edit -->|确认并复核后一次提交| Layout
+    UI -->|编组调速与换向| Sim
+    Layout -->|有向连通关系| Sim
+    Layout -->|变动范围| View[表现系统]
+    Sim -->|姿态与声音事件| View
+    Layout -->|布局快照| Save[数据持久化]
+    Sim -->|运行快照| Save
+```
+
+**恢复顺序**　读取版本与规格引用，建立实例，检查轨道端口和库存，再恢复有向路径、编组位置和相机。启动车辆前确认路径有效。旧版 v1 通过原配方和已铺数量重建实例，保留旧档供回退。
+
+**必须分清的三组数据**
+
+- **规格和实例**　S248PC 是可复用的规格。桌上四节同样的直轨各有编号。库存不足时仍可移动已摆好的那一节。
+- **网络和路线**　网络记录所有可连接的端口，列车前后架按已选路线采样。车头进入道岔后，车尾通过前保留本次通行方向。累计里程用于轮转与统计，不能代替位置。
+- **生成和手调**　围栏、道床边缘可派生。已经手动移动或隐藏的对象要保留覆盖记录。自动布景无权改变轨道长度或通行条件。
+
 ## 从仓库到运行画面
 
 | 范围 | 入口 | 责任 |
